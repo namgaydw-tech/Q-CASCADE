@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "q-cascade"
+version = "0.1.0"
+description = "Research framework for robust, equivalence-preserving quantum circuit rewriting"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [{name = "Namgay D Wangchuk"}]
+dependencies = ["numpy>=2.0", "scipy>=1.13", "pandas>=2.2"]
+
+[project.optional-dependencies]
+quantum = ["qiskit>=2.0", "qiskit-aer>=0.17"]
+research = ["matplotlib>=3.9", "seaborn>=0.13", "torch>=2.5"]
+test = ["pytest>=8.0", "pytest-cov>=5.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qcascade"]
+

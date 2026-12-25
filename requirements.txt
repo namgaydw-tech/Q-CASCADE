@@ -1,0 +1,5 @@
+-e .[test]
+# Optional quantum stack (install after confirming wheel availability):
+# qiskit>=2.0
+# qiskit-aer>=0.17
+

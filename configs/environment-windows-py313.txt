@@ -1,0 +1,23 @@
+# Captured on Windows 11 / Python 3.13.11 on 2026-12-25.
+# The local package itself is omitted; install it with `pip install -e .`.
+colorama==0.4.6
+coverage==7.18.0
+dill==0.4.1
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+pluggy==1.7.0
+psutil==7.2.2
+Pygments==2.21.1
+pytest==9.2.0
+pytest-cov==7.1.0
+python-dateutil==4.0.0
+qiskit==2.6.3
+qiskit-aer==0.18.4
+rustworkx==0.18.1
+scipy==1.18.1
+stevedore==5.10.0
+typing_extensions==4.16.0
+tzdata==2026.6
+

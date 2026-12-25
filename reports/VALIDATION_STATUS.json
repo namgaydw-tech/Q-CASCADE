@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-25",
+  "overall": "PARTIAL",
+  "tests": {"status": "NOT_RUN", "passed": 0, "failed": 0},
+  "phase_gates": {"0": "IN_PROGRESS", "1": "PARTIAL", "2": "PARTIAL", "3": "PARTIAL"},
+  "confirmatory_testing_authorized": false
+}
+

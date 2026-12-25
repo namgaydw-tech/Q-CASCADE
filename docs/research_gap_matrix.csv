@@ -1,0 +1,12 @@
+study,verified_identifier,peer_review_status,quantum_rewriting,correlated_noise,temporal_noise,counterfactual_credit,robust_cvar_objective,notes
+CARL,10.1109/2575-8411.2026.00043,"peer-reviewed conference, 2026",partial,yes,partial,no,no,"RL mapping/routing; accepted manuscript accessible"
+Quarl,10.1145/3649831,"peer-reviewed journal, 2024",yes,no,no,no,no,"RL rewrite optimizer with graph representation"
+Saravanan and Saeed,10.1109/TCAD.2023.3340608,"peer-reviewed journal, 2024",no,partial,partial,no,no,"RL mapping plus GNN reliability predictor"
+Seif et al.,arXiv:2403.06852,"preprint verified; later venue not verified",partial,yes,yes,no,no,"context-aware correlated-error suppression"
+He et al.,arXiv:2308.14935,"preprint verified; later venue not verified",no,partial,yes,no,partial,"distributionally robust Bayesian optimization for VQAs"
+Castellini et al.,10.1007/s00521-022-07960-5,"peer-reviewed journal; online 2022",no,no,no,yes,no,"multi-agent difference-reward policy gradients"
+Murali et al.,10.1145/3297858.3304075,"peer-reviewed conference, 2019",no,partial,yes,no,no,"calibration-aware mapping"
+QuantumNAS,10.1109/HPCA53966.2022.00057,"peer-reviewed conference, 2022",partial,partial,partial,no,no,"noise-adaptive VQA circuit and mapping co-search"
+Barkoutsos et al.,10.22331/Q-2020-04-20-256,"peer-reviewed journal, 2020",no,no,no,no,partial,"CVaR aggregation for variational optimization"
+
+

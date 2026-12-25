@@ -1,0 +1,14 @@
+{
+  "captured": "2026-12-25T11:24:37+05:30",
+  "os": "Microsoft Windows 11 Home Insider Preview Single Language 10.0.26320",
+  "cpu": "AMD Ryzen 7 7840HS with Radeon 780M Graphics",
+  "physical_cores": 8,
+  "logical_processors": 16,
+  "ram_gib": 15.31,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "gpu_memory_mib": 6141,
+  "nvidia_driver": "617.48",
+  "cuda_umd": "13.4",
+  "notes": "Aer GPU execution was not validated; pilot used CPU."
+}
+
