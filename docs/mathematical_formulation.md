@@ -56,6 +56,24 @@ The intended robust endpoint is
 [F(C_\pi;\xi,\theta)],
 \]
 
-with a scenario-specific threshold \(\eta_\theta\). No RL implementation or
-optimization claim is made in the initial phase.
+with a scenario-specific threshold \(\eta_\theta\).
+
+## Pilot specialization
+
+The rewrite state contains the operation list (which induces DAG edges between
+consecutive operations on each wire), its ASAP schedule, and remaining rewrite
+steps. The horizon is fixed and the no-op is a legal transition. The robust
+policy is scenario-blind. The noise-aware mean policy receives scenario
+parameters and all policies lack access to realized trajectories. The pilot
+uses terminal state fidelity from the all-zero input, with unit discount.
+
+On a 20 ns grid, a stationary OU sample provides amplitudes for each qubit Z
+and nearest-neighbor ZZ channel. Apply the diagonal unitary
+\(\exp[-i(\sum_q z_q Z_q + \sum_{(q,r)} b_{qr}Z_qZ_r)/2]\) per tick, then
+apply gates ending at that tick and independent local depolarization to each
+operand. This gate-end kick approximation excludes driven dynamics within
+pulses. Every interval map is CPTP by composition. Dense gates require
+\(O(4^n)\) storage per cached operator and \(O(8^n)\) worst-case multiplication
+per gate. A shared field starts at tick zero for both branches, and each
+branch stops at its own scheduled completion.
 

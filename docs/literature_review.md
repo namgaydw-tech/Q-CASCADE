@@ -48,6 +48,21 @@ rewrite-specific baseline is unbiased.
 
 ## Evidence-bounded conclusion
 
+The dated follow-up screened related exact-rewrite, pass-selection and
+ZX-calculus RL records. The closest comparisons differ in the decision
+variable and objective. [Quarl](https://www.wisdom.weizmann.ac.il/~padon/quarl-oopsla2024.pdf)
+learns which local equivalent transform to apply for circuit cost.
+[CARL](https://ira.lib.polyu.edu.hk/handle/10397/120543) learns crosstalk-aware
+placement and routing for execution fidelity.
+[He et al.](https://doi.org/10.1109/TQE.2024.3409309) use distributionally robust
+Bayesian optimization of continuous ansatz parameters. [Seif et al.](https://doi.org/10.1109/ISCA59077.2024.00031)
+use instruction context to compensate correlated errors. Q-CASCADE tests a
+different combination: discrete verified rewrites, same-field alternative
+rollouts, and direct worst-scenario tail-fidelity policy updates. Its candidate
+contribution is the evidence for that combination, conditional on replication
+and a broader search. Both previously preprint-only candidate records now have
+verified 2024 publication identifiers.
+
 The focused search found strong partial overlap in every individual component.
 It did **not** verify one work combining all four components in the scoped form.
 That absence is an inferred gap, not proof of novelty. A defensible contribution

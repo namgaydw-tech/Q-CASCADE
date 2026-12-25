@@ -10,7 +10,9 @@
 - **H4:** Explicit spatial and temporal features improve performance under
   unseen correlated drift relative to a matched independent-noise model.
 
-Falsification occurs when confidence intervals include zero or exclude the
-minimum meaningful threshold in the unfavorable direction, as applicable. This
-document remains a draft until Phase IX protocol freeze.
+A confidence interval that includes zero is inconclusive about the sign.
+An upper bound below 0.01 rules out the predeclared meaningful improvement
+at the selected coverage level. A lower bound above 0.01 supports H1 at that
+coverage level. The exploratory pilot protocol is frozen separately from the
+future confirmatory protocol.
 

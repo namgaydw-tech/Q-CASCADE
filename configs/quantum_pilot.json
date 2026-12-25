@@ -1,0 +1,14 @@
+{
+  "alpha": 0.1,
+  "horizon": 2,
+  "training_seeds": [17, 29, 43],
+  "training_rounds": 8,
+  "batch_per_scenario": 6,
+  "pilot_test_samples": 48,
+  "attribution_samples": 256,
+  "scenarios": [
+    {"gate_error": 0.008, "z": 0.06, "zz": 0.028, "correlation_ticks": 3, "spatial": 0.25},
+    {"gate_error": 0.018, "z": 0.1, "zz": 0.08, "correlation_ticks": 7, "spatial": 0.65}
+  ],
+  "pilot_shift": {"gate_error": 0.014, "z": 0.12, "zz": 0.105, "correlation_ticks": 9, "spatial": 0.75}
+}
