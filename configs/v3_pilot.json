@@ -1,0 +1,14 @@
+{
+  "seed_streams": {"train": 34001, "development": 35007, "pilot_test": 36011},
+  "base_noise_seed": {"train": 41000000, "development": 42000000, "pilot_test": 43000000},
+  "train_widths": [5, 5, 6, 6, 5, 5],
+  "development_widths": [5, 6],
+  "test_widths": [5, 6, 7, 8],
+  "training_paths": 12,
+  "epochs": 14,
+  "alpha": 0.1,
+  "scenarios": [
+    {"gate_error": 0.012, "z": 0.025, "zz": 0.015, "correlation_ticks": 4, "spatial": 0.25},
+    {"gate_error": 0.02, "z": 0.045, "zz": 0.025, "correlation_ticks": 8, "spatial": 0.65}
+  ]
+}
