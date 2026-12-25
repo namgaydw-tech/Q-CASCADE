@@ -8,5 +8,7 @@
 /artifacts/budget_v2*/*.json -text
 /artifacts/budget_v2*/SHA256SUMS -text
 /artifacts/budget_v2_confirmatory/*.qasm -text
+/configs/final_extension.json text eol=lf
+/artifacts/final_extension/** -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf

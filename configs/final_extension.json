@@ -1,0 +1,13 @@
+{
+  "alpha": 0.1,
+  "seed": 841962,
+  "noise_seed_base": 21700111,
+  "samples_by_width": {"5": 24, "6": 24, "7": 16, "8": 16},
+  "cases": [["qft", 5], ["grover", 5], ["ghz", 6], ["qaoa", 6], ["random", 5], ["random", 7], ["mqt_ghz", 7], ["mqt_ghz", 8]],
+  "scenarios": [
+    {"gate_error": 0.009, "z": 0.034, "zz": 0.019, "correlation_ticks": 4, "spatial": 0.28},
+    {"gate_error": 0.016, "z": 0.054, "zz": 0.028, "correlation_ticks": 10, "spatial": 0.72}
+  ],
+  "search_proposals": 3,
+  "search_samples_per_scenario": 3
+}
