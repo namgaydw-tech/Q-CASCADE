@@ -1,6 +1,7 @@
 """Finite-horizon masked policy and worst-scenario CVaR training."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 import torch
@@ -8,7 +9,9 @@ from torch import nn
 
 from qcascade.attribution import prepare
 from qcascade.noise.evolution import history
+from qcascade.noise.evolution import DURATIONS
 from qcascade.rewriting.actions import valid_actions
+from qcascade.scheduling import schedule_asap
 
 
 def lower_cvar(values, alpha):
@@ -30,6 +33,12 @@ RULES = ("noop", "inverse_pair_cancellation", "adjacent_rotation_fusion",
          "commute", "clifford", "decompose_x")
 
 
+@lru_cache(maxsize=4096)
+def duration_ticks(circuit):
+    ops = [("id" if op.name == "I" else op.name.lower(), op.qubits) for op in circuit.operations]
+    return max((op.end for op in schedule_asap(ops, DURATIONS)), default=0)
+
+
 @dataclass(frozen=True)
 class RewriteEnvironment:
     coupling: frozenset
@@ -41,12 +50,12 @@ class RewriteEnvironment:
 
     def features(self, circuit, actions, remaining, scenario):
         count = len(circuit.operations)
-        duration = prepare(circuit).duration
+        duration = duration_ticks(circuit)
         noise = [0.] * 5 if scenario is None else list(vars(scenario).values())
         return torch.tensor([
             [circuit.qubit_count / 5, count / 20, duration / 50, remaining / self.horizon,
              (len(a.rewritten.operations) - count) / 4,
-             (prepare(a.rewritten).duration - duration) / 10,
+             (duration_ticks(a.rewritten) - duration) / 10,
              (a.affected_operations[0] / max(count, 1)) if a.affected_operations else 0,
              *(float(a.rule_id == rule) for rule in RULES), *noise]
             for a in actions

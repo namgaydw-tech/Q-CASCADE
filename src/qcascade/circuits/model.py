@@ -1,7 +1,7 @@
 """Minimal unitary circuit representation for rewrite validation."""
 
 from dataclasses import dataclass, replace
-from functools import reduce
+from functools import lru_cache, reduce
 
 import numpy as np
 from numpy.typing import NDArray
@@ -60,6 +60,7 @@ def _single_qubit_matrix(operation: Operation) -> ComplexMatrix:
     raise ValueError(f"unsupported single-qubit gate: {operation.name}")
 
 
+@lru_cache(maxsize=256)
 def _expanded_matrix(operation: Operation, qubit_count: int) -> ComplexMatrix:
     if any(q < 0 or q >= qubit_count for q in operation.qubits):
         raise ValueError("qubit index outside circuit")

@@ -95,8 +95,9 @@ def run():
     shifted = [Scenario(**s) for s in config["development_scenarios"]]
     alpha = config["alpha"]
     names = config["design_seeds"]
-    train_cases = [benchmark(f, 3, names["train"] + i) for i, f in enumerate(FAMILIES)]
-    calibration = [benchmark(f, 3, names["calibration"] + i) for i, f in enumerate(FAMILIES)]
+    families = config["training_families"]
+    train_cases = [benchmark(f, 3, names["train"] + i) for i, f in enumerate(families)]
+    calibration = [benchmark(f, 3, names["calibration"] + i) for i, f in enumerate(families)]
     dev_specs = [(f, 3 + int(f in ("bell", "ghz", "qaoa", "random")), names["development"] + i)
                  for i, f in enumerate(FAMILIES)]
     dev = [benchmark(*spec) for spec in dev_specs]
