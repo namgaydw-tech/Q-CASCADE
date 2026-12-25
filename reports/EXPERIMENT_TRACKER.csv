@@ -1,3 +1,3 @@
 experiment_id,phase,status,config,seed,git_commit,simulator_evaluations,result_artifact,notes
-PILOT-VALIDATION-001,"II/III",COMPLETE,configs/pilot_noise.json,481,03029d5ddb198e73e864668677dedbb34736b587,30000,artifacts/pilot/pilot_metrics.json,"synthetic statistical validation and toy rewrite/transpiler diagnostics; not a fidelity benchmark"
+PILOT-VALIDATION-001,"II/III",COMPLETE,configs/pilot_noise.json,481,03029d5ddb198e73e864668677dedbb34736b587,0,artifacts/pilot/pilot_metrics.json,"30000 synthetic noise samples; 3 transpilation diagnostics; no quantum simulation or fidelity benchmark"
 
