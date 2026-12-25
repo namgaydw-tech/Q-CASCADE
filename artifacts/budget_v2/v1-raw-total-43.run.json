@@ -1,0 +1,155 @@
+{
+  "method": "v1",
+  "seed": 43,
+  "init": "raw",
+  "design": "total",
+  "trace": [
+    {
+      "round": 0,
+      "adverse": 1,
+      "gradient_norm": 0.06935452103054898,
+      "scenarios": [
+        {
+          "cvar": 0.8182417288256887,
+          "threshold_used": 1.0,
+          "nonzero_tail": 20,
+          "entropy": 1.7361187934875488,
+          "factual": 20,
+          "reference": 40
+        },
+        {
+          "cvar": 0.4839249526762508,
+          "threshold_used": 1.0,
+          "nonzero_tail": 20,
+          "entropy": 1.9001586735248566,
+          "factual": 20,
+          "reference": 40
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "adverse": 1,
+      "gradient_norm": 0.0,
+      "scenarios": [
+        {
+          "cvar": 0.8107388643122293,
+          "threshold_used": 0.831191582905706,
+          "nonzero_tail": 5,
+          "entropy": 1.9189897626638412,
+          "factual": 20,
+          "reference": 40
+        },
+        {
+          "cvar": 0.5332284217694373,
+          "threshold_used": 0.5444150423781788,
+          "nonzero_tail": 1,
+          "entropy": 1.8327555805444717,
+          "factual": 20,
+          "reference": 40
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "adverse": 1,
+      "gradient_norm": 0.004423897363293869,
+      "scenarios": [
+        {
+          "cvar": 0.8112006411778527,
+          "threshold_used": 0.8133699966840461,
+          "nonzero_tail": 2,
+          "entropy": 1.8195621877908708,
+          "factual": 20,
+          "reference": 40
+        },
+        {
+          "cvar": 0.35766193513061517,
+          "threshold_used": 0.5511103448930363,
+          "nonzero_tail": 2,
+          "entropy": 1.713501539826393,
+          "factual": 20,
+          "reference": 40
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "adverse": 1,
+      "gradient_norm": 0.0,
+      "scenarios": [
+        {
+          "cvar": 0.7945100747205929,
+          "threshold_used": 0.8126878608834054,
+          "nonzero_tail": 1,
+          "entropy": 1.775955820083618,
+          "factual": 20,
+          "reference": 40
+        },
+        {
+          "cvar": 0.48110972669201324,
+          "threshold_used": 0.4826410708520954,
+          "nonzero_tail": 1,
+          "entropy": 1.716460829973221,
+          "factual": 20,
+          "reference": 40
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "adverse": 1,
+      "gradient_norm": 0.01643810607911744,
+      "scenarios": [
+        {
+          "cvar": 0.8111832524829878,
+          "threshold_used": 0.8308540665358031,
+          "nonzero_tail": 1,
+          "entropy": 1.8685272753238678,
+          "factual": 20,
+          "reference": 40
+        },
+        {
+          "cvar": 0.4698605413969409,
+          "threshold_used": 0.6156910514705264,
+          "nonzero_tail": 3,
+          "entropy": 1.7898018658161163,
+          "factual": 20,
+          "reference": 40
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "adverse": 1,
+      "gradient_norm": 0.0,
+      "scenarios": [
+        {
+          "cvar": 0.7296888004543094,
+          "threshold_used": 0.8430600613672733,
+          "nonzero_tail": 3,
+          "entropy": 1.5926968812942506,
+          "factual": 20,
+          "reference": 40
+        },
+        {
+          "cvar": 0.6145047191866464,
+          "threshold_used": 0.5874321993089993,
+          "nonzero_tail": 0,
+          "entropy": 1.57823389172554,
+          "factual": 20,
+          "reference": 40
+        }
+      ]
+    }
+  ],
+  "source_commit": "6179cfe0e7f84dc2dcf8d58ac03d730f7b0fa20e",
+  "config_sha256": "05af3ccf6716b0dc8dc03e81b0944e796963839e9029efb6006b842af2433b85",
+  "requested": 720,
+  "actual": 616,
+  "seconds": 1.0305539999999382,
+  "peak_process_working_set_mib": 327.10546875,
+  "parameters": 641,
+  "checkpoint": "v1-raw-total-43.weights.json",
+  "checkpoint_sha256": "7c848c74ae7d471d93f74cebb0a0674284a9f14f18abe66f1937a5416d8b3d1f"
+}

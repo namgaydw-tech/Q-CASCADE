@@ -4,6 +4,7 @@
 /artifacts/ood_pilot/** -text whitespace=cr-at-eol
 /configs/ood_pilot.json text eol=lf
 /configs/budget_v2.json text eol=lf
+/configs/budget_v2_confirmatory.json text eol=lf
 /artifacts/budget_v2*/*.json -text
 /artifacts/budget_v2*/SHA256SUMS -text
 /configs/pilot_noise.json text eol=lf

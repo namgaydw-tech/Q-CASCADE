@@ -48,21 +48,22 @@ def batched_fidelity(prepared, scenario, histories):
 class BatchEvaluator:
     """Deduplicate exact scheduled-circuit/scenario/field requests within a batch."""
 
-    def __init__(self, drift_tick=None, drift_multiplier=1.0):
+    def __init__(self, drift_tick=None, drift_multiplier=1.0, *, deduplicate=True):
         self.requested = 0
         self.actual = 0
         self.drift_tick = drift_tick
         self.drift_multiplier = drift_multiplier
+        self.deduplicate = deduplicate
 
     def evaluate(self, requests):
         self.requested += len(requests)
-        groups = defaultdict(set)
+        groups = defaultdict(list)
         for circuit, scenario, seed in requests:
-            groups[circuit, scenario].add(seed)
+            groups[circuit, scenario].append(seed)
         results = {}
         for (circuit, scenario), seeds in groups.items():
             prepared = prepare(circuit)
-            ordered = sorted(seeds)
+            ordered = sorted(set(seeds) if self.deduplicate else seeds)
             for start in range(0, len(ordered), 24):
                 chunk = ordered[start:start + 24]
                 histories = [field(circuit.qubit_count, prepared.duration, scenario, s) for s in chunk]

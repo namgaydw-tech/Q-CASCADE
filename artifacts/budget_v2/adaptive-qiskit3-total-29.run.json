@@ -1,0 +1,155 @@
+{
+  "method": "adaptive",
+  "seed": 29,
+  "init": "qiskit3",
+  "design": "total",
+  "trace": [
+    {
+      "round": 0,
+      "adverse": 1,
+      "gradient_norm": 0.33344824964919073,
+      "scenarios": [
+        {
+          "cvar": 0.7617326368503524,
+          "threshold_used": 1.0,
+          "nonzero_tail": 54,
+          "entropy": 0.7968874363987534,
+          "factual": 54,
+          "reference": 6
+        },
+        {
+          "cvar": 0.32665320337137355,
+          "threshold_used": 1.0,
+          "nonzero_tail": 42,
+          "entropy": 1.2179156215417952,
+          "factual": 42,
+          "reference": 18
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "adverse": 1,
+      "gradient_norm": 0.04085792610042706,
+      "scenarios": [
+        {
+          "cvar": 0.8139800873865884,
+          "threshold_used": 0.7786841917971921,
+          "nonzero_tail": 0,
+          "entropy": 1.0509134906309623,
+          "factual": 54,
+          "reference": 6
+        },
+        {
+          "cvar": 0.3432776613120724,
+          "threshold_used": 0.4894099467760051,
+          "nonzero_tail": 6,
+          "entropy": 1.061063799120131,
+          "factual": 42,
+          "reference": 18
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "adverse": 1,
+      "gradient_norm": 0.07491842940211334,
+      "scenarios": [
+        {
+          "cvar": 0.7682606321936848,
+          "threshold_used": 0.8228151499382395,
+          "nonzero_tail": 11,
+          "entropy": 1.1686864682921656,
+          "factual": 54,
+          "reference": 6
+        },
+        {
+          "cvar": 0.36272463952422734,
+          "threshold_used": 0.40750540928250434,
+          "nonzero_tail": 2,
+          "entropy": 1.033844421307246,
+          "factual": 42,
+          "reference": 18
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "adverse": 1,
+      "gradient_norm": 0.014309597859634692,
+      "scenarios": [
+        {
+          "cvar": 0.7936217329735678,
+          "threshold_used": 0.7933557566507138,
+          "nonzero_tail": 2,
+          "entropy": 0.9899288614590963,
+          "factual": 54,
+          "reference": 6
+        },
+        {
+          "cvar": 0.5072119472424009,
+          "threshold_used": 0.4604463267935246,
+          "nonzero_tail": 1,
+          "entropy": 0.922385288136346,
+          "factual": 42,
+          "reference": 18
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "adverse": 1,
+      "gradient_norm": 0.09211895639924714,
+      "scenarios": [
+        {
+          "cvar": 0.7901805623727537,
+          "threshold_used": 0.8217689351400499,
+          "nonzero_tail": 7,
+          "entropy": 0.8987523725739232,
+          "factual": 54,
+          "reference": 6
+        },
+        {
+          "cvar": 0.31940283514003903,
+          "threshold_used": 0.6043489449699692,
+          "nonzero_tail": 9,
+          "entropy": 0.8970215334778741,
+          "factual": 42,
+          "reference": 18
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "adverse": 1,
+      "gradient_norm": 0.034440946039576925,
+      "scenarios": [
+        {
+          "cvar": 0.787454357861307,
+          "threshold_used": 0.8167525824815856,
+          "nonzero_tail": 3,
+          "entropy": 0.831993888925623,
+          "factual": 54,
+          "reference": 6
+        },
+        {
+          "cvar": 0.3399689711775036,
+          "threshold_used": 0.4803636557215376,
+          "nonzero_tail": 4,
+          "entropy": 0.9573905879542941,
+          "factual": 42,
+          "reference": 18
+        }
+      ]
+    }
+  ],
+  "source_commit": "6179cfe0e7f84dc2dcf8d58ac03d730f7b0fa20e",
+  "config_sha256": "05af3ccf6716b0dc8dc03e81b0944e796963839e9029efb6006b842af2433b85",
+  "requested": 720,
+  "actual": 645,
+  "seconds": 1.3448125000004438,
+  "peak_process_working_set_mib": 332.5546875,
+  "parameters": 641,
+  "checkpoint": "adaptive-qiskit3-total-29.weights.json",
+  "checkpoint_sha256": "022e16ecc17eb57d27a7eb37224ec95324e5db71a86f34f8c4e0adec0d8f3923"
+}

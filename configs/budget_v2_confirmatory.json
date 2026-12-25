@@ -1,0 +1,18 @@
+{
+  "alpha": 0.1,
+  "meaningful_improvement": 0.01,
+  "holdout_circuit_seed": 674292,
+  "holdout_noise_seed": 789442,
+  "training_seeds": [137, 149, 163],
+  "adaptive_fractions": [0.1, 0.3],
+  "circuits_per_family": 4,
+  "families": ["bv", "qaoa", "random"],
+  "width": 5,
+  "samples_per_scenario": 160,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 98371,
+  "scenarios": [
+    {"gate_error": 0.015, "z": 0.037, "zz": 0.019, "correlation_ticks": 5, "spatial": 0.33},
+    {"gate_error": 0.009, "z": 0.068, "zz": 0.027, "correlation_ticks": 11, "spatial": 0.77}
+  ]
+}
