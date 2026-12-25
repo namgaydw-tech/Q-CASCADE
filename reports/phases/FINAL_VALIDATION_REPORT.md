@@ -12,6 +12,11 @@ run. This gives 101,722 core and 106,330 total auditable archived evolutions.
 Partial-run work without a finished record is excluded. Re-running a verifier
 does not count as a new research experiment.
 
+The original synthetic pilot checksum predates the Git line-ending attributes.
+Its recorded hash matches the original Windows CRLF bytes. The verifier checks
+that representation when starting from Git LF text. Both historical files and
+the recorded checksum were preserved.
+
 The manifest audit checks 72 checkpoints for completed studies and two
 retained partial-run checkpoints, cross-checks saved CVaR calculations and the
 locked paired bootstrap, and verifies QASM and configuration hashes. A Git

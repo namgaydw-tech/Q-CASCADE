@@ -33,7 +33,11 @@ def audit():
         "configs/budget_v2_confirmatory.json", "artifacts/budget_v2_confirmatory"], cwd=ROOT)
     assert not unchanged, "locked study changed"
     legacy = ARTIFACTS / "pilot/pilot_metrics.json"
-    assert digest(legacy.read_bytes()) == legacy.with_suffix(".json.sha256").read_text().split()[0]
+    expected_legacy = legacy.with_suffix(".json.sha256").read_text().split()[0]
+    payload = legacy.read_bytes()
+    # This Windows pilot was hashed as CRLF before Git stored LF.
+    windows_payload = payload.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    assert digest(payload) == expected_legacy or digest(windows_payload) == expected_legacy
     diagnostic = read(ARTIFACTS / "budget_v2_diagnostics/v1_replay.json")
     mqt = read(ARTIFACTS / "budget_v2_diagnostics/mqt_profile.json")
     assert diagnostic["actual"] == sum(len(s["samples"]) for r in diagnostic["qiskit"] for s in r["scenarios"])
