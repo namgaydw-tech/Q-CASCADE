@@ -27,3 +27,10 @@ equivalence. Exact unitary checks do not scale. The protocol is draft and has
 not been preregistered. **Acceptance: PARTIAL. Next: complete Phase 0 evidence
 review, validate the minimal engine, and expand Phase II/III.**
 
+## Continuation
+
+The physical-time, finite-horizon and action-independent baseline assumptions
+are now specified. Protocol v0.2 was committed before quantum pilot execution.
+The fixed-threshold gradient and simulator contract passed their pilot checks.
+Acceptance for exploratory use: PASS. Confirmatory freeze remains pending.
+

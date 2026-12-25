@@ -27,3 +27,12 @@ statistics are a single synthetic pilot seed, not hardware evidence.
 connect trajectories to scheduled quantum evolution and validate channel-level
 statistics across seeds.**
 
+## Continuation
+
+Density-matrix evolution now applies correlated Z and ZZ fields on a 20 ns
+physical grid and independent depolarization at scheduled gate ends. Tests
+cover Bell, GHZ, QFT and random-unitary circuits, including an Aer density
+matrix cross-check, analytic Bell phase, trace, positivity and reproducibility.
+Acceptance remains PARTIAL for the full phase. Explicit abrupt drift, readout
+and calibrated hardware noise are pending.
+

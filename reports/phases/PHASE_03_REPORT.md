@@ -25,3 +25,12 @@ set and exact unitaries scale exponentially.
 **Tests: 3 rewrite-focused tests passed, 0 failed. Acceptance: PARTIAL. Next:
 implement action enumeration/masking and Qiskit adapters before attribution.**
 
+## Continuation
+
+Masked actions now include cancellation, rotation merging, commutation,
+Clifford reduction and decomposition. Every accepted rewrite is checked up to
+global phase, and generated examples were cross-checked against Qiskit
+operators. Pilot outputs had maximum elementwise error below 7.03e-16.
+The Phase 08 report carries transpiler comparisons. Acceptance remains PARTIAL
+for measurement semantics, remapping and larger compositional verification.
+

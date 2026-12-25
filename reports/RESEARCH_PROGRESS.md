@@ -4,12 +4,18 @@ Last updated: 2026-12-25
 
 | Phase | Status | Evidence / blocker |
 |---|---|---|
-| 0 — Literature and novelty | IN PROGRESS | Full-text evidence review running; novelty not established |
-| I — Formal framework | PARTIAL | Draft contracts/protocol implemented; not preregistered |
-| II — Noise engine | PARTIAL | 30,000-sample AR(1) pilot: empirical 0.80178 vs 0.8 target; covariance max error 0.01961 |
-| III — Rewriting | PARTIAL | 2/2 toy local rewrites equivalent; action masks and broad rule set absent |
-| IV–XV | NOT STARTED | Prior phase gates remain open |
+| 0 — Literature and novelty | PARTIAL | Focused review and nine candidate records complete; database and full-text coverage incomplete |
+| I — Formal framework | PASS for pilot | Frozen v0.2 protocol and estimator assumptions |
+| II — Noise engine | PARTIAL | Scheduled CPTP evolution validated; measured calibrations and drift channels absent |
+| III — Rewriting | PARTIAL | Six verified action classes including no-op; unitary-only line-device pilot |
+| IV — Attribution | PASS for pilot | Immediate and terminal paired comparisons measured across three circuits |
+| V–VI — Robust RL and architecture | PARTIAL | 12 MLP checkpoints across four methods; GNN and additional RL baselines pending |
+| VII–X — Data, baselines, protocol, metrics | PARTIAL | Two exploratory studies and synthetic provenance; confirmatory corpus and freeze pending |
+| XI–XIII — Ablation, statistics, figures | PARTIAL | Matched-budget attribution ablation and exploratory figure; full ablation and inference pending |
+| XIV–XV — Application and manuscript | NOT STARTED | Optional application deferred; current official venue template unverified |
 
-Latest software verification: 10 tests passed, 0 failed, 87% package coverage
-on Python 3.13.11. Confirmatory testing remains prohibited.
+Latest software verification: 19 tests passed and 0 failed. The two exploratory
+quantum runs account for 18,224 noisy evolutions, in addition to the historical
+synthetic-statistics pilot. Confirmatory testing is pending a sealed corpus and
+frozen model-selection and inference plans.
 

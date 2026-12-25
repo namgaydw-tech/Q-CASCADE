@@ -1,3 +1,5 @@
 experiment_id,phase,status,config,seed,git_commit,simulator_evaluations,result_artifact,notes
 PILOT-VALIDATION-001,"II/III",COMPLETE,configs/pilot_noise.json,481,03029d5ddb198e73e864668677dedbb34736b587,0,artifacts/pilot/pilot_metrics.json,"30000 synthetic noise samples; 3 transpilation diagnostics; no quantum simulation or fidelity benchmark"
+PILOT-QUANTUM-001,"II–VI / VIII–XI",COMPLETE,configs/quantum_pilot.json,"17;29;43",21d8b1fd8582ef5154b2bf417155e30107131c6a,12624,artifacts/quantum_pilot/results.json,"3 training and development templates; four policies; one shifted scenario"
+PILOT-OOD-001,"VII/IX–XI",COMPLETE,configs/ood_pilot.json,910000,3b34d53,5600,artifacts/ood_pilot/results.json,"5 out-of-family 4–5-qubit circuits and two shifted scenarios; exploration only"
 

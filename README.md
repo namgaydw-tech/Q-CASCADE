@@ -9,22 +9,35 @@ validated novelty claim.
 
 ## Current scope
 
-The initial scaffold contains a reproducible synthetic noise engine, an explicit
-physical-time scheduler, a small circuit representation, local rewrite rules,
-and numerical unitary equivalence checks. See
-[`reports/RESEARCH_PROGRESS.md`](reports/RESEARCH_PROGRESS.md) for phase gates.
+The CPU research pipeline evolves noisy density matrices on a physical-time
+grid and trains an MLP to choose verified rewrites. The exploratory experiments
+used 18,224 noisy evolutions. On five out-of-family pilot circuits and two noise
+scenarios, average worst-scenario lower 10% CVaR was 0.02369 for Q-CASCADE,
+0.02848 for robust RL without attribution, and 0.01892 for the original circuits.
+The pilot evidence does not support a Q-CASCADE advantage over the robust
+control. See [the research progress record](reports/RESEARCH_PROGRESS.md).
+
+![Pilot fidelity and attribution variance](artifacts/figures/quantum_pilot.png)
 
 ## Development installation
 
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install --upgrade pip
-.venv\Scripts\python -m pip install -e ".[test]"
+.venv\Scripts\python -m pip install -r configs/environment-windows-py313.txt
+.venv\Scripts\python -m pip install torch==2.16.0+cpu --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python -m pip install -e ".[test,pilot]"
 .venv\Scripts\python -m pytest
+.venv\Scripts\python scripts/verify_quantum_pilot.py
 ```
 
-Qiskit and Aer are optional until wheel compatibility is confirmed for the
-selected Python version. No hardware-derived calibration data is included.
+Reproduce the initial quantum pilot at the source commit named in its
+`results.json` with `python scripts/run_quantum_pilot.py`. Use a separate
+checkout to preserve the archived run. Run the OOD pilot from the archived
+checkpoint commit with `python scripts/run_ood_pilot.py`. Both runners write
+results into their experiment directories. Regenerate the figure with
+`python scripts/plot_quantum_pilot.py` in an environment with Matplotlib.
+The noise scenarios use synthetic parameters.
 
 ## Reproducibility
 

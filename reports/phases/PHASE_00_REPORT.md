@@ -29,3 +29,11 @@ citation screening remains outstanding.
 **Acceptance: PARTIAL. Next phase: continue Phase I while completing systematic
 full-text novelty validation before any confirmatory study or novelty claim.**
 
+## Continuation
+
+The focused method comparison is complete, and the Seif and He preprints now
+have matched peer-reviewed DOIs in the validation table. The review supports a
+conditional contribution at the intersection of verified rewriting, paired
+noise and direct tail-risk optimization. Independent index coverage and
+full-text screening remain incomplete. See the updated literature review.
+

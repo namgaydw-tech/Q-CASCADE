@@ -2,13 +2,13 @@
   "schema_version": 1,
   "updated": "2026-12-25",
   "overall": "PARTIAL",
-  "tests": {"status": "PASS", "passed": 10, "failed": 0, "coverage_percent": 87},
-  "phase_gates": {"0": "IN_PROGRESS", "1": "PARTIAL", "2": "PARTIAL", "3": "PARTIAL"},
+  "tests": {"status": "PASS", "passed": 19, "failed": 0, "coverage_percent": 77},
+  "phase_gates": {"0": "PARTIAL", "1": "PILOT_PASS", "2": "PARTIAL", "3": "PARTIAL", "4": "PILOT_PASS", "5": "PARTIAL", "6": "PARTIAL", "7": "PARTIAL", "8": "PARTIAL", "9": "PARTIAL", "10": "PARTIAL", "11": "PARTIAL", "12": "PARTIAL", "13": "PARTIAL", "14": "NOT_STARTED", "15": "NOT_STARTED"},
   "confirmatory_testing_authorized": false,
   "latest_pilot": {
-    "artifact": "artifacts/pilot/pilot_metrics.json",
-    "sha256": "327838a0134989121746425d3935e5dcc1956349fa656b4267f29836561e5209",
-    "source_commit": "03029d5ddb198e73e864668677dedbb34736b587"
+    "artifact": "artifacts/ood_pilot/results.json",
+    "manifest": "artifacts/ood_pilot/SHA256SUMS",
+    "source_commit": "3b34d539f48e05c9fa4c8dea9bab4fdd611dfcb8"
   }
 }
 

@@ -49,7 +49,22 @@ def main():
         calls += row["evaluation_calls"] + row["optimization_calls"]
     calls += sum(row["calls"] for row in data["attribution"])
     assert calls == data["simulator_evaluations"]
-    print(f"Verified {len(seen)} hashes, {len(data['training'])} checkpoints and {calls} simulator evaluations")
+    ood_dir = ROOT / "artifacts" / "ood_pilot"
+    raw = (ood_dir / "results.json").read_bytes()
+    declared = (ood_dir / "SHA256SUMS").read_text().split()[0]
+    assert declared == hashlib.sha256(raw).hexdigest()
+    ood = json.loads(raw)
+    ood_config = subprocess.check_output(
+        ["git", "show", f"{ood['source_commit']}:configs/ood_pilot.json"], cwd=ROOT)
+    assert ood["config_sha256"] == hashlib.sha256(ood_config).hexdigest()
+    for row in ood["outcomes"]:
+        assert np.isclose(lower_cvar(row["samples"], config["alpha"]), row["cvar"])
+        if row["method"] != "original":
+            path = ARTIFACTS / f"{row['method']}-{row['seed']}.json"
+            assert row["checkpoint_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert ood["evaluations"] == sum(len(row["samples"]) for row in ood["outcomes"])
+    total = calls + ood["evaluations"]
+    print(f"Verified both studies, {len(data['training'])} checkpoints and {total} simulator evaluations")
 
 
 if __name__ == "__main__":
