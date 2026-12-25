@@ -1,0 +1,48 @@
+{
+  "config_sha256": "97afef5b88bb8ad1fb57bdb3e6fa5276ae3593d780b611ae0f151cad4d0998bf",
+  "git_commit": "03029d5ddb198e73e864668677dedbb34736b587",
+  "noise_validation": {
+    "burn_in": 1000,
+    "empirical_ar1": 0.8017838754248987,
+    "generation_seconds": 3.8499502000004213,
+    "max_abs_covariance_error": 0.019610132840242933,
+    "samples": 30000,
+    "target_ar1": 0.8
+  },
+  "process_rss_mib": 83.0703125,
+  "qiskit_transpilation": [
+    {
+      "circuit": "bell_redundant",
+      "input_depth": 4,
+      "input_gates": 4,
+      "optimized_depth": 4,
+      "optimized_gates": 4
+    },
+    {
+      "circuit": "ghz_redundant",
+      "input_depth": 5,
+      "input_gates": 5,
+      "optimized_depth": 5,
+      "optimized_gates": 5
+    },
+    {
+      "circuit": "rotation_chain",
+      "input_depth": 4,
+      "input_gates": 4,
+      "optimized_depth": 1,
+      "optimized_gates": 1
+    }
+  ],
+  "rewrite_validation": {
+    "accepted": 2,
+    "attempted": 2
+  },
+  "schema_version": 1,
+  "software": {
+    "numpy": "2.5.5",
+    "python": "3.13.11",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4"
+  },
+  "synthetic_noise": true
+}

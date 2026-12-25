@@ -9,14 +9,16 @@ check up to global phase.
 
 ## Experiments and quantitative results
 
-No research performance experiment has been run. Unit-test measurements will be
-recorded after environment setup. No baseline comparison exists.
+No research performance experiment has been run. Ten unit tests passed with 87%
+package coverage. No algorithmic baseline comparison exists.
 
 ## Resources
 
 Target host: Ryzen 7 7840HS (8 cores/16 threads), 15.31 GB RAM, Windows 11,
-Python 3.13.11. GPU details require a corrected probe. Qiskit/Aer and LaTeX were
-not installed at inspection time.
+Python 3.13.11, RTX 4050 Laptop GPU (6,141 MiB), driver 617.48. Qiskit 2.6.3 and
+Aer 0.18.4 were subsequently installed; LaTeX remains absent. GPU simulation was
+not validated.
+
 
 ## Findings, limitations, and gate
 

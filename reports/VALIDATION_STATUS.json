@@ -2,8 +2,13 @@
   "schema_version": 1,
   "updated": "2026-12-25",
   "overall": "PARTIAL",
-  "tests": {"status": "NOT_RUN", "passed": 0, "failed": 0},
+  "tests": {"status": "PASS", "passed": 10, "failed": 0, "coverage_percent": 87},
   "phase_gates": {"0": "IN_PROGRESS", "1": "PARTIAL", "2": "PARTIAL", "3": "PARTIAL"},
-  "confirmatory_testing_authorized": false
+  "confirmatory_testing_authorized": false,
+  "latest_pilot": {
+    "artifact": "artifacts/pilot/pilot_metrics.json",
+    "sha256": "327838a0134989121746425d3935e5dcc1956349fa656b4267f29836561e5209",
+    "source_commit": "03029d5ddb198e73e864668677dedbb34736b587"
+  }
 }
 
