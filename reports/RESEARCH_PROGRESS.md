@@ -1,5 +1,13 @@
 # Research progress
 
+## Final validation
+
+Evidence audit, independent 5–8-qubit extension, model analysis, scientific
+figures and research manuscript complete. Venue-specific readiness remains
+blocked pending a current VIT call. See the
+[final phase report](phases/FINAL_VALIDATION_REPORT.md) for evidence and
+limitations. The locked superiority hypothesis remains unsupported.
+
 ## V2 continuation
 
 | Work | Status | Evidence |

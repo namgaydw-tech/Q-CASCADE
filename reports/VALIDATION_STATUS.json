@@ -5,6 +5,15 @@
   "tests": {"status": "PASS", "passed": 27, "failed": 0},
   "phase_gates": {"0": "PARTIAL", "1": "PILOT_PASS", "2": "PARTIAL", "3": "PARTIAL", "4": "PILOT_PASS", "5": "PARTIAL", "6": "PARTIAL", "7": "PARTIAL", "8": "PARTIAL", "9": "PARTIAL", "10": "PARTIAL", "11": "PARTIAL", "12": "PARTIAL", "13": "PARTIAL", "14": "NOT_STARTED", "15": "NOT_STARTED"},
   "confirmatory_testing_authorized": false,
+  "final_validation": {
+    "evidence_audit": "PASS",
+    "independent_extension": "COMPLETE",
+    "venue_readiness": "BLOCKED_CURRENT_VIT_CALL_UNVERIFIED",
+    "core_evolutions": 101722,
+    "all_archived_evolutions": 106330,
+    "verified_completed_study_checkpoints": 72,
+    "verified_partial_checkpoints": 2
+  },
   "v2_locked_study": {
     "status": "COMPLETE",
     "broader_confirmatory_testing_authorized": false,

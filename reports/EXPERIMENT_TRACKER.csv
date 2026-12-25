@@ -4,4 +4,5 @@ PILOT-QUANTUM-001,"II–VI / VIII–XI",COMPLETE,configs/quantum_pilot.json,"17;
 PILOT-OOD-001,"VII/IX–XI",COMPLETE,configs/ood_pilot.json,910000,3b34d53,5600,artifacts/ood_pilot/results.json,"5 out-of-family 4–5-qubit circuits and two shifted scenarios; exploration only"
 V2-DEVELOPMENT-001,V2,COMPLETE,configs/budget_v2.json,"17;29;43",6179cfe,53578,artifacts/budget_v2/results.json,"141116 requested; 51 checkpoints and all allocation conditions"
 V2-CONFIRMATORY-001,V2,COMPLETE,configs/budget_v2_confirmatory.json,"137;149;163",44ff13c0d92bf4600e3589d015006ed6140c382a,28112,artifacts/budget_v2_confirmatory/results.json,"53712 requested; frozen 12-circuit holdout and matched actual training budget"
+FINAL-EXTENSION-001,FINAL,COMPLETE,configs/final_extension.json,841962,b25568c,1808,artifacts/final_extension/results.json,"4336 requested including scalar checks; eight separate 5–8-qubit cases"
 

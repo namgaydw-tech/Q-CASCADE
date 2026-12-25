@@ -1,5 +1,16 @@
 # Q-CASCADE
 
+Final research archive. Five completed core studies account for **101,722
+actual noisy evolutions**. The separate 5–8-qubit extension evaluated eight
+new circuits with frozen policies. V2 averaged 0.07218 worst-scenario CVaR
+versus 0.07240 for robust RL. The locked study's practically meaningful
+superiority hypothesis remains unsupported.
+
+[Final report](reports/FINAL_TECHNICAL_REPORT.md) ·
+[Manuscript](manuscript/main.pdf) ·
+[Overleaf source](manuscript/overleaf_final.zip) ·
+[Figure atlas](manuscript/final_figure_atlas.pdf)
+
 Q-CASCADE is a research framework for studying equivalence-preserving quantum
 circuit rewriting under spatially and temporally correlated synthetic noise.
 The intended method combines paired counterfactual evaluation with a
@@ -38,6 +49,7 @@ py -3.13 -m venv .venv
 .venv\Scripts\python -m pytest
 .venv\Scripts\python scripts/verify_quantum_pilot.py
 .venv\Scripts\python scripts/verify_budget_v2.py
+.venv\Scripts\python scripts/audit_final_evidence.py
 ```
 
 Reproduce the initial quantum pilot at the source commit named in its
@@ -57,6 +69,15 @@ Use `OPENBLAS_NUM_THREADS=1` for the profiled CPU configuration. The optional
 MQT benchmark profile uses `mqt.bench==2.4.0` and
 `python scripts/profile_mqt.py`. Compile the manuscript with
 `tectonic --outdir manuscript manuscript/main.tex`.
+
+The independent width extension was frozen at `b25568c`. To reproduce it,
+use a separate checkout of that commit, install `mqt.bench==2.4.0`, set
+`OPENBLAS_NUM_THREADS=1`, and run `python scripts/run_final_extension.py`.
+The runner refuses to overwrite a completed archive. Install
+`matplotlib==3.10.9` and run `python scripts/plot_final_evidence.py` to
+regenerate its nine data or schematic views plus the architecture panel.
+The default GitHub archive is a research release. It does not certify
+readiness for a current VIT venue.
 
 ## Reproducibility
 

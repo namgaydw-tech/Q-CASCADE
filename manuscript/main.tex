@@ -2,8 +2,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,float}
 \usepackage[hidelinks]{hyperref}
-\title{Budget-Adaptive Counterfactual Credit for Quantum Circuit Rewriting\\
-\large A Matched-Simulation Study of Q-CASCADE}
+\title{Q-CASCADE: Evaluating Counterfactual Credit Assignment Under
+Computational Budget Constraints in Noise-Adaptive Quantum Circuit Rewriting}
 \author{Namgay D Wangchuk\\JAIN (Deemed-to-be University), Bengaluru, India}
 \date{}
 \begin{document}
@@ -19,12 +19,20 @@ mean worst-scenario CVaR by \(+0.000452\) relative to robust reinforcement
 learning without attribution, with a circuit-level paired 95\% bootstrap
 interval of \([-0.000007,0.001230]\). The upper bound falls below the
 predeclared meaningful gain of 0.01. Qiskit level 3 achieved the highest
-average CVaR. Shared noise reduced gradient variance in a calibration
+average locked CVaR. An independent descriptive extension on eight
+5--8-qubit circuits returned 0.07218 for V2 and 0.07240 for the robust
+control. Shared noise reduced gradient variance in a calibration
 setting, but the effect did not yield a meaningful gain under the tested
 training budget and circuit mix.
 \end{abstract}
 
-\section{Scope and related work}
+\section{Introduction and related work}
+A rewrite can preserve an ideal circuit while changing its exposure to
+time-correlated errors. Paired counterfactuals estimate that local change
+under a shared noise field. They spend simulator calls that could otherwise
+improve coverage of factual actions and low-fidelity tails. This study
+measures that resource trade-off directly.
+
 Quarl learns discrete circuit rewrites using graph representations
 \cite{quarl}. CARL learns crosstalk-aware mapping and routing
 \cite{carl}. Context-aware compilation can compensate correlated errors at
@@ -33,7 +41,9 @@ shifted noise in continuous parameter search \cite{he}. Our experiment asks
 whether simulation calls spent on counterfactual continuations improve
 discrete rewrite selection at equal cost. Policy-gradient control variates
 and adaptive rollout allocation have methodological precedents
-\cite{wu,sampling}. We claim no priority for either component.
+\cite{wu,sampling}. The scoped gap is the empirical relationship between
+paired contrast precision and learned tail fidelity at equal simulator
+cost. We claim no priority for either component.
 
 \section{Circuit semantics and physical noise}
 Let a circuit state contain an ordered operation list, physical wiring, its
@@ -56,6 +66,10 @@ independent local depolarization on each operand. Output fidelity is
 Each branch has a shared absolute time origin and its own completion time.
 
 \section{Risk objective and allocation}
+V1 evaluates one reference continuation at every rewrite step. With two
+decisions this spends two reference calls for each factual rollout. V2
+presamples a subset of reference slots. The zero-reference control spends
+its entire training budget on factual rollouts.
 For scenario \(j\), threshold \(\eta_j\), and \(\alpha=0.10\), optimize
 \[
   \max_{\pi}\min_j\max_{\eta_j}
@@ -152,6 +166,39 @@ cancelled both redundant CNOT pairs and finished with four operations.
 The difference exposes a short-horizon exploration failure. Qiskit can apply
 multiple passes, while the learned policy in these studies selects two
 local actions.
+
+\paragraph{Variance per unit of budget.}
+For independent rollouts costing \(c\) calls each, the trace variance of
+their mean at fixed total cost is proportional to \(c\) times the single
+rollout trace variance. In the higher-noise first-decision probe this
+quantity was 0.07397 for factual-only, 0.00255 for paired, and 0.28043 for
+independent references. The paired diagnostic is about 3.5\% of the
+factual-only variance at equal requested cost. The weaker scenario had
+no tail contributions at the diagnostic threshold. These probes fix
+the policy and threshold. They do not estimate the variance of the full
+multi-update learning process. Finite tail coverage and fewer factual
+rollouts persist even when a sampled reference reduces local variance.
+
+\section{Independent width extension}
+Freeze a separate configuration, generate eight new 5--8-qubit circuits
+and evaluate the three previously locked checkpoints per learned method.
+The extension includes QFT, Grover, GHZ, QAOA, random and two dressed
+MQT Bench GHZ circuits. It uses independent evaluation seeds and two
+shifted synthetic scenarios. Exact operator equivalence was verified for
+all output circuits. Across eight cases, mean worst-scenario CVaR was
+0.07217 for original circuits, 0.07091 for Qiskit level 3, 0.07118 for robust
+greedy, 0.07240 for robust RL, 0.07264 for V1 and 0.07218 for V2. These
+descriptive rankings differ from the locked study. Only 16--24 histories
+per scenario and circuit contribute to each extension estimate. The
+extension does not re-estimate the locked endpoint.
+
+The development, locked and extension studies accounted for 83,498 actual
+evolutions. Earlier completed quantum experiments bring the core archival
+total to 101,722. Training remained on CPU. The locked study peaked at
+416.27 MiB, while the extension process peaked at 816.07 MiB. The complete
+figure atlas documents the circuit replay, noise correlations, fidelity
+distributions, CVaR, effect uncertainty, gradient variance, allocation
+sensitivity and CPU scaling.
 
 \section{Limitations and reproducibility}
 The scenarios use synthetic fields, ideal gate-end kicks and a small line

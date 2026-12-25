@@ -1,0 +1,250 @@
+[
+  {
+    "doi": "10.1109/2575-8411.2026.00043",
+    "link": "https://doi.org/10.1109/2575-8411.2026.00043",
+    "title": "CARL: Crosstalk-Aware Quantum Compilation Based on Reinforcement Learning",
+    "title_matches": true,
+    "venue": [
+      "2026 IEEE 46th International Conference on Distributed Computing Systems (ICDCS)"
+    ],
+    "year": 2026,
+    "online": null,
+    "published_print": [
+      [
+        2026,
+        6
+      ]
+    ],
+    "retraction_metadata": [],
+    "authors": [
+      "Xiangzhi Zhang",
+      "Yu Liu",
+      "Yingling Mao",
+      "Xu Xu",
+      "Yuanyuan Yang"
+    ]
+  },
+  {
+    "doi": "10.1145/3649831",
+    "link": "https://doi.org/10.1145/3649831",
+    "title": "Quarl: A Learning-Based Quantum Circuit Optimizer",
+    "title_matches": true,
+    "venue": [
+      "Proceedings of the ACM on Programming Languages"
+    ],
+    "year": 2024,
+    "online": [
+      [
+        2024,
+        4,
+        29
+      ]
+    ],
+    "published_print": [
+      [
+        2024,
+        4,
+        29
+      ]
+    ],
+    "retraction_metadata": [],
+    "authors": [
+      "Zikun Li",
+      "Jinjun Peng",
+      "Yixuan Mei",
+      "Sina Lin",
+      "Yi Wu",
+      "Oded Padon",
+      "Zhihao Jia"
+    ]
+  },
+  {
+    "doi": "10.1109/tcad.2023.3340608",
+    "link": "https://doi.org/10.1109/tcad.2023.3340608",
+    "title": "Noise Adaptive Quantum Circuit Mapping Using Reinforcement Learning and Graph Neural Network",
+    "title_matches": true,
+    "venue": [
+      "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems"
+    ],
+    "year": 2024,
+    "online": null,
+    "published_print": [
+      [
+        2024,
+        5
+      ]
+    ],
+    "retraction_metadata": [],
+    "authors": [
+      "Vedika Saravanan",
+      "Samah M. Saeed"
+    ]
+  },
+  {
+    "doi": "10.1109/isca59077.2024.00031",
+    "link": "https://doi.org/10.1109/isca59077.2024.00031",
+    "title": "Suppressing Correlated Noise in Quantum Computers via Context-Aware Compiling",
+    "title_matches": true,
+    "venue": [
+      "2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture (ISCA)"
+    ],
+    "year": 2024,
+    "online": null,
+    "published_print": [
+      [
+        2024,
+        6,
+        29
+      ]
+    ],
+    "retraction_metadata": [],
+    "authors": [
+      "Alireza Seif",
+      "Haoran Liao",
+      "Vinay Tripathi",
+      "Kevin Krsulich",
+      "Moein Malekakhlagh",
+      "Mirko Amico",
+      "Petar Jurcevic",
+      "Ali Javadi-Abhari"
+    ]
+  },
+  {
+    "doi": "10.1109/tqe.2024.3409309",
+    "link": "https://doi.org/10.1109/tqe.2024.3409309",
+    "title": "Distributionally Robust Variational Quantum Algorithms With Shifted Noise",
+    "title_matches": true,
+    "venue": [
+      "IEEE Transactions on Quantum Engineering"
+    ],
+    "year": 2024,
+    "online": null,
+    "published_print": [
+      [
+        2024
+      ]
+    ],
+    "retraction_metadata": [],
+    "authors": [
+      "Zichang He",
+      "Bo Peng",
+      "Yuri Alexeev",
+      "Zheng Zhang"
+    ]
+  },
+  {
+    "doi": "10.1007/s00521-022-07960-5",
+    "link": "https://doi.org/10.1007/s00521-022-07960-5",
+    "title": "Difference rewards policy gradients",
+    "title_matches": true,
+    "venue": [
+      "Neural Computing and Applications"
+    ],
+    "year": 2022,
+    "online": [
+      [
+        2022,
+        11,
+        11
+      ]
+    ],
+    "published_print": [
+      [
+        2025,
+        7
+      ]
+    ],
+    "retraction_metadata": [],
+    "authors": [
+      "Jacopo Castellini",
+      "Sam Devlin",
+      "Frans A. Oliehoek",
+      "Rahul Savani"
+    ]
+  },
+  {
+    "doi": "10.1145/3297858.3304075",
+    "link": "https://doi.org/10.1145/3297858.3304075",
+    "title": "Noise-Adaptive Compiler Mappings for Noisy Intermediate-Scale Quantum Computers",
+    "title_matches": true,
+    "venue": [
+      "Proceedings of the Twenty-Fourth International Conference on Architectural Support for Programming Languages and Operating Systems"
+    ],
+    "year": 2019,
+    "online": [
+      [
+        2019,
+        4,
+        4
+      ]
+    ],
+    "published_print": [
+      [
+        2019,
+        4,
+        4
+      ]
+    ],
+    "retraction_metadata": [],
+    "authors": [
+      "Prakash Murali",
+      "Jonathan M. Baker",
+      "Ali Javadi-Abhari",
+      "Frederic T. Chong",
+      "Margaret Martonosi"
+    ]
+  },
+  {
+    "doi": "10.1109/hpca53966.2022.00057",
+    "link": "https://doi.org/10.1109/hpca53966.2022.00057",
+    "title": "QuantumNAS: Noise-Adaptive Search for Robust Quantum Circuits",
+    "title_matches": true,
+    "venue": [
+      "2022 IEEE International Symposium on High-Performance Computer Architecture (HPCA)"
+    ],
+    "year": 2022,
+    "online": null,
+    "published_print": [
+      [
+        2022,
+        4
+      ]
+    ],
+    "retraction_metadata": [],
+    "authors": [
+      "Hanrui Wang",
+      "Yongshan Ding",
+      "Jiaqi Gu",
+      "Yujun Lin",
+      "David Z. Pan",
+      "Frederic T. Chong",
+      "Song Han"
+    ]
+  },
+  {
+    "doi": "10.22331/q-2020-04-20-256",
+    "link": "https://doi.org/10.22331/q-2020-04-20-256",
+    "title": "Improving Variational Quantum Optimization using CVaR",
+    "title_matches": true,
+    "venue": [
+      "Quantum"
+    ],
+    "year": 2020,
+    "online": [
+      [
+        2020,
+        4,
+        20
+      ]
+    ],
+    "published_print": null,
+    "retraction_metadata": [],
+    "authors": [
+      "Panagiotis Kl. Barkoutsos",
+      "Giacomo Nannicini",
+      "Anton Robert",
+      "Ivano Tavernelli",
+      "Stefan Woerner"
+    ]
+  }
+]

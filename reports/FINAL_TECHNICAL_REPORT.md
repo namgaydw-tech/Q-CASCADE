@@ -1,4 +1,17 @@
-# Technical report — exploratory milestone
+# Q-CASCADE final technical report
+
+Final evidence audit, independent benchmark extension, model analysis,
+visualization and research manuscript are complete. VIT venue readiness is
+blocked by the absence of a verifiable current call. The locked practical
+superiority hypothesis remains unsupported. The extension's paired descriptive
+mean was 0.072182 for V2 and 0.072404 for robust RL, without reuse of the
+locked holdout as new evidence. Five completed core quantum experiments
+account for 101,722 actual evolutions. With separately identified diagnostic
+and partial runs, the archived total is 106,330.
+
+The [final phase report](phases/FINAL_VALIDATION_REPORT.md) contains reconciled
+counts, all six baselines, variance per computational cost, latency caveats,
+the venue check and the release audit scope.
 
 ## V2 confirmatory continuation
 
