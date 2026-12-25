@@ -48,6 +48,8 @@ def _single_qubit_matrix(operation: Operation) -> ComplexMatrix:
         return np.diag([1, 1j]).astype(complex)
     if name == "SDG":
         return np.diag([1, -1j]).astype(complex)
+    if name == "SX":
+        return 0.5 * np.array([[1 + 1j, 1 - 1j], [1 - 1j, 1 + 1j]])
     if name in {"RX", "RZ"} and operation.parameter is None:
         raise ValueError(f"{name} requires a parameter")
     theta = float(operation.parameter or 0.0)
@@ -61,10 +63,21 @@ def _single_qubit_matrix(operation: Operation) -> ComplexMatrix:
 def _expanded_matrix(operation: Operation, qubit_count: int) -> ComplexMatrix:
     if any(q < 0 or q >= qubit_count for q in operation.qubits):
         raise ValueError("qubit index outside circuit")
-    if operation.name.upper() == "CX":
+    if operation.name.upper() in {"CX", "CP", "SWAP"}:
         if len(operation.qubits) != 2 or operation.qubits[0] == operation.qubits[1]:
-            raise ValueError("CX requires distinct control and target")
-        return _cx_matrix(qubit_count, operation.qubits[0], operation.qubits[1])
+            raise ValueError("two-qubit gates require distinct operands")
+        a, b = operation.qubits
+        name = operation.name.upper()
+        if name == "CX":
+            return _cx_matrix(qubit_count, a, b)
+        indices = np.arange(2**qubit_count)
+        if name == "CP":
+            if operation.parameter is None:
+                raise ValueError("CP requires a parameter")
+            both = ((indices >> a) & (indices >> b)) & 1
+            return np.diag(np.exp(1j * operation.parameter * both))
+        different = ((indices >> a) ^ (indices >> b)) & 1
+        return np.eye(len(indices), dtype=complex)[indices ^ (different * ((1 << a) | (1 << b)))]
     if len(operation.qubits) != 1:
         raise ValueError("single-qubit operation requires exactly one qubit")
     matrices = [np.eye(2, dtype=complex) for _ in range(qubit_count)]

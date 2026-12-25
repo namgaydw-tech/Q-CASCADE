@@ -15,7 +15,7 @@ class RewriteResult:
     equivalent: bool
 
 
-_SELF_INVERSE = {"X", "Y", "Z", "H", "CX"}
+_SELF_INVERSE = {"X", "Y", "Z", "H", "CX", "SWAP"}
 _INVERSE_PAIRS = {("S", "SDG"), ("SDG", "S")}
 
 
