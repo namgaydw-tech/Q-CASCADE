@@ -1,0 +1,19 @@
+{
+  "alpha": 0.1,
+  "total_per_scenario_round": 60,
+  "equal_factual_per_scenario_round": 48,
+  "rounds": 6,
+  "seeds": [17, 29, 43],
+  "proportions": [0, 0.05, 0.1, 0.2, 0.3, 0.5],
+  "design_seeds": {"train": 6101, "calibration": 7209, "development": 8351},
+  "samples": 64,
+  "drift": {"tick": 12, "scale": 1.6},
+  "train_scenarios": [
+    {"gate_error": 0.008, "z": 0.025, "zz": 0.014, "correlation_ticks": 3, "spatial": 0.25},
+    {"gate_error": 0.018, "z": 0.045, "zz": 0.026, "correlation_ticks": 7, "spatial": 0.65}
+  ],
+  "development_scenarios": [
+    {"gate_error": 0.013, "z": 0.04, "zz": 0.015, "correlation_ticks": 2, "spatial": 0.1},
+    {"gate_error": 0.01, "z": 0.06, "zz": 0.032, "correlation_ticks": 9, "spatial": 0.8}
+  ]
+}
