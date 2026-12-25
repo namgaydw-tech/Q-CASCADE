@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,float}
+\usepackage[hidelinks]{hyperref}
+\title{Budget-Adaptive Counterfactual Credit for Quantum Circuit Rewriting\\
+\large A Matched-Simulation Study of Q-CASCADE}
+\author{Namgay D Wangchuk\\JAIN (Deemed-to-be University), Bengaluru, India}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluate whether allocating a fixed simulator budget between factual
+rollouts and paired counterfactual continuations improves the lower-tail
+fidelity of equivalence-preserving quantum circuit rewrites. We model
+correlated Z and ZZ fluctuations on a physical-time grid and train a masked
+policy to optimize worst-scenario lower-10\% conditional value at risk (CVaR).
+In a locked study of twelve five-qubit circuits, adaptive allocation changed
+mean worst-scenario CVaR by \(+0.000452\) relative to robust reinforcement
+learning without attribution, with a circuit-level paired 95\% bootstrap
+interval of \([-0.000007,0.001230]\). The upper bound falls below the
+predeclared meaningful gain of 0.01. Qiskit level 3 achieved the highest
+average CVaR. Shared noise reduced gradient variance in a calibration
+setting, but the effect did not yield a meaningful gain under the tested
+training budget and circuit mix.
+\end{abstract}
+
+\section{Scope and related work}
+Quarl learns discrete circuit rewrites using graph representations
+\cite{quarl}. CARL learns crosstalk-aware mapping and routing
+\cite{carl}. Context-aware compilation can compensate correlated errors at
+execution time \cite{seif}. Distributionally robust VQA optimization addresses
+shifted noise in continuous parameter search \cite{he}. Our experiment asks
+whether simulation calls spent on counterfactual continuations improve
+discrete rewrite selection at equal cost. Policy-gradient control variates
+and adaptive rollout allocation have methodological precedents
+\cite{wu,sampling}. We claim no priority for either component.
+
+\section{Circuit semantics and physical noise}
+Let a circuit state contain an ordered operation list, physical wiring, its
+as-soon-as-possible schedule and the remaining rewrite steps. The action mask
+admits only rewrites in the fixed gate basis and line coupling whose exact
+unitary agrees with the input up to global phase numerically. The policy ranks
+actions with an 18-input, 32-hidden-unit MLP with 641 parameters and a softmax.
+It can cancel adjacent inverse gates, merge same-axis rotations, commute
+eligible gates, simplify Clifford patterns, decompose an X gate, or take no-op.
+
+Each 20 ns tick applies the conditional unitary
+\[
+  U_k=\exp\left[-\frac{i}{2}\left(\sum_q a_{q,k} Z_q
+     +\sum_{(q,r)} b_{qr,k}Z_q Z_r\right)\right].
+\]
+An equicorrelated multivariate stationary Ornstein--Uhlenbeck process supplies
+the coefficients. Ideal gates act at scheduled gate ends, followed by
+independent local depolarization on each operand. Output fidelity is
+\(F=\langle\psi_{\rm ideal}|\rho|\psi_{\rm ideal}\rangle\) for the zero input.
+Each branch has a shared absolute time origin and its own completion time.
+
+\section{Risk objective and allocation}
+For scenario \(j\), threshold \(\eta_j\), and \(\alpha=0.10\), optimize
+\[
+  \max_{\pi}\min_j\max_{\eta_j}
+     \left\{\eta_j-\alpha^{-1}\mathbb E_j[(\eta_j-F)_+]\right\}.
+\]
+Use scenario-specific empirical quantiles and choose the active worst
+scenario from the preceding batch. For a fixed threshold and active scenario,
+define \(G(F)=-\alpha^{-1}(\eta_j-F)_+\). Let \(I_t\) mark a sampled reference
+slot and \(\ell_t=\nabla\log\pi(A_t\mid H_t)\). The update uses
+\[
+  \sum_t \ell_t \bigl(G(F)-I_t G(F_t^{\rm ref})\bigr).
+\]
+The reference forces no-op at the pre-action state and samples subsequent
+policy actions independently. Conditional on history, noise, reference
+randomness and the prechosen slot, \(I_tG(F_t^{\rm ref})\) is action independent.
+Since \(\mathbb E[\ell_t\mid H_t]=0\), subtracting this detached term preserves
+the fixed-threshold score expectation. Selecting slots using factual actions
+would generally break this argument.
+
+\paragraph{Training pseudocode.}
+\begin{enumerate}
+\item Estimate paired and unpaired gradient trace variance on a calibration
+bank. Give the scenario with larger paired variance reduction 30\% reference
+slots and the other 10\%.
+\item At each update, reserve factual and reference calls per scenario.
+Sample reference slots before factual actions and roll out the current policy.
+\item Evolve factual and sampled reference outputs, pairing their noise
+histories. Update using the active scenario and thresholds from the last batch.
+\item Record empirical CVaR and quantiles for the next update. Save the final
+policy at the fixed iteration count.
+\end{enumerate}
+Dense state evolution stores \(O(4^n)\) complex entries and dense gate
+multiplication costs \(O(8^n)\) per gate in the worst case. A batch of
+\(b\) states multiplies storage by \(b\). Cache deterministic circuit
+preparations and exact request matches separately from the statistical
+estimator. Track both requested and actual evolutions.
+
+\section{Experiments}
+The development suite includes Bell, GHZ, QFT, Grover, Bernstein--Vazirani,
+QAOA and random circuits. The 51 runs span six fixed fractions, adaptive
+allocation, independent reference fields, equal-factual-rollout diagnostics,
+mean-reward controls, and Qiskit-preoptimized initialization.
+The locked study uses four new five-qubit instances in each of three families
+(Bernstein--Vazirani, QAOA and random). Three new policy seeds, two shifted noise
+scenarios and 160 independent fields per circuit and scenario were specified
+before generating held-out circuits. The three learned arms spent 720 actual
+training evolutions per seed. Fidelity evaluation shares histories across
+methods. For each output, take the worse of the two scenario tails and then
+average over training seeds within each circuit.
+Intervals resample circuits within family and condition on the seed set.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{budget_v2.pdf}
+\caption{Development CVaR by allocation and locked circuit-level contrasts.
+The band is the interval for the mean across held-out circuits.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Mean worst-scenario lower-10\% CVaR in the locked study.}
+\begin{tabular}{lr}
+\toprule
+Method & CVaR\\
+\midrule
+Original circuit & 0.104095\\
+Robust greedy & 0.104978\\
+Robust RL without attribution & 0.106202\\
+Q-CASCADE V1 & 0.110831\\
+Q-CASCADE V2 & 0.106654\\
+Qiskit level 3 & 0.128331\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and failure analysis}
+In development at equal requested cost, fixed 20\% attained 0.18640 CVaR
+and adaptive allocation attained 0.18632, versus 0.17881 for robust RL
+without attribution. Pairing and independent references at fixed 20\%
+produced the same reported CVaR. In the fixed-threshold higher-noise
+gradient probe, measured trace variance was 0.07397 without a reference,
+0.00128 with a paired reference and 0.14021 with an independent reference.
+The lower-noise probe had zero tail-gradient variance in all conditions.
+Under an abrupt increase in coherent fluctuation amplitude, adaptive
+development CVaR decreased from 0.18632 to 0.16126.
+
+The locked estimate and interval fall below the meaningful gain threshold.
+V2 and the robust control had identical CVaR on eight circuits. Their main
+difference arose within Bernstein--Vazirani. Qiskit level 3 also scored
+0.05559 in a retrospective replay on the original out-of-family noise cases.
+On the original Bell-pair failure, two V1 policies spent both decisions on
+commuting gates and retained eight operations. Two robust-control seeds
+cancelled both redundant CNOT pairs and finished with four operations.
+The difference exposes a short-horizon exploration failure. Qiskit can apply
+multiple passes, while the learned policy in these studies selects two
+local actions.
+
+\section{Limitations and reproducibility}
+The scenarios use synthetic fields, ideal gate-end kicks and a small line
+coupling. Conclusions apply to these circuit templates, noise scenarios,
+seeds and rollout budgets. Correlated noise can reduce a paired fidelity
+estimator's variance while the tail transform, score weights and fewer
+factual rollouts alter policy learning. Finite-sample active scenario and
+threshold estimates remain noisy. The study does not establish hardware
+performance, general-scale convergence, or the value of richer adaptive
+policies. All circuits, manifests, scripts, final checkpoints and simulator
+counts are versioned in the local checkout of the
+\href{https://github.com/namgaydw-tech/Q-CASCADE}{Q-CASCADE repository}.
+The archival replay verifies
+checkpoint hashes and reproduces the locked contrast from raw fidelities.
+
+\begin{thebibliography}{9}
+\bibitem{quarl} Li et al. Quarl: A Learning-Based Quantum Circuit Optimizer.
+\emph{PACMPL}, 2024. \href{https://doi.org/10.1145/3649831}{DOI}.
+\bibitem{carl} Zhang et al. CARL: Crosstalk-Aware Quantum Compilation Based
+on Reinforcement Learning. \emph{ICDCS}, 2026.
+\href{https://doi.org/10.1109/2575-8411.2026.00043}{DOI}.
+\bibitem{seif} Seif et al. Suppressing Correlated Noise in Quantum Computers
+via Context-Aware Compiling. \emph{ISCA}, 2024.
+\href{https://doi.org/10.1109/ISCA59077.2024.00031}{DOI}.
+\bibitem{he} He et al. Distributionally Robust Variational Quantum Algorithms
+With Shifted Noise. \emph{IEEE TQE}, 2024.
+\href{https://doi.org/10.1109/TQE.2024.3409309}{DOI}.
+\bibitem{wu} Wu et al. Variance Reduction for Policy Gradient with
+Action-Dependent Factorized Baselines. \href{https://arxiv.org/abs/1803.07246}{arXiv:1803.07246}.
+\bibitem{sampling} Designing Instance-Level Sampling Schedules via REINFORCE with
+James--Stein Shrinkage. \href{https://arxiv.org/abs/2511.22177}{arXiv:2511.22177}.
+\end{thebibliography}
+\end{document}

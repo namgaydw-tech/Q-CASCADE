@@ -1,5 +1,30 @@
 # Technical report — exploratory milestone
 
+## V2 confirmatory continuation
+
+The frozen confirmatory study found no meaningful improvement from the tested
+adaptive allocation policy at equal simulator budgets. Worst-scenario lower-10%
+CVaR was 0.106654 versus 0.106202 for the robust control, giving a paired effect
+of +0.000452 and a 95% interval of [−0.000007, +0.001230]. The +0.01 threshold
+was set before generating the held-out cases. V1 scored 0.110831 and Qiskit
+level 3 led with 0.128331. Eight circuits tied for V2 and the primary control.
+
+The development and locked studies ran 81,690 actual noisy evolutions across
+194,828 requests and retained 60 new study checkpoints, each with 641
+parameters. Diagnostic simulations and archived partial profiling runs are
+reported separately. The locked run took 80.93 s and peaked at 416.27 MiB on
+CPU. All results, raw fidelities, QASM circuits, code and manifests are local.
+The measured primary outcome was retained without tuning the holdout.
+
+The [V2 phase records](RESEARCH_PROGRESS.md) give the root cause, drift,
+preoptimization, equal-factual diagnostic and baseline details. The
+[manuscript](../manuscript/main.pdf) reports the bounded negative finding.
+The result generalizes only to the tested synthetic setting. Broad external
+corpus validation, full literature coverage, larger-width training and venue
+format validation remain open.
+
+## Historical exploratory milestone
+
 Project status is PARTIAL. The first protocol and attribution gates passed for
 pilot use. The exploratory experiments establish a working CPU pipeline with
 19 passing tests, 12 checkpoints and 18,224 counted noisy circuit evolutions.

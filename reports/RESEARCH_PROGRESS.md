@@ -1,5 +1,25 @@
 # Research progress
 
+## V2 continuation
+
+| Work | Status | Evidence |
+|---|---|---|
+| V1 root-cause replay | PASS | Bell-pair decisions reconstructed and all historical cases retained |
+| Budget-adaptive allocation and CPU batching | PASS | Action-independent slot proof, requested/actual counts and scalar agreement |
+| Development and baseline sweep | PASS at pilot scale | 51 runs with separate equal-total and equal-factual conditions |
+| Locked confirmatory study | COMPLETE | 12 five-qubit circuits, three seeds, 720 actual training calls per policy and seed |
+| Meaningful V2 improvement | UNSUPPORTED | +0.000452 CVaR, paired interval [−0.000007, +0.001230] |
+| External benchmark scaling | PARTIAL | MQT Bench GHZ verified up to eight qubits, without large-width policy training |
+| Manuscript | COMPLETE as research manuscript | Generic LaTeX format, with a current official conference template still unverified |
+
+The records below describe the prior exploratory milestone. The V2 locked
+experiment supersedes the earlier statement that confirmatory evaluation
+remains pending at every scale. Broader validation and release remain pending.
+
+See [root cause](phases/PHASE_V2_01_ROOT_CAUSE.md),
+[development](phases/PHASE_V2_02_DEVELOPMENT.md), and
+[locked comparison](phases/PHASE_V2_03_CONFIRMATORY.md).
+
 Last updated: 2026-12-25
 
 | Phase | Status | Evidence / blocker |

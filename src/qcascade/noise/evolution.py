@@ -51,8 +51,8 @@ class PreparedCircuit:
 
     def __init__(self, circuit, coupling=None):
         self.width = circuit.num_qubits
-        if circuit.num_clbits or not 1 <= self.width <= 5:
-            raise ValueError("expected a unitary circuit with one to five qubits")
+        if circuit.num_clbits or not 1 <= self.width <= 8:
+            raise ValueError("expected a unitary circuit with one to eight qubits")
         operations = [(i.operation.name, tuple(circuit.find_bit(q).index for q in i.qubits))
                       for i in circuit.data]
         if coupling is not None and any(len(q) == 2 and q not in coupling for _, q in operations):
