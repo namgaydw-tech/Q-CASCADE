@@ -1,0 +1,7 @@
+# Keep checksummed files byte-identical across platforms.
+/artifacts/pilot/** -text
+/artifacts/quantum_pilot/** -text whitespace=cr-at-eol
+/artifacts/ood_pilot/** -text whitespace=cr-at-eol
+/configs/ood_pilot.json text eol=lf
+/configs/pilot_noise.json text eol=lf
+/configs/quantum_pilot.json text eol=lf

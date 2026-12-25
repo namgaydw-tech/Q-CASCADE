@@ -1,0 +1,16 @@
+{
+  "alpha": 0.1,
+  "samples": 80,
+  "noise_seed_base": 910000,
+  "circuits": [
+    {"family": "bell_pairs", "width": 4, "seed": 141},
+    {"family": "ising", "width": 4, "seed": 142},
+    {"family": "ising", "width": 5, "seed": 143},
+    {"family": "brickwork", "width": 4, "seed": 144},
+    {"family": "brickwork", "width": 5, "seed": 145}
+  ],
+  "scenarios": [
+    {"gate_error": 0.025, "z": 0.085, "zz": 0.04, "correlation_ticks": 2, "spatial": 0.1},
+    {"gate_error": 0.006, "z": 0.16, "zz": 0.12, "correlation_ticks": 12, "spatial": 0.83}
+  ]
+}
