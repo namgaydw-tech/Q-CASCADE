@@ -1,0 +1,145 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{measured}
+\title{Q-CASCADE V3 Advanced Continuation\\
+Instrument Semantics, Device Noise and Multilevel Risk in Quantum Circuit Rewriting}
+\author{Namgay D Wangchuk}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend prior quantum circuit rewriting experiments with outcome-conditioned
+semantic verification, topology-aware noise channels, and a three-level
+fixed-threshold estimator. The advanced evidence contains \ExactCalls{}
+exact fidelity evaluations and \TrajectoryCalls{} statevector trajectory draws.
+In the sealed six-root estimator transfer, the geometric ratio of mean-squared
+error times wall seconds relative to exact sampling was \RiskRatio{}
+(95\% interval \RiskInterval{}). The prespecified efficiency criterion was
+\RiskDecision{}. A separate search at widths 5--16 found equivalent local
+rewrites and evaluated conditional mean fidelity on independent histories.
+The wide experiments did not meet the sample requirement for lower-tail risk
+inference. We preserve the earlier negative Q-CASCADE findings.
+\end{abstract}
+
+\section{Scope and prior work}
+An instrument specifies both the probability of each outcome and the
+associated subnormalized quantum operation \cite{davies,choi,dynamic}.
+ZX-based verification and generated gate identities provide different
+approaches to equivalence and rewriting \cite{zx,quartz}. Experimental
+noise spectroscopy demonstrates why the assumed covariance and clock matter
+\cite{qiu}. Multilevel Monte Carlo and control-variate methods establish the
+statistical ingredients for this continuation \cite{giles,nested,mfmc}.
+The research question is whether coupling these ingredients helps under a
+measured resource envelope. The work does not assert priority for any of them.
+
+\section{Semantics, device channels and routing}
+We compile a bounded dynamic circuit into outcome maps on arbitrary quantum
+inputs. Measurement applies the corresponding projector and writes a classical
+bit. Reset uses the two collapse-and-prepare Kraus operators. Classical equality
+selects a supported branch. Maps for overwritten outcomes add. Equivalence
+requires agreement of all outcome Choi matrices. This is stronger than a
+match of probabilities for the all-zero input. Dense instrumentation is
+limited to four quantum wires and eight classical bits.
+
+The time model applies relaxation and phase damping on every physical tick,
+including idle periods. It also applies coherent Z and edge ZZ rotations and
+gate-local depolarization. Independent asymmetric flips model terminal
+readout. A convex mixture of the identity and a normalized endpoint Gram
+matrix gives a positive semidefinite covariance. The two-wire channel matched
+an Aer superoperator reference to a maximum Choi entry error of \ChoiError{}.
+The topology study covers line, ring and grid simulation and validates a
+19-site heavy-hex graph construction. One historical IBM snapshot supplies
+thermal constants and gate durations for a calibration-informed simulation.
+No measurements were taken from a physical quantum processor.
+
+The router materializes both constructive SWAP paths and virtual final wire
+permutations. Local wide-circuit rewrites check inverse cancellation or
+rotation fusion on the support of the gates. The proof extends by composition
+across the untouched context. This avoids dense $4^q$ storage in wide search.
+
+\section{Three-level correction}
+Let $Y_\eta(y)=\eta-\max(\eta-y,0)/\alpha$. Denote the neural prediction,
+the finite-inner-average trajectory fidelity, and the dense reference
+by $F_1,F_2,F_3$. With $Z_i=Y_\eta(F_i)$ and independent blocks $A,B,C$,
+\[
+\widehat J=b_1\bar Z_{1,A}+(b_2\bar Z_{2,B}-b_1\bar Z_{1,B})
+              +(\bar Z_{3,C}-b_2\bar Z_{2,C}).
+\]
+Each corrected pair shares outer noise histories. $F_2$ uses the same
+inner Monte Carlo law in both blocks. Conditional on independent calibration,
+   the identical control means cancel. The variance is the sum of block
+variances divided by their sample counts. Minimizing that quadratic gives the
+calibrated coefficients, while the unit-coefficient estimator telescopes.
+The nonlinear hinge applied to a finite conditional trajectory average may be
+biased for the true conditional tail score. The cancellation argument concerns
+the estimator's expectation and does not eliminate cost or variance penalties.
+
+\section{Evidence and conclusions}
+We froze the six-root estimator cohort, sample counts, coefficients and
+analysis before evaluation. The endpoint compares paired mean-squared error
+times observed wall time across circuit roots. The study accounts for reference
+uncertainty and repeated field draws in the stratified bootstrap. The practical
+success threshold requires an upper bound below 0.80. Figure~\ref{fig:risk}
+shows both correction variants. The new sealed test isolates estimation and
+does not compare whole compiler stacks on unseen devices.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.95\linewidth]{risk.pdf}
+\caption{Cost-error ratios in the sealed estimator comparison. Dashed and dotted
+lines mark the meaningful efficiency threshold and equality, respectively.}
+\label{fig:risk}
+\end{figure}
+
+The external suite includes data from MQT Bench and QASMBench. Native circuit
+preparation and final logical wire order were checked before comparing scores.
+A DQN and a clipped PPO used the same simulator-call allowance per training
+run as the policy-gradient controls. In development, PPO achieved worst-scenario
+lower-10\% CVaR \PPOValue{} and Qiskit level 3 achieved \QiskitValue{}.
+Training wall costs differ and are reported separately. The original frozen
+QSGT variants and a compact device-conditioned baseline were evaluated without
+changing the earlier release checkpoints.
+
+\clearpage
+\section{Acceptance and computational scope}
+\begin{center}
+\begin{tabular}{p{.31\linewidth}p{.57\linewidth}}
+\toprule
+Scope & Recorded outcome \\
+\midrule
+Dynamic semantics & Conditional measurement and reset maps verified across the supported dense input space. \\
+Compiler baselines & Four PyZX outputs passed the post-extraction and post-routing unitary checks. Qiskit level 3 used fewer gates than PyZX on each example. \\
+Device transfer & The masked compact head had lower held-out MAE in both paired training seeds. \\
+Sealed risk transfer & Six roots, 24 replicates per root, two correction designs. The predefined efficiency criterion was unmet. \\
+Wide search & Rewrites through 16 qubits. The 16-qubit paired mean gains were 0.185 and 0.232 across the two synthetic scenarios, with approximate 95\% half-widths of 0.102 and 0.085. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The wide search used a measured 280 seconds and a peak working set of
+about 399 MiB. The archived CPU comparisons avoid allocating dense density
+matrices above eight qubits. The two-wire channel experiment makes the
+distinction between single-input state fidelity, process fidelity, and
+measurement-distribution error explicit.
+
+The 16-qubit result concerns a local rewrite search on shallow synthetic
+circuits with planted opportunities. The independent evaluation reports
+conditional means and uncertainty. Current limitations include the dynamic
+instruction subset, sparse wide tail samples, the model family's dependence
+on synthetic device profiles, and incomplete end-to-end family/topology
+validation. The accompanying report lists traceable open requirements.
+
+\begin{thebibliography}{9}
+\bibitem{davies} Davies and Lewis. An operational approach to quantum probability. 1970. \href{https://doi.org/10.1007/BF01647093}{DOI}.
+\bibitem{choi} Choi. Completely positive linear maps on complex matrices. 1975. \href{https://doi.org/10.1016/0024-3795(75)90075-0}{DOI}.
+\bibitem{dynamic} Burgholzer and Wille. Handling Non-Unitaries in Quantum Circuit Equivalence Checking. 2021. \href{https://arxiv.org/abs/2106.01099}{Open manuscript}.
+\bibitem{zx} Duncan et al. Graph-theoretic simplification of quantum circuits with the ZX-calculus. 2020. \href{https://doi.org/10.22331/q-2020-06-04-279}{DOI}.
+\bibitem{quartz} Xu et al. Quartz: Superoptimization of Quantum Circuits. 2022. \href{https://doi.org/10.1145/3519939.3523433}{DOI}.
+\bibitem{qiu} Qiu et al. Two-qubit spectroscopy of spatiotemporally correlated quantum noise. 2020. \href{https://doi.org/10.1103/PRXQuantum.1.010305}{DOI}.
+\bibitem{giles} Giles. Multilevel Monte Carlo Path Simulation. 2008. \href{https://doi.org/10.1287/opre.1070.0496}{DOI}.
+\bibitem{nested} Giles and Haji-Ali. Multilevel Nested Simulation for Efficient Risk Estimation. 2019. \href{https://doi.org/10.1137/18M1173186}{DOI}.
+\bibitem{mfmc} Peherstorfer et al. Optimal Model Management for Multifidelity Monte Carlo Estimation. 2016. \href{https://doi.org/10.1137/15M1046472}{DOI}.
+\end{thebibliography}
+\end{document}

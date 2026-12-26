@@ -1,0 +1,43 @@
+{
+  "exact_fidelity_calls": 37072,
+  "trajectory_draws": 361760,
+  "device_aer_choi": {
+    "max_choi_error": 5.2735594633040995e-15,
+    "min_choi_eigenvalue": 0.000557721084489415,
+    "process_fidelity": 0.9134169671496537,
+    "average_gate_fidelity": 0.930733573719723,
+    "basis_evolutions": 16
+  },
+  "risk": {
+    "optimized": {
+      "geometric_cost_error_ratio": 7.621449430297292,
+      "interval": [
+        2.370566294547872,
+        25.16480515933526
+      ],
+      "p_value": 0.03125,
+      "holm_adjusted": 0.0625
+    },
+    "unit": {
+      "geometric_cost_error_ratio": 28.164919856955162,
+      "interval": [
+        5.976524199922135,
+        136.08150140065956
+      ],
+      "p_value": 0.03125,
+      "holm_adjusted": 0.0625
+    }
+  },
+  "risk_criterion_met": false,
+  "rl": {
+    "adversarial_qsgt": 0.26245321163620694,
+    "counterfactual_pg": 0.26245321163620694,
+    "dqn": 0.2606195598631646,
+    "exact_greedy": 0.28035928757151773,
+    "original": 0.26245321163620694,
+    "ppo": 0.26859088667873243,
+    "qiskit": 0.32217647610661165,
+    "robust_pg": 0.26245321163620694
+  },
+  "new_checkpoints": 12
+}

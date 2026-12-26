@@ -1,5 +1,35 @@
 # Q-CASCADE final technical report
 
+## Advanced continuation
+
+The sealed advanced estimator study measured a geometric cost-error ratio of
+7.621 for optimized three-level correction relative to exact sampling (95%
+interval [2.371, 25.165]). The preregistered upper bound was 0.80. The unit
+coefficient ratio was 28.165. Holm-adjusted sign-flip p-values for the two
+secondary comparisons were 0.0625 each. This is evidence for the evaluated
+estimator and budget, with the complete advanced compiler still unconfirmed.
+
+The expanded device reference agreed with an independent Aer Choi matrix to
+5.27 × 10⁻¹⁵ maximum entrywise error. Eight completed advanced studies include
+37,072 exact fidelity evaluations and 361,760 statevector trajectory draws.
+The audited CPU archive contains eight RL and four compact neural checkpoints.
+There were 70 passing tests. The dynamic instrument verifier and bounded wide
+search were exercised independently. At 16 qubits, paired held-out mean
+fidelity gains were 0.18492 and 0.23151 across the two synthetic scenarios,
+with 95% half-widths of 0.10196 and 0.08519. The sample size was below the
+predeclared tail requirement.
+
+In the development RL comparison, PPO reached worst-scenario lower-10%
+CVaR 0.268591, versus 0.280359 for exact greedy and 0.322176 for Qiskit level
+3. Device conditioning increased held-out MAE in both compact-model seeds.
+The resource comparison is restricted to matched training simulator calls,
+explicit online wall times and the documented CPU host. The broader master
+acceptance criteria remain partial and current VIT submission is blocked.
+
+[Advanced technical results](phases/V3_ADVANCED_REPORT.md) ·
+[Requirements](../docs/advanced_completion_matrix.md) ·
+[Research manuscript](../manuscript/advanced/main.pdf)
+
 ## Expanded V3 hybrid study
 
 The frozen compiler study completed with both success criteria unmet. On raw

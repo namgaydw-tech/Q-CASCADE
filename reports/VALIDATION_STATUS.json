@@ -2,7 +2,7 @@
   "schema_version": 1,
   "updated": "2026-12-26",
   "overall": "PARTIAL",
-  "tests": {"status": "PASS", "passed": 51, "failed": 0},
+  "tests": {"status": "PASS", "passed": 70, "failed": 0},
   "phase_gates": {"0": "PARTIAL", "1": "COMPLETE", "2": "PARTIAL", "3": "PARTIAL", "4": "COMPLETE", "5": "COMPLETE", "6": "PARTIAL", "7": "PARTIAL", "8": "PARTIAL", "9": "PARTIAL", "10": "PARTIAL", "11": "PARTIAL", "12": "PARTIAL", "13": "COMPLETE", "14": "NOT_STARTED", "15": "PARTIAL"},
   "confirmatory_testing_authorized": false,
   "final_validation": {
@@ -45,6 +45,24 @@
     "audit": "reports/validation/full_qsgt_evidence.json",
     "requirements": "docs/requirements_traceability.md",
     "venue_readiness": "BLOCKED_CURRENT_VIT_CALL_UNVERIFIED"
+  },
+  "v3_advanced": {
+    "status": "PARTIAL",
+    "instrument_semantics": "COMPLETE_FOR_TESTED_CONTRACT",
+    "sealed_estimator_study": "COMPLETE",
+    "sealed_estimator_efficiency_criterion": "FAILED",
+    "sealed_optimized_cost_error_ratio": 7.621449430297292,
+    "sealed_optimized_95_percent_interval": [2.370566294547872, 25.16480515933526],
+    "sealed_config_commit": "2470aa3",
+    "advanced_exact_fidelity_calls": 37072,
+    "advanced_trajectory_draws": 361760,
+    "aborted_preliminary_exact_calls": 194,
+    "aborted_preliminary_trajectory_draws": 2112,
+    "new_checkpoints": 12,
+    "venue_readiness": "BLOCKED_CURRENT_VIT_CALL_UNVERIFIED",
+    "report": "reports/phases/V3_ADVANCED_REPORT.md",
+    "requirements": "docs/advanced_completion_matrix.md",
+    "audit": "manuscript/advanced/evidence.json"
   },
   "latest_pilot": {
     "artifact": "artifacts/ood_pilot/results.json",

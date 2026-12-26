@@ -1,5 +1,22 @@
 # Research progress
 
+## Advanced V3 continuation
+
+| Work | Status | Evidence |
+|---|---|---|
+| Bounded instrument semantics | COMPLETE | Arbitrary-input outcome Choi checks, typed/classical equality, reset and measurement |
+| Device noise and metrics | PARTIAL | Aer reference match, line/ring/grid controls and a historical IBM calibration-informed simulation |
+| Fixed-threshold three-level transfer | COMPLETE | Independent six-root sealed study. The preregistered efficiency criterion failed. |
+| External suites, RL and neural transfer | PARTIAL | MQT Bench and QASMBench, PyZX, DQN/PPO and compact topology/family-transfer evidence |
+| Wide search | PARTIAL | Equivalent selected outputs through 16 qubits. Tail precision remains open. |
+| Publication | PARTIAL | Advanced archive and compiled manuscripts. Current VIT venue requirements remain blocked. |
+
+The completed advanced studies archive 37,072 exact fidelity evaluations and
+361,760 statevector trajectory draws. The 12 new CPU model checkpoints are
+separate from the 57 historical RTX 4050 training runs. The full suite passed
+70 tests. [Advanced report](phases/V3_ADVANCED_REPORT.md) ·
+[Acceptance matrix](../docs/advanced_completion_matrix.md)
+
 ## Expanded V3 hybrid continuation
 
 | Work | Status | Evidence |

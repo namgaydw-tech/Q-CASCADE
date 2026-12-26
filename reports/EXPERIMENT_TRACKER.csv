@@ -12,4 +12,12 @@ V3-HYBRID-RISK,VII,COMPLETE,configs/full_qsgt_compiler.json,101000000,ed3acfb,35
 V3-HYBRID-TRAJECTORY-PROBE,VII,COMPLETE,configs/full_qsgt_compiler.json,89100000,ed3acfb,72,artifacts/full_qsgt_freeze/results.json,"72 exact reference calls and 2304 separate statevector draws"
 V3-HYBRID-LOCKED,VIII–XIII,COMPLETE,configs/full_qsgt_compiler.json,95591,3d690b6,13422,artifacts/full_qsgt_locked/results.json,"3078 selection and 10344 evaluation calls across eight fresh roots and two starts; both criteria unmet"
 V3-HYBRID-SCALE,XIII,COMPLETE,,97510000,0f4c93d,0,artifacts/full_qsgt_scale/results.json,"4384 statevector trajectory draws at 10–16 qubits; conditional mean pilot"
+V3-ADV-MULTILEVEL,F,COMPLETE,configs/advanced_multilevel.json,394892031,de3b0d0,10300,artifacts/advanced_multilevel/results.json,"Development probe; 86144 statevector trajectory draws"
+V3-ADV-DEVICE,C/K/L,COMPLETE,configs/advanced_device.json,61832040,8f38c84,1440,artifacts/advanced_device/results.json,"Independent Aer superoperator and 16 channel-basis evolutions reported separately"
+V3-ADV-WIDE,J,COMPLETE,configs/advanced_width.json,3867325,eaf156b,16,artifacts/advanced_width/results.json,"23328 trajectory draws; end-to-end conditional-mean search; wide tail precision open"
+V3-ADV-RL,H,COMPLETE,configs/advanced_rl.json,"383;397",463ed03,5168,artifacts/advanced_rl/results.json,"Eight learned CPU runs; matched exact training-call allowance"
+V3-ADV-EXT,I/G,COMPLETE,configs/advanced_external.json,617620291,39ffabf,440,artifacts/advanced_external/results.json,"Twelve external inputs; one calibration-informed density evolution counted separately"
+V3-ADV-CONDITIONING,G,COMPLETE,configs/advanced_conditioning.json,"113;181",36485aa,544,artifacts/advanced_conditioning/results.json,"Two compact models and two seeds; family and topology transfer"
+V3-ADV-RISK-LOCK,F/M,COMPLETE,configs/advanced_risk_locked.json,745893127,610b02d,18876,artifacts/advanced_risk_locked/results.json,"Six-root sealed estimator test; 252288 trajectory draws; efficiency criterion unmet"
+V3-ADV-ZX,E,COMPLETE,configs/advanced_zx.json,73407041,075a270,288,artifacts/advanced_zx/results.json,"Four accepted PyZX outputs checked before noisy evaluation"
 

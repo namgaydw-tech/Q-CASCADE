@@ -4,6 +4,10 @@
 has verified evidence. PARTIAL means a narrower version exists. Historic
 V2 and V3-validation results remain separate from the expanded hybrid study.
 
+The [advanced acceptance matrix](advanced_completion_matrix.md) maps every
+remaining original and hybrid gate to new evidence and open dependencies.
+The statuses below preserve the hybrid release baseline.
+
 ## Original master requirements
 
 | Requirement | Implementation | Evidence | Status | Remaining work |

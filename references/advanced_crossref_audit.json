@@ -1,0 +1,246 @@
+{
+  "crossref": [
+    {
+      "doi": "10.1145/3519939.3523433",
+      "title": "Quartz: superoptimization of Quantum circuits",
+      "authors": [
+        "Mingkuan Xu",
+        "Zikun Li",
+        "Oded Padon",
+        "Sina Lin",
+        "Jessica Pointing",
+        "Auguste Hirth",
+        "Henry Ma",
+        "Jens Palsberg",
+        "Alex Aiken",
+        "Umut A. Acar",
+        "Zhihao Jia"
+      ],
+      "year": 2022,
+      "venue": [
+        "Proceedings of the 43rd ACM SIGPLAN International Conference on Programming Language Design and Implementation"
+      ],
+      "source": "https://api.crossref.org/works/10.1145/3519939.3523433"
+    },
+    {
+      "doi": "10.1145/3649831",
+      "title": "Quarl: A Learning-Based Quantum Circuit Optimizer",
+      "authors": [
+        "Zikun Li",
+        "Jinjun Peng",
+        "Yixuan Mei",
+        "Sina Lin",
+        "Yi Wu",
+        "Oded Padon",
+        "Zhihao Jia"
+      ],
+      "year": 2024,
+      "venue": [
+        "Proceedings of the ACM on Programming Languages"
+      ],
+      "source": "https://api.crossref.org/works/10.1145/3649831"
+    },
+    {
+      "doi": "10.1137/15m1046472",
+      "title": "Optimal Model Management for Multifidelity Monte Carlo Estimation",
+      "authors": [
+        "Benjamin Peherstorfer",
+        "Karen Willcox",
+        "Max Gunzburger"
+      ],
+      "year": 2016,
+      "venue": [
+        "SIAM Journal on Scientific Computing"
+      ],
+      "source": "https://api.crossref.org/works/10.1137/15M1046472"
+    },
+    {
+      "doi": "10.1137/23m1584307",
+      "title": "An Approximate Control Variates Approach to Multifidelity Distribution Estimation",
+      "authors": [
+        "Ruijian Han",
+        "Boris Kramer",
+        "Dongjin Lee",
+        "Akil Narayan",
+        "Yiming Xu"
+      ],
+      "year": 2024,
+      "venue": [
+        "SIAM/ASA Journal on Uncertainty Quantification"
+      ],
+      "source": "https://api.crossref.org/works/10.1137/23M1584307"
+    },
+    {
+      "doi": "10.1137/18m1173186",
+      "title": "Multilevel Nested Simulation for Efficient Risk Estimation",
+      "authors": [
+        "Michael B. Giles",
+        "Abdul-Lateef Haji-Ali"
+      ],
+      "year": 2019,
+      "venue": [
+        "SIAM/ASA Journal on Uncertainty Quantification"
+      ],
+      "source": "https://api.crossref.org/works/10.1137/18M1173186"
+    },
+    {
+      "doi": "10.1145/3550488",
+      "title": "QASMBench: A Low-Level Quantum Benchmark Suite for NISQ Evaluation and Simulation",
+      "authors": [
+        "Ang Li",
+        "Samuel Stein",
+        "Sriram Krishnamoorthy",
+        "James Ang"
+      ],
+      "year": 2023,
+      "venue": [
+        "ACM Transactions on Quantum Computing"
+      ],
+      "source": "https://api.crossref.org/works/10.1145/3550488"
+    },
+    {
+      "doi": "10.1002/qute.202500022",
+      "title": "Q‐fid: Quantum Circuit Fidelity Improvement with LSTM Networks",
+      "authors": [
+        "Yikai Mao",
+        "Shaswot Shresthamali",
+        "Masaaki Kondo"
+      ],
+      "year": 2025,
+      "venue": [
+        "Advanced Quantum Technologies"
+      ],
+      "source": "https://api.crossref.org/works/10.1002/qute.202500022"
+    },
+    {
+      "doi": "10.1287/opre.1070.0496",
+      "title": "Multilevel Monte Carlo Path Simulation",
+      "authors": [
+        "Michael B. Giles"
+      ],
+      "year": 2008,
+      "venue": [
+        "Operations Research"
+      ],
+      "source": "https://api.crossref.org/works/10.1287/opre.1070.0496"
+    },
+    {
+      "doi": "10.1016/0024-3795(75)90075-0",
+      "title": "Completely positive linear maps on complex matrices",
+      "authors": [
+        "Man-Duen Choi"
+      ],
+      "year": 1975,
+      "venue": [
+        "Linear Algebra and its Applications"
+      ],
+      "source": "https://api.crossref.org/works/10.1016/0024-3795%2875%2990075-0"
+    },
+    {
+      "doi": "10.1145/3489517.3530480",
+      "title": "Equivalence checking paradigms in quantum circuit design",
+      "authors": [
+        "Tom Peham",
+        "Lukas Burgholzer",
+        "Robert Wille"
+      ],
+      "year": 2022,
+      "venue": [
+        "Proceedings of the 59th ACM/IEEE Design Automation Conference"
+      ],
+      "source": "https://api.crossref.org/works/10.1145/3489517.3530480"
+    },
+    {
+      "doi": "10.22331/q-2020-06-04-279",
+      "title": "Graph-theoretic Simplification of Quantum Circuits with the ZX-calculus",
+      "authors": [
+        "Ross Duncan",
+        "Aleks Kissinger",
+        "Simon Perdrix",
+        "John van de Wetering"
+      ],
+      "year": 2020,
+      "venue": [
+        "Quantum"
+      ],
+      "source": "https://api.crossref.org/works/10.22331/q-2020-06-04-279"
+    },
+    {
+      "doi": "10.1103/prxquantum.1.010305",
+      "title": "Two-Qubit Spectroscopy of Spatiotemporally Correlated Quantum Noise in Superconducting Qubits",
+      "authors": [
+        "Uwe von Lüpke",
+        "Félix Beaudoin",
+        "Leigh M. Norris",
+        "Youngkyu Sung",
+        "Roni Winik",
+        "Jack Y. Qiu",
+        "Morten Kjaergaard",
+        "David Kim",
+        "Jonilyn Yoder",
+        "Simon Gustavsson",
+        "Lorenza Viola",
+        "William D. Oliver"
+      ],
+      "year": 2020,
+      "venue": [
+        "PRX Quantum"
+      ],
+      "source": "https://api.crossref.org/works/10.1103/PRXQuantum.1.010305"
+    },
+    {
+      "doi": "10.1007/bf01647093",
+      "title": "An operational approach to quantum probability",
+      "authors": [
+        "E. B. Davies",
+        "J. T. Lewis"
+      ],
+      "year": 1970,
+      "venue": [
+        "Communications in Mathematical Physics"
+      ],
+      "source": "https://api.crossref.org/works/10.1007/BF01647093"
+    },
+    {
+      "doi": "10.1109/jetcas.2022.3202204",
+      "title": "Equivalence Checking of Quantum Circuits With the ZX-Calculus",
+      "authors": [
+        "Tom Peham",
+        "Lukas Burgholzer",
+        "Robert Wille"
+      ],
+      "year": 2022,
+      "venue": [
+        "IEEE Journal on Emerging and Selected Topics in Circuits and Systems"
+      ],
+      "source": "https://api.crossref.org/works/10.1109/JETCAS.2022.3202204"
+    }
+  ],
+  "openalex": {
+    "source": "https://api.openalex.org/works/https://doi.org/10.1137/18M1173186",
+    "title": "Multilevel Nested Simulation for Efficient Risk Estimation",
+    "doi": "https://doi.org/10.1137/18m1173186",
+    "publication_year": 2019,
+    "open_access": {
+      "is_oa": true,
+      "oa_status": "green",
+      "oa_url": "https://ora.ox.ac.uk/objects/uuid:7a33c3c4-acd2-49cf-8920-9e46cb3d8832/files/m1cce27ea5be56decc4f78c2241e6db2f",
+      "any_repository_has_fulltext": true
+    }
+  },
+  "rejected_lookup": {
+    "record": {
+      "doi": "10.1007/bf01649467",
+      "title": "On the velocity of electromagnetic and gravitational wave fronts",
+      "authors": [
+        "L. Ya. Arifov"
+      ],
+      "year": 1967,
+      "venue": [
+        "Soviet Physics Journal"
+      ],
+      "source": "https://api.crossref.org/works/10.1007/BF01649467"
+    },
+    "reason": "Returned title did not match Davies and Lewis"
+  }
+}

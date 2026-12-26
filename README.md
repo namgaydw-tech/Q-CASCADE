@@ -1,5 +1,25 @@
 # Q-CASCADE
 
+## Advanced V3 continuation
+
+The advanced archive adds outcome-conditioned verification for small dynamic
+circuits, a device noise reference checked against Aer, a PyZX comparison,
+matched-call DQN and PPO runs, and trajectory-guided search through 16 qubits.
+The sealed six-circuit estimator study measured an optimized three-level
+MSE × wall-time ratio of **7.62** relative to exact sampling (95% interval
+**[2.37, 25.16]**). The upper bound needed to be below **0.80**. The
+criterion was unmet. Wide results report conditional means and uncertainty
+under their preregistered sampling limits.
+
+[Advanced evidence report](reports/phases/V3_ADVANCED_REPORT.md) ·
+[Acceptance matrix](docs/advanced_completion_matrix.md) ·
+[Method and reproduction](docs/advanced_method.md) ·
+[Manuscript](manuscript/advanced/main.pdf) ·
+[Overleaf source](manuscript/advanced/overleaf_advanced.zip) ·
+[Figure atlas](artifacts/figures/advanced/advanced_atlas.pdf)
+
+![Advanced simulator and verification architecture](artifacts/figures/advanced/06_architecture.png)
+
 On the `research-v3` branch, the V3 compiler comparison and QSGT development
 experiments extend the published V2 archive. See the
 [locked V3 report](reports/phases/V3_RESUMPTION_AND_LOCKED_REPORT.md),

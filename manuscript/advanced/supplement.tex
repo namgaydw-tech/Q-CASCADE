@@ -1,0 +1,38 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{measured}
+\title{Q-CASCADE V3 Advanced Continuation\\Supplementary Evidence Guide}
+\author{Namgay D Wangchuk}
+\date{}
+\begin{document}
+\maketitle
+\section{Reproducing the archive}
+The source Git commit and exact configuration hash are recorded in each
+study. Independent study manifests protect raw fields, scores and checkpoints.
+To reproduce the derived evidence, install the Windows CPU environment and
+set \texttt{OPENBLAS\_NUM\_THREADS=1}. Run the repository's advanced report
+script. A fresh worktree at each study's source commit preserves immutable
+outputs. Timing-dependent development allocations can vary across hosts.
+
+\section{Wide circuit evidence}
+The trajectory pilot used statevectors beyond eight qubits. Figure~\ref{fig:width}
+shows paired conditional fidelity differences on independent coherent histories.
+No large-width CVaR claim is supported by these sample sizes.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{width.pdf}
+\caption{Held-out conditional mean differences with paired 95\% intervals.}
+\label{fig:width}
+\end{figure}
+
+\section{External and historical data}
+The benchmark runner downloads only specified pinned QASMBench public
+inputs and records their source hashes and license metadata. MQT circuits
+were generated with the version declared by the study. The IBM calibration
+example uses a historical fake-backend snapshot. It is a simulated channel
+diagnostic. The raw neural metrics, routing evidence, exact simulator counts
+and fixed-threshold results are included with the phase report and manifests.
+The V2, V3 validation and V3 hybrid tags retain their original protocols and outcomes.
+\end{document}
