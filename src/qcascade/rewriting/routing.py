@@ -72,3 +72,24 @@ def route_restore(circuit, edges, *, layout=None):
     if width <= 8 and not Operator(circuit).equiv(Operator(routed)):
         raise RuntimeError("routed circuit failed equivalence verification")
     return routed
+
+
+def restore_virtual_output(circuit):
+    """Materialize a compiler's virtual final permutation on logical wires."""
+    layout = circuit.layout
+    if layout is None:
+        return circuit
+    width = circuit.num_qubits
+    logical = list(range(width))
+    initial = layout.initial_index_layout(filter_ancillas=True)
+    final = layout.final_index_layout(filter_ancillas=True)
+    if initial != logical or sorted(final) != logical:
+        raise ValueError("virtual output restoration needs a trivial input layout without ancillas")
+    current = [final.index(site) for site in logical]
+    restored = circuit.copy()
+    for logical_qubit in logical:
+        source = current.index(logical_qubit)
+        if source != logical_qubit:
+            restored.swap(source,logical_qubit)
+            current[source],current[logical_qubit]=current[logical_qubit],current[source]
+    return restored

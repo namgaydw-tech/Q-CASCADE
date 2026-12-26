@@ -9,7 +9,7 @@ from urllib.request import urlopen
 from mqt.bench import BenchmarkLevel, get_benchmark
 import numpy as np
 import torch
-from qiskit import QuantumCircuit, qasm2, qpy, transpile
+from qiskit import QuantumCircuit, qasm2, transpile
 from qiskit.quantum_info import DensityMatrix, Operator, Statevector
 
 from generate_full_qsgt import ROOT, sha
@@ -22,7 +22,7 @@ from qcascade.noise.evolution import Scenario
 from qcascade.policy import lower_cvar
 from qcascade.rewriting.actions import from_qiskit
 from qcascade.rewriting.dynamic import simplify_dynamic
-from qcascade.rewriting.routing import route_restore
+from qcascade.rewriting.routing import restore_virtual_output, route_restore
 from qcascade.verification.instruments import compare_instruments, instrument
 from qcascade.verification.partitions import permutation_fingerprint
 
@@ -51,7 +51,7 @@ def calibration_pilot(revision):
         if t2 > 2*t1:
             clipped.append(index)
         thermal.append((t1,min(t2,2*t1)))
-    # Use published gate times for a native X/CX Bell preparation. Backend
+    # Use published gate times for a native X/CX population transfer. Backend
     # average gate errors include decoherence and are not added a second time.
     durations = {}
     for name, qubits in (("x",[0]),("cx",[0,1])):
@@ -160,7 +160,7 @@ def run():
             native = transpile(unitary,basis_gates=BASIS,optimization_level=0,seed_transpiler=182)
             optimized = transpile(unitary,basis_gates=BASIS,optimization_level=3,seed_transpiler=182)
             edges = [(q,q+1) for q in range(unitary.num_qubits-1)]
-            prepared = [route_restore(c,edges) for c in (native,optimized)]
+            prepared = [route_restore(restore_virtual_output(c),edges) for c in (native,optimized)]
             assert all(Operator(unitary).equiv(Operator(c)) for c in prepared)
             digest = permutation_fingerprint(unitary)
             first = cfg["field_seed"]+1000*i

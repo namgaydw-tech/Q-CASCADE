@@ -1,12 +1,13 @@
 import numpy as np
 import pytest
-from qiskit import QuantumCircuit
+from qiskit import QuantumCircuit, transpile
+from qiskit.circuit.library import QFTGate
 from qiskit.quantum_info import DensityMatrix, Kraus, Operator, SuperOp
 from qiskit_aer.noise import thermal_relaxation_error
 
 from qcascade.noise.channels import phase_damping_kraus, thermal_kraus
 from qcascade.noise.device import DeviceCircuit, Drift, coupling_edges, device_history, readout, spatial_covariance
-from qcascade.rewriting.routing import route_restore
+from qcascade.rewriting.routing import restore_virtual_output, route_restore
 
 
 @pytest.mark.parametrize("excited", [0., .16])
@@ -55,3 +56,11 @@ def test_routing_and_physical_layout_preserve_external_wire_order():
                for op in routed.data if len(op.qubits) == 2)
     with pytest.raises(ValueError, match="no device path"):
         route_restore(circuit, [(0,1), (2,3)])
+
+
+def test_materialize_qiskit_virtual_qft_output_permutation():
+    circuit=QuantumCircuit(4)
+    circuit.append(QFTGate(4),range(4))
+    native=transpile(circuit,basis_gates=["h","rx","rz","sx","x","cx"],optimization_level=3,seed_transpiler=182)
+    assert native.layout is not None and not Operator(native).equiv(Operator(circuit))
+    assert Operator(restore_virtual_output(native)).equiv(Operator(circuit))
