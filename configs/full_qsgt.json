@@ -1,0 +1,18 @@
+{
+  "families": ["ghz", "bell", "qft", "grover", "bv", "qaoa", "random", "vqe"],
+  "train_roots": 32,
+  "development_roots": 12,
+  "root_seeds": {"train": 82001, "development": 83013},
+  "noise_seeds": {"train": 81000000, "development": 82000000},
+  "fields": 24,
+  "optimizer_steps": 240,
+  "wall_seconds": 6,
+  "batch_size": 32,
+  "seeds": [109, 211],
+  "hidden": 32,
+  "patience_checks": 5,
+  "scenarios": [
+    {"gate_error": 0.014, "z": 0.028, "zz": 0.016, "correlation_ticks": 5, "spatial": 0.3},
+    {"gate_error": 0.019, "z": 0.046, "zz": 0.025, "correlation_ticks": 9, "spatial": 0.7}
+  ]
+}

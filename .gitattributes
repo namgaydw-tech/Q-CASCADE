@@ -17,5 +17,8 @@
 /configs/qsgt_development.json text eol=lf
 /artifacts/qsgt_development/** -text
 /artifacts/v3_hardware/** -text
+/configs/full_qsgt.json text eol=lf
+/artifacts/full_qsgt_data/** -text
+/artifacts/full_qsgt_training/** -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf
