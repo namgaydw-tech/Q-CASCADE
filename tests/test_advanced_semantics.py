@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 from qiskit import QuantumCircuit
+from qiskit.circuit.classical import expr
 from qiskit.quantum_info import Choi
 
 from qcascade.rewriting.dynamic import simplify_dynamic
@@ -60,3 +61,15 @@ def test_decreasing_rewrites_and_unsupported_control_flow():
         circuit.x(0)
     with pytest.raises(ValueError, match="while_loop"):
         instrument(circuit)
+
+
+def test_typed_equality_matches_legacy_feedforward():
+    legacy=QuantumCircuit(1,1)
+    typed=QuantumCircuit(1,1)
+    for circuit in (legacy,typed):
+        circuit.measure(0,0)
+    with legacy.if_test((legacy.clbits[0],True)):
+        legacy.x(0)
+    with typed.if_test(expr.equal(True,typed.clbits[0])):
+        typed.x(0)
+    assert compare_instruments(legacy,typed)["equivalent"]

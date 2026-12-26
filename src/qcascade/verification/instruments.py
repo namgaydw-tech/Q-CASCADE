@@ -2,11 +2,24 @@
 
 import numpy as np
 from qiskit.circuit import ClassicalRegister, Clbit, Gate, IfElseOp
+from qiskit.circuit.classical import expr
 from qiskit.quantum_info import Choi, Kraus, SuperOp
 
 
 PROJECTORS = tuple(Kraus(np.diag(p)) for p in ([1, 0], [0, 1]))
 RESET = Kraus([np.array([[1, 0], [0, 0]]), np.array([[0, 1], [0, 0]])])
+
+
+def _equality_condition(condition):
+    if isinstance(condition, tuple):
+        return condition
+    if isinstance(condition, expr.Binary) and condition.op == expr.Binary.Op.EQUAL:
+        left, right = condition.left, condition.right
+        if isinstance(left, expr.Value):
+            left, right = right, left
+        if isinstance(left, expr.Var) and isinstance(right, expr.Value) and isinstance(right.value, int):
+            return left.var, right.value
+    raise ValueError("only classical bit and register equality are supported")
 
 
 def _compile(circuit, qubits, bits):
@@ -17,10 +30,7 @@ def _compile(circuit, qubits, bits):
         if op.name == "barrier":
             continue
         if isinstance(op, IfElseOp):
-            condition = op.condition
-            if not isinstance(condition, tuple):
-                raise ValueError("only classical bit and register equality are supported")
-            target, value = condition
+            target, value = _equality_condition(op.condition)
             if not isinstance(target, (Clbit, ClassicalRegister)):
                 raise ValueError("unsupported classical condition")
             targets = (target,) if isinstance(target, Clbit) else tuple(target)

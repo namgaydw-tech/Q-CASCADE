@@ -11,6 +11,7 @@ import numpy as np
 import torch
 from qiskit import QuantumCircuit, qasm2, transpile
 from qiskit.quantum_info import DensityMatrix, Operator, Statevector
+from qiskit.transpiler.passes import RemoveBarriers
 
 from generate_full_qsgt import ROOT, sha
 from full_qsgt_select import features
@@ -156,7 +157,7 @@ def run():
             row.update(type="instrument",outcomes=len(ops),cptp=bool(aggregate.is_cptp()),removed=removed,
                        exact_comparison=compare_instruments(circuit,candidate))
         else:
-            unitary = circuit.remove_final_measurements(inplace=False)
+            unitary = RemoveBarriers()(circuit.remove_final_measurements(inplace=False))
             native = transpile(unitary,basis_gates=BASIS,optimization_level=0,seed_transpiler=182)
             optimized = transpile(unitary,basis_gates=BASIS,optimization_level=3,seed_transpiler=182)
             edges = [(q,q+1) for q in range(unitary.num_qubits-1)]
