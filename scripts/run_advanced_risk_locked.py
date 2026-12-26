@@ -77,7 +77,7 @@ def run():
     conditioning=json.loads((ROOT/"artifacts/advanced_conditioning/results.json").read_bytes())
     for split in ("train","development"):
         for row in conditioning[split]:
-            prior.append(Operator(qasm2.loads(row["records"][0]["qasm"])))
+            prior.append(Operator(qasm2.loads(row["records"][0]["qasm"],custom_instructions=qasm2.LEGACY_CUSTOM_INSTRUCTIONS)))
     begin=time.perf_counter()
     cases=[]
     for index,case in enumerate(cfg["cases"]):
