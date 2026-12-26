@@ -1,0 +1,76 @@
+{
+  "name": "autoencoder",
+  "kind": "autoencoder",
+  "ablation": null,
+  "training_distribution": "standard",
+  "seed": 109,
+  "regime": "wall",
+  "steps": 142,
+  "exposure": 4544,
+  "gpu_training_wall": 6.02354030000015,
+  "process_wall": 8.509904800000186,
+  "trace": [
+    {
+      "step": 1,
+      "train": 0.18565988540649414,
+      "validation": 0.3081361949443817,
+      "terms": {
+        "fidelity": 0.07799755036830902,
+        "quantile": 0.042665015906095505,
+        "ranking": 0.6962912082672119,
+        "counterfactual": 0.0025740161072462797,
+        "compression": 0.5694122314453125
+      }
+    },
+    {
+      "step": 60,
+      "train": 0.12885892391204834,
+      "validation": 0.12814298272132874,
+      "terms": {
+        "fidelity": 0.06463038921356201,
+        "quantile": 0.03485342860221863,
+        "ranking": 0.45986080169677734,
+        "counterfactual": 0.00034292147029191256,
+        "compression": 0.22269193828105927
+      }
+    },
+    {
+      "step": 120,
+      "train": 0.0848800390958786,
+      "validation": 0.09364566951990128,
+      "terms": {
+        "fidelity": 0.02905304729938507,
+        "quantile": 0.057501986622810364,
+        "ranking": 0.33776599168777466,
+        "counterfactual": 0.0002383281971560791,
+        "compression": 0.20909331738948822
+      }
+    }
+  ],
+  "development_mae": 0.07154745608568192,
+  "adverse_batches": 0,
+  "peak_allocated_mib": 41.64404296875,
+  "peak_reserved_mib": 50.0,
+  "parameters": 10414,
+  "trainable_parameters": 10414,
+  "checkpoint": "autoencoder-109-wall.weights.pt",
+  "checkpoint_sha256": "65d9a7548487f6aa2d860b09ab9aa7789670c533c57d145b61c5a158702acc40",
+  "metrics": {
+    "mae": 0.12784254550933838,
+    "rmse": 0.21421091258525848,
+    "r2": 0.5462530255317688,
+    "spearman": 0.8846296458104838,
+    "rank_accuracy": 0.7347432024169185,
+    "rank_pairs": 1655,
+    "delta_mae": 0.14692604541778564,
+    "tail_mae": 0.26065996504368505,
+    "coverage": [
+      0.20169082125603865,
+      0.9498792270531401,
+      1.0
+    ],
+    "pinball": 0.049343768536655355,
+    "candidate_labels": 1656,
+    "forward_seconds": 0.9799990000019534
+  }
+}

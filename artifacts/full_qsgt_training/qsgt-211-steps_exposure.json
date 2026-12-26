@@ -1,0 +1,100 @@
+{
+  "name": "qsgt",
+  "kind": "full",
+  "ablation": null,
+  "training_distribution": "standard",
+  "seed": 211,
+  "regime": "steps_exposure",
+  "steps": 240,
+  "exposure": 7680,
+  "gpu_training_wall": 28.555072100000416,
+  "process_wall": 38.917903000000024,
+  "trace": [
+    {
+      "step": 1,
+      "train": 0.2728594243526459,
+      "validation": 0.30655813217163086,
+      "terms": {
+        "fidelity": 0.15148039162158966,
+        "quantile": 0.24485532939434052,
+        "ranking": 0.6941800117492676,
+        "counterfactual": 0.00747490581125021,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 60,
+      "train": 0.13138532638549805,
+      "validation": 0.15698625147342682,
+      "terms": {
+        "fidelity": 0.05927012488245964,
+        "quantile": 0.02794436365365982,
+        "ranking": 0.6645938754081726,
+        "counterfactual": 0.00016732924268580973,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 120,
+      "train": 0.07130476366728544,
+      "validation": 0.18159270286560059,
+      "terms": {
+        "fidelity": 0.0007463478395948187,
+        "quantile": 0.005525298940483481,
+        "ranking": 0.6820061355829239,
+        "counterfactual": 0.0031318494584411383,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 180,
+      "train": 0.07367510348558426,
+      "validation": 0.13149015605449677,
+      "terms": {
+        "fidelity": 0.052320510149002075,
+        "quantile": 0.046265631914138794,
+        "ranking": 0.11607418209314346,
+        "counterfactual": 0.001235126401297748,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 240,
+      "train": 0.12668326497077942,
+      "validation": 0.08662217110395432,
+      "terms": {
+        "fidelity": 0.02639823779463768,
+        "quantile": 0.041353464126586914,
+        "ranking": 0.9192867279052734,
+        "counterfactual": 0.00021414595539681613,
+        "compression": 0.0
+      }
+    }
+  ],
+  "development_mae": 0.08662217110395432,
+  "adverse_batches": 0,
+  "peak_allocated_mib": 68.3388671875,
+  "peak_reserved_mib": 130.0,
+  "parameters": 37766,
+  "trainable_parameters": 37766,
+  "checkpoint": "qsgt-211-steps_exposure.weights.pt",
+  "checkpoint_sha256": "6915cc22526c0831100029708dfc934b37fe42b437db581ad09ec490e1878717",
+  "metrics": {
+    "mae": 0.0818837508559227,
+    "rmse": 0.12552079558372498,
+    "r2": 0.8442019820213318,
+    "spearman": 0.9340642711399203,
+    "rank_accuracy": 0.7353474320241692,
+    "rank_pairs": 1655,
+    "delta_mae": 0.0279637910425663,
+    "tail_mae": 0.066130917310196,
+    "coverage": [
+      0.0392512077294686,
+      0.34118357487922707,
+      0.7644927536231884
+    ],
+    "pinball": 0.02650943081724741,
+    "candidate_labels": 1656,
+    "forward_seconds": 4.127964899995277
+  }
+}

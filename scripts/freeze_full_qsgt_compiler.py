@@ -9,7 +9,7 @@ from qiskit import qasm2
 import torch
 
 from full_qsgt_select import development_risk, features, load_models, predict, stress
-from generate_full_qsgt import ROOT, sha
+from generate_full_qsgt import CONFIG as TRAIN_CONFIG, ROOT, sha
 from qcascade.budget import BatchEvaluator, field
 from qcascade.full_qsgt import training_loss
 from qcascade.noise.evolution import Scenario
@@ -112,8 +112,9 @@ def run():
         raise RuntimeError("freeze already exists")
     before = time.perf_counter()
     records, models = load_models()
-    risk, calls = development_risk(models["qsgt"], config["temperature_beta_budget_seconds"])
-    experiment = refine(models["qsgt_adversarial"], Scenario(**config["scenarios"][1]))
+    nominal = json.loads(TRAIN_CONFIG.read_bytes())["scenarios"][-1]
+    experiment = refine(models["qsgt_adversarial"], Scenario(**nominal))
+    risk, calls = development_risk(models["qsgt_adversarial"], config["temperature_beta_budget_seconds"])
     checkpoint = FREEZE/"alternating.weights.pt"
     torch.save({k:v.detach().cpu() for k,v in models["qsgt_adversarial"].state_dict().items()}, checkpoint)
     write(FREEZE/"results.json", dict(selected=records, risk=risk, risk_calls=calls,

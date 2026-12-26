@@ -1,0 +1,76 @@
+{
+  "name": "gnn_transformer",
+  "kind": "gnn_transformer",
+  "ablation": null,
+  "training_distribution": "standard",
+  "seed": 109,
+  "regime": "wall",
+  "steps": 125,
+  "exposure": 4000,
+  "gpu_training_wall": 6.015015800000583,
+  "process_wall": 9.387631000000056,
+  "trace": [
+    {
+      "step": 1,
+      "train": 0.15389448404312134,
+      "validation": 0.3089698255062103,
+      "terms": {
+        "fidelity": 0.07470645010471344,
+        "quantile": 0.04222486913204193,
+        "ranking": 0.6927924752235413,
+        "counterfactual": 0.0036595426499843597,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 60,
+      "train": 0.08059581369161606,
+      "validation": 0.18012799322605133,
+      "terms": {
+        "fidelity": 0.03135684132575989,
+        "quantile": 0.031044531613588333,
+        "ranking": 0.427031934261322,
+        "counterfactual": 0.000817182706668973,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 120,
+      "train": 0.0857071503996849,
+      "validation": 0.0944615975022316,
+      "terms": {
+        "fidelity": 0.04133351892232895,
+        "quantile": 0.07056237757205963,
+        "ranking": 0.30244481563568115,
+        "counterfactual": 4.1690516809467226e-05,
+        "compression": 0.0
+      }
+    }
+  ],
+  "development_mae": 0.0944615975022316,
+  "adverse_batches": 0,
+  "peak_allocated_mib": 556.0556640625,
+  "peak_reserved_mib": 672.0,
+  "parameters": 20838,
+  "trainable_parameters": 20838,
+  "checkpoint": "gnn_transformer-109-wall.weights.pt",
+  "checkpoint_sha256": "7e7f5e986c9c72e0167fdc5d4f26b60c0019f910c25a15ef84f1ab94a51cc8a2",
+  "metrics": {
+    "mae": 0.11170805245637894,
+    "rmse": 0.17115822434425354,
+    "r2": 0.710314929485321,
+    "spearman": 0.8870838474964645,
+    "rank_accuracy": 0.7347432024169185,
+    "rank_pairs": 1655,
+    "delta_mae": 0.20935341715812683,
+    "tail_mae": 0.19653851605596356,
+    "coverage": [
+      0.18115942028985507,
+      0.49516908212560384,
+      0.9021739130434783
+    ],
+    "pinball": 0.041315146427449344,
+    "candidate_labels": 1656,
+    "forward_seconds": 1.9512235999941367
+  }
+}

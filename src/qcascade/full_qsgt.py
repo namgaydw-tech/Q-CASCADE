@@ -5,7 +5,6 @@ import math
 import torch
 from torch import nn
 from torch.nn import functional as F
-from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
 from qcascade.qsgt import TEMPORAL_SIZE
 from qcascade.v3 import GATES, GLOBAL_SIZE, NODE_SIZE

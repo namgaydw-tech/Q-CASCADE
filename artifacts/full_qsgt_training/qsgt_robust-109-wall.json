@@ -1,0 +1,64 @@
+{
+  "name": "qsgt_robust",
+  "kind": "full",
+  "ablation": null,
+  "training_distribution": "robust",
+  "seed": 109,
+  "regime": "wall",
+  "steps": 77,
+  "exposure": 2464,
+  "gpu_training_wall": 6.010270300000229,
+  "process_wall": 10.186808400000245,
+  "trace": [
+    {
+      "step": 1,
+      "train": 0.39187970757484436,
+      "validation": 0.2824222445487976,
+      "terms": {
+        "fidelity": 0.259518101811409,
+        "quantile": 0.31501632928848267,
+        "ranking": 0.6933308094739914,
+        "counterfactual": 6.311938886938151e-05,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 60,
+      "train": 0.0862368019297719,
+      "validation": 0.15345634520053864,
+      "terms": {
+        "fidelity": 8.466239523841068e-05,
+        "quantile": 0.0023277125146705657,
+        "ranking": 0.6968494281172752,
+        "counterfactual": 0.0400041313841939,
+        "compression": 0.0
+      }
+    }
+  ],
+  "development_mae": 0.15098217129707336,
+  "adverse_batches": 29,
+  "peak_allocated_mib": 70.1083984375,
+  "peak_reserved_mib": 118.0,
+  "parameters": 37766,
+  "trainable_parameters": 37766,
+  "checkpoint": "qsgt_robust-109-wall.weights.pt",
+  "checkpoint_sha256": "5232ae6beb9b2d5fed27beee3b039a3f32462ec6cb339c9adf4915cc392d48e7",
+  "metrics": {
+    "mae": 0.11922483146190643,
+    "rmse": 0.1707766354084015,
+    "r2": 0.7116051912307739,
+    "spearman": 0.8845331392353682,
+    "rank_accuracy": 0.7347432024169185,
+    "rank_pairs": 1655,
+    "delta_mae": 0.055799197405576706,
+    "tail_mae": 0.14996684705225552,
+    "coverage": [
+      0.18055555555555555,
+      0.5477053140096618,
+      0.8556763285024155
+    ],
+    "pinball": 0.03837080545573092,
+    "candidate_labels": 1656,
+    "forward_seconds": 2.9153549999978168
+  }
+}

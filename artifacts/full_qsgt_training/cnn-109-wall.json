@@ -1,0 +1,88 @@
+{
+  "name": "cnn",
+  "kind": "cnn",
+  "ablation": null,
+  "training_distribution": "standard",
+  "seed": 109,
+  "regime": "wall",
+  "steps": 190,
+  "exposure": 6080,
+  "gpu_training_wall": 6.075678000000153,
+  "process_wall": 10.904264899999816,
+  "trace": [
+    {
+      "step": 1,
+      "train": 0.19233599305152893,
+      "validation": 0.3167586922645569,
+      "terms": {
+        "fidelity": 0.11441577970981598,
+        "quantile": 0.04201000556349754,
+        "ranking": 0.689067006111145,
+        "counterfactual": 0.001528793596662581,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 60,
+      "train": 0.08146876841783524,
+      "validation": 0.13096120953559875,
+      "terms": {
+        "fidelity": 0.03986797109246254,
+        "quantile": 0.03657035157084465,
+        "ranking": 0.34194129705429077,
+        "counterfactual": 0.000231495316256769,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 120,
+      "train": 0.07368587702512741,
+      "validation": 0.0891655683517456,
+      "terms": {
+        "fidelity": 0.02991078607738018,
+        "quantile": 0.06440538167953491,
+        "ranking": 0.3083041310310364,
+        "counterfactual": 0.0001590179599588737,
+        "compression": 0.0
+      }
+    },
+    {
+      "step": 180,
+      "train": 0.007030874025076628,
+      "validation": 0.12041319906711578,
+      "terms": {
+        "fidelity": 0.0007700248388573527,
+        "quantile": 0.019077351316809654,
+        "ranking": 0.024137813597917557,
+        "counterfactual": 7.89930927567184e-05,
+        "compression": 0.0
+      }
+    }
+  ],
+  "development_mae": 0.0891655683517456,
+  "adverse_batches": 0,
+  "peak_allocated_mib": 103.51123046875,
+  "peak_reserved_mib": 148.0,
+  "parameters": 10230,
+  "trainable_parameters": 10230,
+  "checkpoint": "cnn-109-wall.weights.pt",
+  "checkpoint_sha256": "52c9bc1438c114ce532d8e9b69853038d4db6958c92142e2a6b1820b9d27b097",
+  "metrics": {
+    "mae": 0.11296474188566208,
+    "rmse": 0.17065604031085968,
+    "r2": 0.7120122909545898,
+    "spearman": 0.8770541428682275,
+    "rank_accuracy": 0.7347432024169185,
+    "rank_pairs": 1655,
+    "delta_mae": 0.185728058218956,
+    "tail_mae": 0.19972115417954778,
+    "coverage": [
+      0.15519323671497584,
+      0.4438405797101449,
+      0.8001207729468599
+    ],
+    "pinball": 0.03791932699725335,
+    "candidate_labels": 1656,
+    "forward_seconds": 1.433830299994952
+  }
+}

@@ -12,7 +12,7 @@ from qcascade.full_qsgt import FullQSGT
 from qcascade.fast_qsgt import single_features
 from qcascade.noise.evolution import Scenario
 from qcascade.policy import lower_cvar
-from qcascade.qsgt import batch, example, projected_noise
+from qcascade.qsgt import projected_noise
 from qcascade.rewriting.actions import from_qiskit
 from qcascade.risk_allocation import allocate, estimate
 from qcascade.v3 import tail_score
@@ -81,24 +81,27 @@ def development_risk(model, budget):
     # A moderate-width QAOA and shallow GHZ are fixed development diagnostics.
     cases = [next(x for x in data if x["family"] == f and x["width"] <= 6) for f in ("ghz", "qaoa")]
     evaluator = BatchEvaluator()
+    corrected_evaluator = BatchEvaluator()
     results = []
     for j, row in enumerate(cases):
         root = from_qiskit(qasm2.loads(row["original"]))
         scenario = Scenario(**row["records"][-1]["scenario"])
-        first = 88000000 + 100000*j
-        def exact(ids):
-            return np.asarray(evaluator.evaluate([(root, scenario, s) for s in ids]))
+        first = 101000000 + 1000000*j
+
+        def exact(ids, backend=evaluator):
+            return np.asarray(backend.evaluate([(root, scenario, s) for s in ids]))
 
         def low(ids):
             return predict(model, root, root, scenario, list(ids))[0]
 
         eta = float(np.quantile(exact(range(first, first+64)), .1))
         indices = list(range(first+100, first+196))
-        exact(indices[:4])
-        low(indices[:4])
+        exact(range(first+80, first+84))
+        low(range(first+80, first+84))
         before = time.perf_counter()
         high = tail_score(exact(indices), eta)
         high_cost = (time.perf_counter()-before)/len(indices)
+        field.cache_clear()
         before = time.perf_counter()
         cheap = tail_score(low(indices), eta)
         low_cost = (time.perf_counter()-before)/len(indices)
@@ -109,30 +112,52 @@ def development_risk(model, budget):
         target = float(reference.mean())
         ref_se = float(reference.std(ddof=1)/np.sqrt(len(reference)))
         runs = []
+        n, m = allocation.high, allocation.cheap
+        # Reserve a block per sampler and disjoint blocks across replications.
+        block = max(n_exact, n, m, 32)
+        assert 3000 + 24*5*block < 1000000
         for i in range(24):
-            start = first + 3000 + 1000*i
+            start = first + 3000 + 5*block*i
+            independent_start = start + block
+            detached_start = start + 2*block
+            cheap_start = start + 3*block
+            fixed_start = start + 4*block
+            field.cache_clear()
             before = time.perf_counter()
             y = tail_score(exact(range(start, start+n_exact)), eta)
             classical = estimate(y, None, None, 0)
             exact_seconds = time.perf_counter()-before
-            n, m = allocation.high, allocation.cheap
+            field.cache_clear()
             before = time.perf_counter()
-            paired_high = tail_score(exact(range(start, start+n)), eta)
+            paired_high = tail_score(exact(range(start, start+n), corrected_evaluator), eta)
             if m:
                 paired = tail_score(low(range(start, start+n)), eta)
-                independent = tail_score(low(range(start+200, start+200+m)), eta)
+                independent = tail_score(low(range(independent_start, independent_start+m)), eta)
                 corrected = estimate(paired_high, paired, independent, allocation.coefficient)
-                detached = tail_score(low(range(start+500, start+500+n)), eta)
+            else:
+                corrected = estimate(paired_high, None, None, 0)
+            corrected_seconds = time.perf_counter()-before
+            if m:
+                detached = tail_score(low(range(detached_start, detached_start+n)), eta)
                 unpaired = estimate(paired_high, detached, independent, allocation.coefficient)
             else:
-                corrected = unpaired = estimate(paired_high, None, None, 0)
-            corrected_seconds = time.perf_counter()-before
-            cheap_scores = tail_score(low(range(start+700, start+732)), eta)
+                unpaired = corrected
+            cheap_scores = tail_score(low(range(cheap_start, cheap_start+32)), eta)
             low_only = (float(cheap_scores.mean()), float(cheap_scores.std(ddof=1)/np.sqrt(32)))
+            # Fixed paired comparator remains present even when cost adaptation
+            # correctly routes the primary estimator back to exact simulation.
+            pairs = 6
+            fixed_high = y[:pairs]
+            fixed_low = tail_score(low(range(start,start+pairs)), eta)
+            fixed_ind = tail_score(low(range(fixed_start,fixed_start+24)), eta)
+            unit = estimate(fixed_high,fixed_low,fixed_ind,1.)
+            b = float(np.cov(high,cheap,ddof=1)[0,1]/max(float(cheap.var(ddof=1)),1e-12) * 24/30)
+            fixed = estimate(fixed_high,fixed_low,fixed_ind,b)
             runs.append(dict(exact=classical, adaptive=corrected, unpaired=unpaired, surrogate=low_only,
+                             unit_residual=unit, calibrated_fixed=fixed,
                              exact_seconds=exact_seconds, adaptive_seconds=corrected_seconds))
         statistics = {}
-        for name in ("exact", "adaptive", "unpaired", "surrogate"):
+        for name in ("exact", "adaptive", "unpaired", "surrogate", "unit_residual", "calibrated_fixed"):
             values = np.asarray([x[name] for x in runs])
             error = values[:, 0] - target
             statistics[name] = dict(mean_error=float(error.mean()), mse=float(np.square(error).mean()),
@@ -142,4 +167,4 @@ def development_risk(model, budget):
                             reference_se=ref_se, high_seconds=high_cost, low_seconds=low_cost,
                             budget=active_budget, n_exact=n_exact, allocation=vars(allocation),
                             statistics=statistics, replications=runs))
-    return results, evaluator.actual
+    return results, evaluator.actual + corrected_evaluator.actual
