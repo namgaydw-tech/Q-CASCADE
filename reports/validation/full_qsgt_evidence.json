@@ -1,0 +1,45 @@
+{
+  "checkpoints": 58,
+  "recovery_checkpoints": 57,
+  "verified_outputs": 59,
+  "independent_roots": 8,
+  "exact_calls": 27126,
+  "compiler_calls": 13422,
+  "trajectory_draws": 4384,
+  "paired_trajectory_probe_draws": 2304,
+  "gpu_models": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "statistics": {
+    "mean_cvar": {
+      "B00_original": 0.0821474450107721,
+      "B01_qiskit": 0.1321944024186584,
+      "B12_adverse": 0.10462029354158048,
+      "A_no_correction": 0.129197767606824,
+      "B13_full": 0.08074854778151672,
+      "B10_qsgt": 0.12970179625441494,
+      "B14_exact_beam": 0.0822329294984496,
+      "A_mean": 0.13013752683882102,
+      "B09_transformer": 0.09686825652919538,
+      "B02_robust_greedy": 0.0822329294984496,
+      "B11_corrected": 0.08074854778151672,
+      "A_unpaired": 0.08074854778151672,
+      "B07_mlp": 0.09595071842012304,
+      "A_robust_data": 0.12922577457815673,
+      "B08_gnn": 0.09592127429545409,
+      "B15_v3_validation": 0.08127759233361019,
+      "B04_robust_rl": 0.12744010667177746,
+      "B06_v2": 0.12744010667177746,
+      "B05_v1": 0.1042923808036939,
+      "B03_conventional": 0.0821474450107721
+    },
+    "delta": -0.0014843817169328819,
+    "paired_interval": [
+      -0.0041966916877661554,
+      0.0
+    ],
+    "cost_ratio": 1.0374896776637685,
+    "cost_interval": [
+      1.003949432867552,
+      1.0721472171823843
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{hyperref}
+\input{measured}
+\title{Q-CASCADE V3 expanded hybrid study: supplementary guide}
+\author{Namgay D Wangchuk}
+\date{}
+\begin{document}
+\maketitle
+\section{Raw evidence and reproduction}
+The dataset archive retains each original and rewritten OpenQASM circuit,
+schedule metadata, scenario parameters, physical-field seeds, exact state
+fidelities, and paired differences. Training and development roots are disjoint.
+Compiler holdout generation follows the committed checkpoint selection and
+configuration. Use the branch reproduction instructions to regenerate the
+data or validate the retained manifests. The CUDA environment is isolated
+from the V2 CPU stack.
+\section{Fixed-threshold variance and selection}
+All surrogate predictors are frozen when collecting the paired residuals.
+An independently estimated low mean adds its own contribution to estimator
+variance. The optimizer uses the sum of those contributions and calibrated
+cost, rather than granting the surrogate a free evaluation count. The
+coverage diagnostic compares a confidence interval with an estimated
+reference and includes its Monte Carlo standard error. It cannot establish
+exact confidence coverage. Paired resampling is by circuit in the locked
+study, preserving the within-circuit correspondence.
+\section{Interpreting the recorded endpoints}
+The locked paired difference was \LockedDelta{} with paired interval
+\LockedCI{}. The time ratio was \CostRatio{} with interval \CostCI{}.
+The development diagnostics include distinct graph-attention, GRU, dependency
+Transformer, cross-attention, counterfactual and multi-task conditions.
+The compiler study separates adverse selection, multifidelity correction,
+paired history and risk scoring. The atlas labels architecture schematics,
+checkpoint attention, raw distributions and measured runtime.
+\section{Scope}
+The study does not demonstrate fidelity at an external quantum processor.
+The 10--16-qubit trajectories report conditional mean differences only.
+All earlier Q-CASCADE V2 and V3-validation negative findings remain in
+their unchanged release archives.
+\end{document}

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "overall": "PARTIAL",
-  "tests": {"status": "PASS", "passed": 27, "failed": 0},
-  "phase_gates": {"0": "PARTIAL", "1": "PILOT_PASS", "2": "PARTIAL", "3": "PARTIAL", "4": "PILOT_PASS", "5": "PARTIAL", "6": "PARTIAL", "7": "PARTIAL", "8": "PARTIAL", "9": "PARTIAL", "10": "PARTIAL", "11": "PARTIAL", "12": "PARTIAL", "13": "PARTIAL", "14": "NOT_STARTED", "15": "NOT_STARTED"},
+  "tests": {"status": "PASS", "passed": 51, "failed": 0},
+  "phase_gates": {"0": "PARTIAL", "1": "COMPLETE", "2": "PARTIAL", "3": "PARTIAL", "4": "COMPLETE", "5": "COMPLETE", "6": "PARTIAL", "7": "PARTIAL", "8": "PARTIAL", "9": "PARTIAL", "10": "PARTIAL", "11": "PARTIAL", "12": "PARTIAL", "13": "COMPLETE", "14": "NOT_STARTED", "15": "PARTIAL"},
   "confirmatory_testing_authorized": false,
   "final_validation": {
     "evidence_audit": "PASS",
@@ -23,6 +23,28 @@
     "actual_development_and_confirmatory_evolutions": 81690,
     "primary_delta": 0.0004518776307742619,
     "paired_95_percent_interval": [-0.000006962709187708384, 0.0012303841937593284]
+  },
+  "v3_full_hybrid": {
+    "status": "PARTIAL",
+    "locked_study": "COMPLETE",
+    "frozen_commit": "3d690b65c3bc5f64314bd98395ec83a2879610a3",
+    "superiority_criterion": "FAILED",
+    "efficiency_with_noninferiority_criterion": "FAILED",
+    "new_exact_evolutions": 27126,
+    "all_archived_exact_evolutions": 198439,
+    "wide_trajectory_draws": 4384,
+    "trajectory_probe_draws": 2304,
+    "trained_checkpoints": 58,
+    "recovery_checkpoints": 57,
+    "locked_equivalent_outputs": 59,
+    "primary_paired_delta": -0.0014843817169328819,
+    "primary_paired_95_percent_interval": [-0.0041966916877661554, 0.0],
+    "online_cost_ratio": 1.0374896776637685,
+    "online_cost_ratio_paired_95_percent_interval": [1.003949432867552, 1.0721472171823843],
+    "report": "reports/phases/V3_FULL_HYBRID_REPORT.md",
+    "audit": "reports/validation/full_qsgt_evidence.json",
+    "requirements": "docs/requirements_traceability.md",
+    "venue_readiness": "BLOCKED_CURRENT_VIT_CALL_UNVERIFIED"
   },
   "latest_pilot": {
     "artifact": "artifacts/ood_pilot/results.json",

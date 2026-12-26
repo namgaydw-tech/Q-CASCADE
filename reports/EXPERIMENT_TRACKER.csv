@@ -5,4 +5,11 @@ PILOT-OOD-001,"VII/IX–XI",COMPLETE,configs/ood_pilot.json,910000,3b34d53,5600,
 V2-DEVELOPMENT-001,V2,COMPLETE,configs/budget_v2.json,"17;29;43",6179cfe,53578,artifacts/budget_v2/results.json,"141116 requested; 51 checkpoints and all allocation conditions"
 V2-CONFIRMATORY-001,V2,COMPLETE,configs/budget_v2_confirmatory.json,"137;149;163",44ff13c0d92bf4600e3589d015006ed6140c382a,28112,artifacts/budget_v2_confirmatory/results.json,"53712 requested; frozen 12-circuit holdout and matched actual training budget"
 FINAL-EXTENSION-001,FINAL,COMPLETE,configs/final_extension.json,841962,b25568c,1808,artifacts/final_extension/results.json,"4336 requested including scalar checks; eight separate 5–8-qubit cases"
+V3-HYBRID-DATA,II–III,COMPLETE,configs/full_qsgt.json,"82001;83013",917821c,9656,artifacts/full_qsgt_data/results.json,"9144 exact labels and 512 adverse-selection calls"
+V3-HYBRID-TRAIN,IV–V,COMPLETE,configs/full_qsgt.json,"109;211",0f4c93d,0,artifacts/full_qsgt_training/results.json,"57 CUDA runs and 57 recovery states; uses archived label calls"
+V3-HYBRID-REFINE,VI,COMPLETE,configs/full_qsgt_compiler.json,6781,ed3acfb,392,artifacts/full_qsgt_freeze/results.json,"Training-only alternating adverse optimization; 96 CUDA updates"
+V3-HYBRID-RISK,VII,COMPLETE,configs/full_qsgt_compiler.json,101000000,ed3acfb,3584,artifacts/full_qsgt_freeze/results.json,"Two development cases; 24 replications per case"
+V3-HYBRID-TRAJECTORY-PROBE,VII,COMPLETE,configs/full_qsgt_compiler.json,89100000,ed3acfb,72,artifacts/full_qsgt_freeze/results.json,"72 exact reference calls and 2304 separate statevector draws"
+V3-HYBRID-LOCKED,VIII–XIII,COMPLETE,configs/full_qsgt_compiler.json,95591,3d690b6,13422,artifacts/full_qsgt_locked/results.json,"3078 selection and 10344 evaluation calls across eight fresh roots and two starts; both criteria unmet"
+V3-HYBRID-SCALE,XIII,COMPLETE,,97510000,0f4c93d,0,artifacts/full_qsgt_scale/results.json,"4384 statevector trajectory draws at 10–16 qubits; conditional mean pilot"
 

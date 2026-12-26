@@ -1,5 +1,43 @@
 # Q-CASCADE final technical report
 
+## Expanded V3 hybrid study
+
+The frozen compiler study completed with both success criteria unmet. On raw
+starts, mean worst-scenario lower-10% CVaR was 0.080749 for full V3, 0.082233
+for exact beam, 0.127440 for robust RL and V2, and 0.132194 for Qiskit level 3.
+The paired full-minus-exact difference was −0.001484 (95% interval
+[−0.004197, 0.000000]). The geometric online cost ratio was 1.0375
+(95% interval [1.0039, 1.0721]). Full V3 admitted three candidate scores
+across the eight raw starts, versus nine for exact beam. The timing rule
+counted overrun work and discarded late scores. The result is specific to
+the declared pipeline, scenario bank, and host budget.
+
+The RTX 4050 ran 57 CUDA training conditions, with 38 fixed at 240 updates
+and 7,680 exposures each. Full QSGT has 37,766 trainable parameters. Peak
+allocated GPU memory across the sweep was 4,324.9 MiB, and summed measured
+training-loop time was 881.30 seconds. The audit verified 58 model weights,
+57 recovery checkpoints, eight independent roots, and 59 distinct equivalent
+outputs. This continuation used 27,126 exact simulations. The earlier V2
+archive accounted for 106,330 exact evaluations including diagnostics and
+partial runs. Earlier V3 reported 64,983 additional exact evaluations.
+Together these archived accounting scopes contain 198,439 exact evaluations.
+The current 4,384 wide local-rewrite trajectories and 2,304 trajectory-calibration
+draws are separate from exact calls.
+
+The primary analysis is limited by eight test roots, shared construction
+families, sparse tail samples at 7–8 qubits, synthetic observed fields,
+one training host, and one selected checkpoint per compiler model. The
+development study found mixed ablation benefits and no observed adaptive
+correction speedup on either calibration trace. The 10–16-qubit pilot
+supports conditional means only. The master scope stays **PARTIAL**,
+including broader literature and external benchmark coverage, nonunitary
+semantics, calibrated hardware/channel integration, full baseline coverage,
+and precise wide-circuit risk validation. Current VIT submission is **BLOCKED**.
+
+[Complete neural, compiler and ablation tables](phases/V3_FULL_HYBRID_REPORT.md) ·
+[Requirements](../docs/requirements_traceability.md) ·
+[Hybrid manuscript](../manuscript/full_qsgt/main.pdf)
+
 Final evidence audit, independent benchmark extension, model analysis,
 visualization and research manuscript are complete. VIT venue readiness is
 blocked by the absence of a verifiable current call. The locked practical

@@ -1,5 +1,22 @@
 # Research progress
 
+## Expanded V3 hybrid continuation
+
+| Work | Status | Evidence |
+|---|---|---|
+| Paired data and graph encodings | COMPLETE | 9,144 exact labels across 44 disjoint development roots |
+| CUDA architectures and ablations | COMPLETE | 57 runs, including 38 at equal exposure, plus one alternating refinement checkpoint |
+| Physical adverse search and fixed-threshold estimator | COMPLETE for the tested synthetic conditions | Two alternating rounds and two 24-replication estimator probes |
+| Locked compiler | COMPLETE | Eight fresh 6–8-qubit roots, both starts and frozen primary contrast |
+| Fidelity superiority or cost-efficient noninferiority | FAILED | Neither preregistered criterion was met |
+| Wide-circuit scalability | PARTIAL | Conditional mean trajectories at 10, 12 and 16 qubits |
+| Manuscript and venue | PARTIAL | Compiled research paper and source. Current VIT submission readiness is blocked. |
+| Original master research scope | PARTIAL | Open requirements are itemized in the traceability matrix. |
+
+[Hybrid report](phases/V3_FULL_HYBRID_REPORT.md) ·
+[Evidence audit](validation/full_qsgt_evidence.json) ·
+[Traceability](../docs/requirements_traceability.md)
+
 ## Final validation
 
 Evidence audit, independent 5–8-qubit extension, model analysis, scientific

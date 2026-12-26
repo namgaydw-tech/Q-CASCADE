@@ -1,0 +1,175 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\input{measured}
+\title{Q-CASCADE V3: Adversarially Robust Quantum Circuit Compilation
+via Spatiotemporal Graph Transformers and Multi-Fidelity Risk Optimization}
+\author{Namgay D Wangchuk}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluate typed graph and temporal surrogate models for equivalence-preserving
+quantum rewrites under bounded, synthetic noise. The full model jointly predicts
+state fidelity, conditional quantiles, paired action rank and counterfactual
+improvement. It is compared against small neural baselines under explicit CUDA
+training budgets. A separate circuit-disjoint study compares the complete
+compiler against an exact beam with a matched scoring deadline. Full V3 achieved
+\FullCVaR{} worst-scenario lower-10\% CVaR versus \ExactCVaR{} for exact beam.
+The mean difference was \LockedDelta{} (paired 95\% interval \LockedCI{}).
+The online cost ratio was \CostRatio{} (95\% interval \CostCI{}).
+We distinguish predictive accuracy from the practical fidelity and cost
+criteria, and preserve previous negative results.
+\end{abstract}
+
+\section{Motivation and methodological scope}
+Equivalent unitary circuits can differ in noisy performance when their
+duration, gate schedule or physical exposure differs. Quarl studies learned
+rewriting \cite{quarl}. Noise-aware GNN mapping \cite{mapping}, graph
+transformer estimation \cite{quest}, and LSTM-based fidelity prediction
+\cite{qfid} already cover important architectural ingredients.
+Adaptive graph-guided measurement allocation is also established \cite{qufid}.
+Our research question concerns the measured combination of typed
+circuit/noise representations, bounded adverse training, and a risk estimator
+that uses paired simulations under a shared compiler budget. Variance reduction
+and multifidelity estimation are established methods \cite{mf,acv}.
+
+\section{Simulation, equivalence and robust objective}
+The circuit uses a fixed tick grid and line coupling. A stationary
+Ornstein--Uhlenbeck field drives coherent Z and nearest-neighbor ZZ rotations.
+Gate-local independent depolarization acts at scheduled execution events.
+For fixed field coordinates, the simulator averages the stochastic channel
+before measuring zero-input fidelity. User-facing statistics distinguish
+conditional field fidelity and channel-trajectory randomness.
+For the evaluated problem the admissible set is
+\[
+ \mathcal C_{\rm valid}=\{C':U(C')=e^{i\phi} U(C),\
+             C'\text{ obeys the gate basis and coupling}\}.
+\]
+Dense operator equality supports the measured 6--8-qubit compiler study.
+Wider locally compositional cancellation checks use analytically verified
+inverse gates. Dense matrices are not allocated in the wider statevector study.
+The robust primary quantity is $\min_{\theta}\mathrm{CVaR}_{0.1}(F(C',\theta))$
+over the declared finite scenario set.
+
+\section{Four-task QSGT and adverse training}
+The gate stream combines a learned gate embedding, path-conditioned
+features, predecessor-masked attention, and a global circuit Transformer.
+A separate graph encodes physical covariance and coupling. A GRU embeds
+the temporal exposure sequence, with masking of padded ticks. Cross-attention
+allows each gate to query qubit and temporal summaries. Its four heads
+predict state fidelity, ordered conditional quantiles, action ranking and
+paired candidate-minus-parent fidelity. We train with
+\[
+\mathcal L=\mathcal L_{\rm MSE} + .2\mathcal L_{\rm pinball}
+     + .1\mathcal L_{\rm rank} + .4\mathcal L_{\rm delta}.
+\]
+Ranking uses paired logistic loss under a common field. Delta uses Huber loss
+against simulator differences. A comparator removes all auxiliary losses.
+The training corpus contains \TrainLabels{} fidelity labels with QASM,
+verified rewrites, scenario parameters and reproducible field seeds.
+
+Adverse training cases use a compact set of perturbations. Depolarization,
+Z and ZZ amplitudes, and the OU time constant change by bounded factors.
+Spatial correlation is clipped to a valid interval. The covariance
+$(1-\rho)I+\rho\mathbf 1\mathbf 1^\top$ remains positive semidefinite.
+Alternating refinement proposes an equivalent circuit, selects a scenario
+using training fields, and evaluates fresh paired labels in the selected
+scenario before updating the surrogate with replay. The protocol bounds the
+number of alternations and simulator calls. The selected stress scenario
+is a local synthetic stressor, rather than a hardware calibration.
+
+\section{Paired estimation and compute allocation}
+For fixed $\eta$ define $q_\eta(f)=\eta-(\eta-f)_+/0.1$. Let the high and
+low fidelity scores be $Y=q_\eta(F_H)$ and $Z=q_\eta(F_L)$ on the same
+field. Estimate their high score mean with independent low-only paths:
+\[
+T_\eta=\overline{Y-\beta Z}_{\,n}+\beta\overline Z_{\,m}.
+\]
+The two low means cancel in expectation conditional on the independent
+calibration. The variance is
+$\operatorname{Var}(Y-\beta Z)/n+\beta^2\operatorname{Var}(Z)/m$.
+We enumerate cost-feasible counts with a calibrated coefficient and include
+an exact-only fallback if there is no estimated efficiency gain.
+Fixed unit correction, calibrated coefficients and surrogate-only estimates
+are reported separately. Optimizing a sampled threshold or selecting
+the worst scenario changes the estimand; choosing a candidate introduces
+winner selection. The reported locked compiler outcomes use independent
+fields after selection. A low-cost stochastic quantum probe averages
+microtrajectories before evaluating the nonlinear tail function.
+
+\section{Protocols and results}
+We executed \ModelRuns{} GPU runs under a matched-update/data-exposure
+regime and a separate matched-wall-time regime. Earlier preprocessing
+profiles are preserved. Model selection and adverse refinement use training
+and development partitions only. Device timings include the declared
+preprocessing and training-loop scope. The final independent
+evaluation uses verified roots at widths 6--8, finite scenario sets,
+common fields, a matched online scoring deadline and paired resampling by
+circuit within width. Historical V2 and V3-validation cases are excluded.
+
+\begin{table}[H]
+\centering
+\caption{Mean development errors in the fixed-step exposure condition.}
+\input{model_table}
+\end{table}
+
+The primary comparison is the mean circuit-level worst-scenario CVaR
+difference, with a meaningful gain of 0.01. Efficiency with noninferiority
+requires a lower fidelity bound greater than $-0.01$ and an upper cost
+ratio below 0.8. The paired intervals are reported in the abstract and
+supplement. The bounded study conditions on selected training checkpoints,
+synthetic scenarios, circuit families and host timing. Threshold and
+coefficient calibration costs are reported separately from compilation.
+
+Both success criteria were unmet. Qiskit level 3 led the descriptive
+raw-start comparison at 0.132194. Full V3 finished on-time scoring for
+three candidates compared with nine for exact beam. Its reference calls
+fell from 328 to 224 across raw starts, while the wall cost increased.
+The development QAOA probe showed lower variance with paired correction
+than with unpaired correction, and higher variance and cost than exact
+sampling. The GHZ probe also showed no observed adaptive speedup. The
+results motivate evaluating predictor utility at the level of the full
+compiler and its wall budget.
+
+\IfFileExists{locked_effect.pdf}{
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.85\linewidth]{locked_effect.pdf}
+\caption{Paired circuit-level difference with its 95\% interval. The
+dash and dotted lines denote the superiority and noninferiority margins,
+respectively.}
+\end{figure}}{}
+
+\section{Complexity and limitations}
+The implementation uses dense padded attention, with quadratic memory
+in gate and time dimensions. Batched density matrices use $O(B4^q)$ storage;
+statevector trajectories use $O(B2^q)$ for $B$ draws. The 10--16-qubit
+scalability experiment validates an algebraic inverse-pair rewrite and
+reports conditional mean fidelity differences. Its limited coherent-path
+count does not justify claims about large-width CVaR.
+The experimental fields are synthetic and observed by the model. This does
+not establish device prediction, a hardware-level noise adversary, or a
+global optimum. Partitions are disjoint by unitary root. They share some
+construction families, so the transfer results are conditional on those
+families. All checkpoints, raw fields via reproducible seeds, raw
+outcomes, development traces and paired-analysis code accompany the archive.
+
+\begin{thebibliography}{9}
+\bibitem{quarl} Li et al. Quarl. PACMPL, 2024.
+\href{https://doi.org/10.1145/3649831}{DOI}.
+\bibitem{mapping} Saravanan and Saeed. Noise Adaptive Quantum Circuit Mapping.
+IEEE TCAD, 2024. \href{https://doi.org/10.1109/TCAD.2023.3340608}{DOI}.
+\bibitem{quest} Wang et al. QuEst. \href{https://arxiv.org/abs/2210.16724}{Preprint}.
+\bibitem{qfid} Mao et al. Q-fid. Adv. Quantum Technol., 2025.
+\href{https://doi.org/10.1002/qute.202500022}{DOI}.
+\bibitem{qufid} Li et al. Adaptive Fidelity Estimation for Quantum Programs
+with Graph-Guided Noise Awareness. \href{https://arxiv.org/abs/2601.14713}{Public version}.
+\bibitem{mf} Peherstorfer et al. Optimal Model Management for Multifidelity
+Monte Carlo Estimation. SISC, 2016. \href{https://doi.org/10.1137/15M1046472}{DOI}.
+\bibitem{acv} Han et al. Approximate Control Variates for Multifidelity
+Distribution Estimation. JUQ, 2024. \href{https://doi.org/10.1137/23M1584307}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: Cite this software archive with its version and the Git commit used for the experiment.
+title: Q-CASCADE
+type: software
+authors:
+  - family-names: Wangchuk
+    given-names: Namgay D
+version: research-v3-hybrid
+license: Apache-2.0
+repository-code: https://github.com/namgaydw-tech/Q-CASCADE
