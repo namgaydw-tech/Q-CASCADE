@@ -16,7 +16,9 @@ def trajectory_fidelities(circuit, scenario, field, draws, seed):
     qc = to_qiskit(circuit)
     plan = schedule(circuit)
     ticks = int(max((op.end for op in plan), default=0))
-    if field.shape[0] < ticks or field.shape[1] != 2 * width - 1:
+    field = np.asarray(field, dtype=float)
+    if (field.ndim != 2 or field.shape[0] < ticks or field.shape[1] != 2 * width - 1
+            or not np.isfinite(field[:ticks]).all()):
         raise ValueError("noise history does not cover the circuit")
     indices = np.arange(2**width)
     signs = np.asarray([1 - 2 * ((indices >> i) & 1) for i in range(width)])

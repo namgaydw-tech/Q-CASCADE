@@ -1,0 +1,14 @@
+{
+  "seeds": [73, 137, 211],
+  "models": ["mlp", "gnn", "gru", "transformer", "qsgt", "qsgt_no_field", "qsgt_no_edges"],
+  "cpu_seconds_per_model": 3.5,
+  "batch": 48,
+  "max_steps": 2000,
+  "adversarial": {
+    "round_steps": [1.0, 0.5],
+    "optimization_paths": 16,
+    "validation_paths": 128,
+    "seed_base": 73000000,
+    "development_roots": [0, 2, 4]
+  }
+}
