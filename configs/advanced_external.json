@@ -1,0 +1,12 @@
+{
+  "scope": "external development, arithmetic and dynamics reserved from tuning",
+  "mqt_version": "2.4.0",
+  "mqt_cases": [["ghz", 4], ["qft", 4], ["grover", 4], ["bv", 4], ["qaoa", 4], ["vqe_su2", 4], ["randomcircuit", 4], ["ghz_dynamic", 4], ["ghz", 5], ["vqe_su2", 5]],
+  "neural_conditions": ["qsgt", "no_transformer", "no_cross", "single_task", "qsgt_adversarial", "qsgt_robust"],
+  "qasmbench_revision": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac",
+  "qasmbench_paths": ["small/adder_n4/adder_n4.qasm", "small/qft_n4/qft_n4.qasm"],
+  "ibm_snapshot_revision": "284843de7c0edd6b45b7d5a2b8ee4ccee85db246",
+  "fields": 20,
+  "field_seed": 617620291,
+  "synthetic_scenario": {"gate_error": 0.019, "z": 0.04, "zz": 0.017, "correlation_ticks": 7, "spatial": 0.45}
+}

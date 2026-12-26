@@ -1,0 +1,15 @@
+{
+  "scope": "development comparison; matched training calls with separate timing",
+  "train": [["bell",4,344601],["ghz",4,344603],["qaoa",4,344605]],
+  "development": [["ghz",4,345203],["qft",4,345207],["random",4,345211],["vqe",4,345221]],
+  "seeds": [383,397],
+  "alpha": 0.10,
+  "rounds": 12,
+  "episodes_per_scenario": 12,
+  "horizon": 2,
+  "evaluation_fields": 48,
+  "scenarios": [
+    {"gate_error": 0.014, "z": 0.033, "zz": 0.016, "correlation_ticks": 6, "spatial": 0.4},
+    {"gate_error": 0.021, "z": 0.046, "zz": 0.025, "correlation_ticks": 9, "spatial": 0.65}
+  ]
+}
