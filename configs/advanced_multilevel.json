@@ -1,0 +1,18 @@
+{
+  "scope": "development-only",
+  "seed": 394892031,
+  "cases": [["ghz", 6, 34571], ["qaoa", 5, 88191]],
+  "scenario": {"gate_error": 0.022, "z": 0.046, "zz": 0.023, "correlation_ticks": 9, "spatial": 0.61},
+  "alpha": 0.1,
+  "sensitivity_alphas": [0.05, 0.1, 0.2, 0.25],
+  "inner_draws": 32,
+  "threshold_fields": 128,
+  "calibration_fields": 96,
+  "reference_fields": 1024,
+  "replications": 24,
+  "minimum_block": 6,
+  "maximum_block": 192,
+  "nominal_seconds": 0.15,
+  "checkpoint": "artifacts/full_qsgt_freeze/results.json",
+  "reference_comparison": "Independent reference relative MSE, reference-SE-adjusted coverage and observed wall time"
+}

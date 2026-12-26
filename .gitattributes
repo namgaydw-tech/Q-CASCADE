@@ -27,5 +27,7 @@
 /artifacts/full_qsgt_scale/** -text
 /manuscript/full_qsgt/release_SHA256SUMS.txt -text
 /reports/validation/full_qsgt_evidence.json -text
+/configs/advanced_multilevel.json text eol=lf
+/artifacts/advanced_multilevel/** -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf
