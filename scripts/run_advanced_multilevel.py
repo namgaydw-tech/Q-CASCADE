@@ -13,11 +13,11 @@ from full_qsgt_select import features
 from generate_full_qsgt import ROOT, archived_operators, inputs, sha
 from qcascade.budget import BatchEvaluator, field
 from qcascade.full_qsgt import FullQSGT
-from qcascade.multilevel import allocate, estimate
+from qcascade.multilevel import Design, allocate, estimate
 from qcascade.noise.evolution import Scenario
 from qcascade.policy import lower_cvar
 from qcascade.rewriting.actions import to_qiskit
-from qcascade.risk_allocation import allocate as allocate_pair, estimate as estimate_pair
+from qcascade.risk_allocation import Allocation, allocate as allocate_pair, estimate as estimate_pair
 from qcascade.trajectories import trajectory_fidelities
 from qcascade.v3 import analytical, tail_score
 from qiskit import qasm2
@@ -97,6 +97,13 @@ def evaluate(case, cfg, model, rng, prior):
                     optimized=allocate(calibrated, costs, budget, max_counts=cfg["maximum_block"], minimum=minimum))
     paired = allocate_pair(calibrated[:, 2], calibrated[:, 0], c3, c1, budget, minimum_high=minimum)
     n_exact = int(budget/c3)
+    if cfg.get("fixed_templates"):
+        design = cfg["fixed_templates"][str(width)]
+        controls = {name_:Design(tuple(d["counts"]),tuple(d["coefficients"]),0.,float(costs @ d["counts"]))
+                    for name_,d in design["controls"].items()}
+        n_exact = design["exact_count"]
+        paired = Allocation(n_exact,0,0.,float(np.var(calibrated[:,2],ddof=1)/n_exact),n_exact*c3)
+        budget = None
     reference_keys = ids(cfg["reference_fields"])
     reference = l3(reference_keys)
     target = risk(reference)
@@ -136,6 +143,8 @@ def evaluate(case, cfg, model, rng, prior):
 
         methods = {"exact": exact_control, "paired_l1": two_level, "unit": lambda: multi("unit"),
                    "optimized": lambda: multi("optimized")}
+        if cfg.get("fixed_templates") and paired.cheap==0:
+            del methods["paired_l1"]  # The frozen two-level rule is exactly the primary comparator.
         for method in rng.permutation(list(methods)):
             field.cache_clear()
             estimate_, elapsed = measure(methods[method])

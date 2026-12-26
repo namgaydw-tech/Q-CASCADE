@@ -39,5 +39,7 @@
 /artifacts/advanced_rl/** -text
 /configs/advanced_conditioning.json text eol=lf
 /artifacts/advanced_conditioning/** -text
+/configs/advanced_risk_locked.json text eol=lf
+/artifacts/advanced_risk_locked/** -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf

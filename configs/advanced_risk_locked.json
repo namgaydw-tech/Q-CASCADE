@@ -1,0 +1,36 @@
+{
+  "scope": "sealed fixed-threshold risk estimator transfer only",
+  "seed": 745893127,
+  "analysis_seed": 9761235,
+  "cases": [["vqe",5,737737],["random",5,739741],["ghz",5,741743],["bell",6,743747],["ghz",6,745747],["vqe",6,746751]],
+  "scenario": {"gate_error": 0.024, "z": 0.049, "zz": 0.026, "correlation_ticks": 8, "spatial": 0.66},
+  "alpha": 0.1,
+  "sensitivity_alphas": [0.05,0.1,0.2,0.25],
+  "inner_draws": 32,
+  "threshold_fields": 128,
+  "calibration_fields": 64,
+  "reference_fields": 768,
+  "replications": 24,
+  "minimum_block": 6,
+  "maximum_block": 192,
+  "nominal_seconds": 0.15,
+  "checkpoint": "artifacts/full_qsgt_freeze/results.json",
+  "meaningful_cost_error_ratio": 0.80,
+  "bootstrap_resamples": 12000,
+  "fixed_templates": {
+    "5": {
+      "exact_count": 114,
+      "controls": {
+        "unit": {"counts": [66,13,6], "coefficients": [1,1]},
+        "optimized": {"counts": [33,12,10], "coefficients": [0.35948045300632187,0.6859621403043951]}
+      }
+    },
+    "6": {
+      "exact_count": 29,
+      "controls": {
+        "unit": {"counts": [26,26,9], "coefficients": [1,1]},
+        "optimized": {"counts": [12,14,14], "coefficients": [-0.012820913508231604,0.20962928048094703]}
+      }
+    }
+  }
+}
