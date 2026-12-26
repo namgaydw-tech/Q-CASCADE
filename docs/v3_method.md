@@ -20,6 +20,17 @@ fixed-threshold risk scores for equivalent circuits under aligned noise
 histories. The focused search and SciSpace comparison table are insufficient
 to establish priority.
 
+The expanded audit also recovered [Q-fid](https://doi.org/10.1002/qute.202500022),
+Mao, Shresthamali and Kondo's 2025 LSTM-based fidelity predictor, and
+[QuFid](https://arxiv.org/abs/2601.14713), Li, Zhao and Yin's 2026
+graph-guided adaptive measurement-budget approach. QuEst's evaluated
+probability of successful trials uses a circuit/inverse construction.
+Q-CASCADE targets conditional state fidelity for a fixed synthetic field.
+Q-fid and QuFid establish prior sequence prediction and adaptive budget
+purposes. Neither predicts the value of the expanded hybrid on the
+prospective equal-budget compiler comparison. The project does not claim
+that graph-guided noise modeling or budget allocation is original.
+
 ## Variables and control estimate
 
 For high fidelity H and frozen surrogate L evaluated on the same field X, let

@@ -85,3 +85,13 @@ def paired_features(original, candidate, scenario, paths):
         temporal[phase::2,:t] = timestamps
         lengths[phase::2] = t
     return tuple(torch.from_numpy(x) for x in (nodes,relations,mask,summary,temporal,lengths))
+
+
+def single_features(original, candidate, scenario, paths):
+    nodes, relations, summary, temporal = pack(candidate, scenario, paths, original)
+    n, slots = nodes.shape[:2]
+    rel = np.repeat(relations[None], n, axis=0)
+    mask = np.ones((n,slots,1),np.float32)
+    summaries = np.repeat(summary[None], n, axis=0)
+    lengths = np.full(n, temporal.shape[1], np.int64)
+    return tuple(torch.from_numpy(v) for v in (nodes,rel,mask,summaries,temporal,lengths))

@@ -9,6 +9,7 @@ import torch
 
 from qcascade.budget import BatchEvaluator, field
 from qcascade.full_qsgt import FullQSGT
+from qcascade.fast_qsgt import single_features
 from qcascade.noise.evolution import Scenario
 from qcascade.policy import lower_cvar
 from qcascade.qsgt import batch, example, projected_noise
@@ -43,8 +44,8 @@ def build_models(records):
 
 def features(root, candidate, scenario, ids):
     ticks = max(duration(root), duration(candidate))
-    tensors = batch([example(candidate, scenario, field(candidate.qubit_count, ticks, scenario, seed), root)
-                     for seed in ids])
+    paths = np.stack([field(candidate.qubit_count, ticks, scenario, seed) for seed in ids])
+    tensors = single_features(root, candidate, scenario, paths)
     rewrite = torch.tensor([float(root != candidate), (len(candidate.operations)-len(root.operations))/8,
                             (duration(candidate)-duration(root))/16], dtype=torch.float32).repeat(len(ids), 1)
     return tensors, rewrite

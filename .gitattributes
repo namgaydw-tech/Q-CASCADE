@@ -23,5 +23,6 @@
 /configs/full_qsgt_compiler.json text eol=lf
 /artifacts/full_qsgt_freeze/** -text
 /artifacts/full_qsgt_locked/** -text
+/artifacts/full_qsgt_scale/** -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf

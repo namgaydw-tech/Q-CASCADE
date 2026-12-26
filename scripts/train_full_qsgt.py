@@ -18,7 +18,6 @@ from qcascade.full_qsgt import FullQSGT, training_loss
 from qcascade.fast_qsgt import paired_features
 from qcascade.noise.evolution import Scenario
 from qcascade.policy import lower_cvar
-from qcascade.qsgt import batch, example
 from qcascade.rewriting.actions import from_qiskit
 from run_budget_v2 import write
 from run_v3_pilot import duration
@@ -71,6 +70,15 @@ def device_batch(data):
     return tuple(t if i == 5 else t.to("cuda") for i, t in enumerate(data))
 
 
+def chunks(data):
+    """Keep complete pairs together and bound activation memory on long grids."""
+    size = len(data[-2])
+    time_width = data[4].shape[1]
+    if time_width <= 192:
+        return (data,)
+    return tuple(tuple(t[i:i+4] for t in data) for i in range(0, size, 4))
+
+
 @torch.no_grad()
 def inspect(model, data, indices):
     model.eval()
@@ -78,13 +86,15 @@ def inspect(model, data, indices):
     groups = defaultdict(list)
     forward = 0.0
     for i in indices:
-        batch_data = device_batch(data.get(i))
-        before = time.perf_counter()
-        result = model(*batch_data[:-2])
-        torch.cuda.synchronize()
-        forward += time.perf_counter()-before
-        y = batch_data[-2].cpu().numpy()
-        pred, prob, rank, change = [x.cpu().numpy() for x in result[:4]]
+        parts = []
+        for block in chunks(data.get(i)):
+            batch_data = device_batch(block)
+            before = time.perf_counter()
+            result = model(*batch_data[:-2])
+            torch.cuda.synchronize()
+            forward += time.perf_counter()-before
+            parts.append([batch_data[-2].cpu().numpy(), *(x.cpu().numpy() for x in result[:4])])
+        y, pred, prob, rank, change = [np.concatenate(v) for v in zip(*parts,strict=True)]
         fidelity.extend(pred[1::2])
         quantiles.extend(prob[1::2])
         truth.extend(y[1::2])
@@ -141,10 +151,22 @@ def fit(name, seed, regime, train, dev, config):
         use_adverse = mode != "standard" and rng.random() < (.6 if mode == "adversarial" else 1/3)
         adverse_count += int(use_adverse)
         pick = int(rng.choice(adverse if use_adverse else nominal))
-        data = device_batch(train.get(pick))
+        data = train.get(pick)
         optim.zero_grad(set_to_none=True)
-        value, losses = training_loss(model(*data[:-2]), *data[-2:], ablation)
-        value.backward()
+        total = len(data[-2])
+        ties = int((data[-2][::2] != data[-2][1::2]).sum())
+        loss_readback, terms_readback = 0., defaultdict(float)
+        for block in chunks(data):
+            item = device_batch(block)
+            fraction = len(block[-2])/total
+            r = int((block[-2][::2]!=block[-2][1::2]).sum())/max(ties,1)
+            weights = {"fidelity":fraction,"quantile":.2*fraction,"ranking":.1*r,
+                       "counterfactual":.4*fraction,"compression":.05*fraction}
+            value, losses = training_loss(model(*item[:-2]), *item[-2:], ablation,weights)
+            value.backward()
+            loss_readback += float(value.detach())
+            for k, term in losses.items():
+                terms_readback[k] += (r if k=="ranking" else fraction)*float(term.detach())
         torch.nn.utils.clip_grad_norm_(model.parameters(), 3)
         optim.step()
         step += 1
@@ -154,8 +176,7 @@ def fit(name, seed, regime, train, dev, config):
         if step % 60 == 0 or best_state is None:
             clock = time.perf_counter()
             val = inspect(model, dev, subset)["mae"]
-            trace.append(dict(step=step, train=float(value.detach()), validation=val,
-                              terms={k: float(v.detach()) for k, v in losses.items()}))
+            trace.append(dict(step=step, train=loss_readback, validation=val, terms=dict(terms_readback)))
             if val < best and stale < config["patience_checks"]:
                 best, stale = val, 0
                 best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
@@ -218,6 +239,7 @@ def run():
                     file = OUT / f"{name}-{seed}-{regime}.json"
                     record = json.loads(file.read_bytes()) if file.exists() else fit(name, seed, regime, train, dev, cfg)
                     records.append(record)
+                    torch.cuda.empty_cache()
                     print(regime, name, seed, record["steps"], round(record["metrics"]["mae"], 5), flush=True)
     finally:
         stop.set()
