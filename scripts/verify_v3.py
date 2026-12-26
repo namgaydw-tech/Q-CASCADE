@@ -29,7 +29,7 @@ def sha(payload):
     return hashlib.sha256(payload).hexdigest()
 
 
-def manifest(directory):
+def manifest(directory, result_name="results.json"):
     names = set()
     for line in (directory / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split("  ", 1)
@@ -37,7 +37,7 @@ def manifest(directory):
         assert sha((directory / name).read_bytes()) == digest, name
         names.add(name)
     assert names == {x.name for x in directory.iterdir() if x.name != "SHA256SUMS"}
-    return read(directory / "results.json")
+    return read(directory / result_name)
 
 
 def config(result, filename):
@@ -101,6 +101,13 @@ def main():
         actual = summarize(locked["rows"], init, locked_config["bootstrap_seed"])
         assert np.isclose(actual["delta"], reported["delta"])
         np.testing.assert_allclose(actual["paired_interval"], reported["paired_interval"])
+    hardware = ART / "v3_hardware"
+    trajectory = manifest(hardware, "trajectory_validation.json")
+    cuda = read(hardware / "cuda_smoke.json")
+    assert cuda["device_capability"] == [8, 9] and cuda["loss_after"] < cuda["loss_before"]
+    assert trajectory["draws"] == sum(len(row["samples"]) for row in trajectory["rows"])
+    assert all(row["absolute_error"] <= row["hoeffding_radius"] for row in trajectory["rows"]
+               if row["reference"] is not None)
     print(f"Verified 24 V3 checkpoints, {len(verified)} unique locked candidate unitaries, "
           f"{len(operators)} locked input circuits, separate partitions and unchanged V2 archive")
 

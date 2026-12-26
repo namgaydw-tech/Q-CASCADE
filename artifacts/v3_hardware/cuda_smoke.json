@@ -1,0 +1,15 @@
+{
+  "torch": "2.9.1+cu128",
+  "runtime_cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "device_capability": [
+    8,
+    9
+  ],
+  "total_mib": 6140.5,
+  "peak_tensor_allocation_mib": 18.17041015625,
+  "steps": 20,
+  "loss_before": 1.036424160003662,
+  "loss_after": 0.9389505982398987,
+  "wall_seconds": 0.6174854000000778
+}

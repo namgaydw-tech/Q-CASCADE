@@ -1,0 +1,164 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\title{Q-CASCADE V3: Multi-Fidelity Risk-Corrected Quantum Circuit Rewriting}
+\author{Namgay D Wangchuk}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate whether using path-conditioned surrogate predictions and
+paired exact simulations improves noise-aware quantum rewriting within an
+online scoring budget. An independently calibrated control-variate estimate
+is unbiased for a fixed-threshold fidelity score. Its pilot mean squared
+error was higher than exact-only sampling. In a locked comparison across
+nine 5--6-qubit circuits, the mean worst-scenario lower-10\% CVaR difference
+between multifidelity and exact beam selection was $-0.001526$, with a paired
+95\% interval of $[-0.003780,+0.000025]$. The end-to-end online cost ratio
+was 1.016. An experimental graph--temporal architecture, QSGT, underperformed
+simpler models under equal CPU training allowances. We archive the negative
+findings, conditional channel validation, and bounded synthetic stress tests.
+\end{abstract}
+
+\section{Research question and prior work}
+Quarl learns equivalence-preserving quantum rewrites
+\cite{quarl}. Saravanan and Saeed use GNN reliability prediction for quantum
+mapping \cite{saravanan}. QuEst applies a graph transformer to circuit
+reliability estimation \cite{quest}. Multifidelity simulation under resource
+constraints and control-variate distribution estimation are established
+statistical methods \cite{mf,acv}. The contribution studied here is the
+application to equivalent rewrites scored in worst-scenario tail fidelity
+with paired physical-time noise. The focused comparison does not establish
+publication priority.
+
+\section{Exact simulation and risk estimator}
+Run a quantum circuit at a fixed 20 ns tick spacing. At each tick a stationary,
+equicorrelated Ornstein--Uhlenbeck process supplies amplitudes for Z and nearest
+neighbor ZZ rotations. Apply ideal gates at their scheduled end, followed by
+independent depolarization on their operands. The state fidelity $H$ conditionally
+averages over the depolarizing channel for a fixed coherent field. The verified
+compiler only admits rewrites that preserve the unitary up to global phase.
+
+For threshold $\eta$, define the lower-tail score
+\[
+q_\eta(y)=\eta-\alpha^{-1}(\eta-y)_+,\qquad \alpha=0.10.
+\]
+The optimized threshold gives lower-tail CVaR. For a frozen surrogate $L$,
+$n$ paired fields $\mathcal A$, and $m$ independent surrogate-only fields
+$\mathcal B$, the estimator is
+\[
+\widehat S_\eta =
+ \frac{1}{n}\sum_{x\in\mathcal A}\bigl(q_\eta(H(x))-\beta q_\eta(L(x))\bigr)
+ +\frac{\beta}{m}\sum_{x\in\mathcal B}q_\eta(L(x)).
+\]
+Conditional on calibration, the low-fidelity expectations cancel.
+Its conditional variance is $\operatorname{Var}(q_\eta(H)-\beta q_\eta(L))/n
++\beta^2\operatorname{Var}(q_\eta(L))/m$. The minimizing coefficient is
+$\operatorname{Cov}(q_\eta(H),q_\eta(L))\,m/
+[\operatorname{Var}(q_\eta(L))(m+n)]$ when the denominator is nonzero.
+The bias guarantee applies only to fixed-threshold scores. Empirical scenario
+minimization and candidate maximization change the estimand. Use fresh fields
+for the final circuit evaluation.
+
+\section{Representations and experimental design}
+Circuit graphs include directed predecessors, gate-to-qubit incidence, and
+physical qubit coupling and covariance. Gate identity, angles, timing,
+resource participation and sampled coherent-field summaries enter the
+features. The sequence stream encodes each tick's field and activity
+summaries. QSGT combines two typed message-passing layers with masked
+four-head attention and a learned fusion gate. It has 12,530 parameters.
+The training objective includes mean squared fidelity error and a lower
+quantile pinball loss.
+
+The pilot split covers 18 training, six development and eight exploratory
+evaluation roots, grouped by progenitor. QSGT development reuses those
+labels. Seven architectures and ablations run three seeds each with the
+same 3.5-second CPU training allowance. The separate locked compiler study
+uses a previously frozen spatiotemporal GNN and nine untouched inputs.
+All beam methods use a common two-depth verified candidate pool and a 250 ms
+online scoring deadline. Preparation is shared and charged in cost ratios.
+The locked readout uses 96 fresh histories per scenario and candidate output.
+The stratified paired bootstrap treats these synthetic families as fixed.
+
+\section{Results}
+In the fixed-threshold pilot, MSE to an estimated 512-draw reference was
+0.004877 for exact-only, 0.007369 for unit-weight correction and 0.005809
+for fitted correction. The reference standard error was 0.00959. This
+diagnostic alone cannot establish an estimator's population bias.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Locked raw-initialization method & Worst-scenario lower-10\% CVaR\\
+\midrule
+Original & 0.097058\\
+Qiskit level 3 & 0.108026\\
+Robust RL & 0.098076\\
+V1 / V2 & 0.099473 / 0.098076\\
+Robust greedy / exact beam & 0.101439 / 0.101439\\
+Surrogate only & 0.101053\\
+Multifidelity V3 & 0.099914\\
+\bottomrule
+\end{tabular}
+\end{center}
+The raw V3-minus-exact interval did not support a meaningful gain of
+0.01. The geometric timing ratio was 1.016 with paired 95\% interval
+[0.878, 1.158]. It did not demonstrate a 20\% cost reduction.
+Qiskit-preoptimized starting points produced equal mean CVaR across
+the rewrite methods to numerical tolerance. Offline training expenditures
+are separate from the online timing comparison.
+
+Development MAE averaged 0.07651 for MLP, 0.07632 for GNN, 0.13125 for GRU,
+0.12432 for Transformer, and 0.13294 for QSGT. Removing the observed fields
+or the edges raised QSGT MAE to 0.15153 or 0.15105. Those results describe
+these training budgets and do not select a new locked compiler.
+
+\section{Physical stress and trajectory validation}
+Use bounded changes to depolarization probability, Z and ZZ amplitude,
+OU decay time and spatial correlation. The projected stress search stays
+within a positive-semidefinite equicorrelation family. Its three development
+circuits showed lower independently evaluated fidelity than nominal noise.
+Each projected and random arm used 336 exact selection calls and comparable
+wall time on a circuit. These are local synthetic stress tests.
+
+Pauli unraveling averages independent depolarizing realizations conditional
+on a coherent path. Three 5--8-qubit checks agreed with exact conditional
+fidelity within simultaneous 99\% Hoeffding bounds. Statevector profiling
+at 10, 12 and 16 qubits used no dense reference. Statevector storage is
+$O(B2^q)$ for $B$ paths. Density matrices require $O(B4^q)$; the current
+dense graph batches use quadratic storage in node count.
+
+\section{Limitations and reproducibility}
+The study uses a line topology, synthetic observed coherent fields, a
+restricted rewrite pool, and small, circuit-disjoint samples.
+Deadline admission and training step counts depend on the machine.
+The CUDA smoke check establishes platform support, while the reported
+scientific experiments used CPU. QSGT needs separate sealed evaluation
+before any compiler-level claim. Checkpoints, seed configurations, raw
+fidelities, and the archived verifier accompany the research branch.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.88\linewidth]{qsgt_development.png}
+\caption{Development ablations and stress results, one pilot fixed-threshold
+estimation comparison, and the separately locked compiler contrast.}
+\end{figure}
+
+\begin{thebibliography}{9}
+\bibitem{quarl} Li et al. Quarl: A Learning-Based Quantum Circuit Optimizer.
+PACMPL, 2024. \href{https://doi.org/10.1145/3649831}{DOI}.
+\bibitem{saravanan} Saravanan and Saeed. Noise Adaptive Quantum Circuit Mapping
+Using Reinforcement Learning and Graph Neural Network. IEEE TCAD, 2024.
+\href{https://doi.org/10.1109/TCAD.2023.3340608}{DOI}.
+\bibitem{quest} Wang et al. QuEst: Graph Transformer for Quantum Circuit
+Reliability Estimation. Preprint, 2022. \href{https://arxiv.org/abs/2210.16724}{arXiv}.
+\bibitem{mf} Peherstorfer, Willcox, and Gunzburger. Optimal Model Management
+for Multifidelity Monte Carlo Estimation. SIAM J. Sci. Comput., 2016.
+\href{https://doi.org/10.1137/15M1046472}{DOI}.
+\bibitem{acv} Han et al. An Approximate Control Variates Approach to
+Multifidelity Distribution Estimation. SIAM/ASA J. Uncertain. Quantif., 2024.
+\href{https://doi.org/10.1137/23M1584307}{DOI}.
+\end{thebibliography}
+\end{document}

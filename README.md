@@ -1,5 +1,12 @@
 # Q-CASCADE
 
+On the `research-v3` branch, the V3 compiler comparison and QSGT development
+experiments extend the published V2 archive. See the
+[locked V3 report](reports/phases/V3_RESUMPTION_AND_LOCKED_REPORT.md),
+[QSGT and trajectory report](reports/phases/V3_QSGT_DEVELOPMENT_REPORT.md), and
+[V3 reproduction instructions](docs/v3_reproduction.md). The released
+`research-v2` commit, original V2 evidence and checkpoints are preserved.
+
 Final research archive. Five completed core studies account for **101,722
 actual noisy evolutions**. The separate 5–8-qubit extension evaluated eight
 new circuits with frozen policies. V2 averaged 0.07218 worst-scenario CVaR
