@@ -1,0 +1,17 @@
+{
+  "splits": {
+    "train": {
+      "roots": 32,
+      "labels": 6624
+    },
+    "development": {
+      "roots": 12,
+      "labels": 2520
+    }
+  },
+  "actual_labels": 9144,
+  "adverse_selection_calls": 512,
+  "wall_seconds": 455.76709470000014,
+  "config_sha256": "8c682c2e16b20ae11c270e3881d0700ae44e5534506bbd07f0a71c6484d21459",
+  "source_commit": "917821c8b06bfe5e83ff125e991ee61d81017334"
+}
