@@ -31,5 +31,7 @@
 /artifacts/advanced_multilevel/** -text
 /configs/advanced_device.json text eol=lf
 /artifacts/advanced_device/** -text
+/configs/advanced_width.json text eol=lf
+/artifacts/advanced_width/** -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf

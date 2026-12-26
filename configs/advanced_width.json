@@ -1,0 +1,19 @@
+{
+  "scope": "development-only",
+  "widths": [5, 8, 10, 12, 16],
+  "root_seed": 3867325,
+  "selection_fields": [8, 8, 8, 6, 4],
+  "evaluation_fields": [28, 24, 20, 16, 12],
+  "inner_draws": [40, 36, 32, 24, 16],
+  "candidates": 3,
+  "depth": 3,
+  "reference_fields": 8,
+  "reference_inner_draws": 256,
+  "hypothetical_tail_alpha": 0.10,
+  "minimum_tail_histories": 80,
+  "target_half_width": 0.03,
+  "scenarios": [
+    {"gate_error": 0.014, "z": 0.032, "zz": 0.017, "correlation_ticks": 5, "spatial": 0.35},
+    {"gate_error": 0.021, "z": 0.047, "zz": 0.027, "correlation_ticks": 8, "spatial": 0.62}
+  ]
+}
