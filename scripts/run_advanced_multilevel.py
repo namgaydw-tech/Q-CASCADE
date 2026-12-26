@@ -99,7 +99,7 @@ def evaluate(case, cfg, model, rng, prior):
     n_exact = int(budget/c3)
     if cfg.get("fixed_templates"):
         design = cfg["fixed_templates"][str(width)]
-        controls = {name_:Design(tuple(d["counts"]),tuple(d["coefficients"]),0.,float(costs @ d["counts"]))
+        controls = {name_:Design(tuple(d["counts"]),tuple(d["coefficients"]),0.,float(np.dot(costs,d["counts"])))
                     for name_,d in design["controls"].items()}
         n_exact = design["exact_count"]
         paired = Allocation(n_exact,0,0.,float(np.var(calibrated[:,2],ddof=1)/n_exact),n_exact*c3)
