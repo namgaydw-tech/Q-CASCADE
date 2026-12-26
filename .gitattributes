@@ -37,5 +37,7 @@
 /artifacts/advanced_external/** -text
 /configs/advanced_rl.json text eol=lf
 /artifacts/advanced_rl/** -text
+/configs/advanced_conditioning.json text eol=lf
+/artifacts/advanced_conditioning/** -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf

@@ -1,0 +1,12 @@
+{
+  "scope": "independent development transfer for a compact device-conditioned baseline",
+  "train": [["ghz",4,"line"],["ghz",5,"ring"],["bell",4,"ring"],["random",4,"line"],["qaoa",4,"ring"],["random",5,"line"]],
+  "development": [["bv",4,"grid"],["bv",5,"grid"],["vqe",5,"grid"],["vqe",6,"grid"]],
+  "train_fields": 24,
+  "development_fields": 32,
+  "seeds": [113,181],
+  "field_seed": 66893052,
+  "circuit_seed": 783321,
+  "updates": 160,
+  "hidden": 32
+}
