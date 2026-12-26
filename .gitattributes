@@ -12,5 +12,7 @@
 /artifacts/final_extension/** -text
 /configs/v3_pilot.json text eol=lf
 /artifacts/v3_pilot/** -text
+/artifacts/v3_locked/** -text
+/configs/v3_locked.json text eol=lf
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf
