@@ -27,3 +27,27 @@ def depolarizing_kraus(p: float) -> tuple[ComplexMatrix, ...]:
         np.sqrt(p / 4) * pauli for pauli in (x, y, z)
     )
 
+
+def phase_damping_kraus(gamma: float) -> tuple[ComplexMatrix, ...]:
+    """Phase damping with off-diagonal multiplier sqrt(1-gamma)."""
+    if not 0 <= gamma <= 1:
+        raise ValueError("gamma must lie in [0, 1]")
+    return (np.diag([1, np.sqrt(1-gamma)]).astype(complex),
+            np.diag([0, np.sqrt(gamma)]).astype(complex))
+
+
+def thermal_kraus(t1, t2, elapsed, excited=0.):
+    """Relaxation toward excited population `excited` with time constants T1/T2."""
+    if (not 0 < t1 or not 0 < t2 <= 2*t1 or not np.isfinite(elapsed)
+            or elapsed < 0 or not 0 <= excited <= 1):
+        raise ValueError("invalid thermal parameters: require T1,T2 > 0 and T2 <= 2*T1")
+    decay = -np.expm1(-elapsed/t1)
+    relax = amplitude_damping_kraus(decay)
+    upward = tuple(k[::-1, ::-1] for k in relax)
+    components = [np.sqrt(weight)*k for weight, operators in ((1-excited, relax), (excited, upward))
+                  if weight > 0 for k in operators]
+    dephasing = max(0., 1/t2 - .5/t1)
+    phase = phase_damping_kraus(-np.expm1(-2*elapsed*dephasing))
+    operators = [p @ a for p in phase for a in components]
+    return tuple(a for a in operators if np.any(a))
+
