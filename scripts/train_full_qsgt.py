@@ -15,6 +15,7 @@ import torch
 from generate_full_qsgt import CONFIG, ROOT, sha
 from qcascade.budget import field
 from qcascade.full_qsgt import FullQSGT, training_loss
+from qcascade.fast_qsgt import paired_features
 from qcascade.noise.evolution import Scenario
 from qcascade.policy import lower_cvar
 from qcascade.qsgt import batch, example
@@ -51,18 +52,18 @@ class PairedData:
     def get(self, index):
         _, row, original, circuit, positions = self.pairs[index]
         scenario = Scenario(**row["scenario"])
-        inputs, rewrite, target, delta = [], [], [], []
+        paths, rewrite, target, delta = [], [], [], []
         ticks = max(duration(original), duration(circuit))
         features = [1., (len(circuit.operations)-len(original.operations))/8,
                     (duration(circuit)-duration(original))/16]
         for j in positions:
             j %= len(row["field_seeds"])
             path = field(circuit.qubit_count, ticks, scenario, row["field_seeds"][j])
-            inputs.extend([example(original, scenario, path, original), example(circuit, scenario, path, original)])
+            paths.append(path)
             rewrite.extend([[0, 0, 0], features])
             target.extend([row["original_fidelity"][j], row["fidelity"][j]])
             delta.extend([0, row["delta"][j]])
-        return (*batch(inputs), torch.tensor(rewrite, dtype=torch.float32),
+        return (*paired_features(original, circuit, scenario, np.asarray(paths)), torch.tensor(rewrite, dtype=torch.float32),
                 torch.tensor(target, dtype=torch.float32), torch.tensor(delta, dtype=torch.float32))
 
 

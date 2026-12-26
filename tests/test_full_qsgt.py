@@ -4,6 +4,7 @@ import torch
 from qiskit import QuantumCircuit
 
 from qcascade.full_qsgt import FullQSGT, training_loss
+from qcascade.fast_qsgt import paired_features
 from qcascade.noise.evolution import Scenario, history
 from qcascade.qsgt import batch, example
 from qcascade.rewriting.actions import from_qiskit
@@ -34,3 +35,18 @@ def test_full_architectures_and_four_losses(kind):
     assert model.quantile.weight.grad.norm() > 0
     assert model.ranking.weight.grad.norm() > 0
     assert model.counterfactual.weight.grad.norm() > 0
+
+
+def test_vectorized_graph_features_match_original():
+    qc = QuantumCircuit(3)
+    qc.h(0)
+    qc.cx(0, 1)
+    qc.rx(.2, 1)
+    a = from_qiskit(qc)
+    qc.cx(1, 2)
+    b = from_qiskit(qc)
+    scenario = Scenario(.02,.04,.025,4,.55)
+    histories = np.stack([history(3, 11, scenario, seed) for seed in (17,38,101)])
+    reference = batch([example(c, scenario, p, a) for p in histories for c in (a,b)])
+    actual = paired_features(a,b,scenario,histories)
+    assert all(torch.allclose(u,v,atol=1e-7,rtol=1e-6) for u,v in zip(reference,actual,strict=True))

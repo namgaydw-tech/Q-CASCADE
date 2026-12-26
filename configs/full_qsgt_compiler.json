@@ -1,0 +1,19 @@
+{
+  "width_cases": [["ghz", 6], ["random", 6], ["qaoa", 6], ["vqe", 6], ["ghz", 7], ["bell", 7], ["ghz", 8], ["bell", 8]],
+  "root_seed": 95591,
+  "selection_base": 91000000,
+  "evaluation_base": 92000000,
+  "temperature_beta_budget_seconds": 0.075,
+  "online_scoring_seconds": 0.35,
+  "alpha": 0.1,
+  "fields": {"6": 64, "7": 32, "8": 24},
+  "bootstrap_seed": 615722,
+  "meaningful_gain": 0.01,
+  "noninferiority_margin": 0.01,
+  "meaningful_cost_ratio": 0.8,
+  "scenarios": [
+    {"gate_error": 0.013, "z": 0.033, "zz": 0.018, "correlation_ticks": 6, "spatial": 0.4},
+    {"gate_error": 0.023, "z": 0.049, "zz": 0.027, "correlation_ticks": 10, "spatial": 0.75},
+    {"gate_error": 0.027, "z": 0.055, "zz": 0.032, "correlation_ticks": 12, "spatial": 0.82}
+  ]
+}
