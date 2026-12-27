@@ -1,5 +1,23 @@
 # Q-CASCADE
 
+## Final advanced validation on `research-v3`
+
+The sealed external study compared twelve compiler arms on seven circuits
+from five unseen benchmark families across two directed synthetic topology
+profiles. Full Q-CASCADE scored **0.121738** in family-weighted worst-scenario
+lower-10% CVaR, versus **0.282915** for Qiskit Level 3. The paired difference
+was **−0.161177** with a 95% interval of **[−0.473645, +0.000395]**. The
+preregistered superiority criterion was unmet. Full correction selected
+the original routed circuit on all seven cases. The archive retains case
+outputs, deadline overruns, offline cost accounting and independent fields.
+
+[Final evidence report](reports/phases/V3_FINAL_VALIDATION_REPORT.md) ·
+[Acceptance matrix](docs/final_validation_matrix.md) ·
+[Reproduction](docs/final_validation_reproduction.md) ·
+[Manuscript](manuscript/final_validation/main.pdf) ·
+[Overleaf source](manuscript/final_validation/overleaf_final_validation.zip) ·
+[Figure atlas](artifacts/figures/final_validation/final_atlas.pdf)
+
 ## Advanced V3 continuation
 
 The advanced archive adds outcome-conditioned verification for small dynamic

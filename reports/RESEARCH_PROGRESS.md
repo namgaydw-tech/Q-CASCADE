@@ -1,5 +1,18 @@
 # Research progress
 
+## Final advanced validation
+
+| Gate | Status | Evidence |
+|---|---|---|
+| Independent external compiler study | COMPLETE for the declared cohort | Seven circuits, five families, two directed synthetic topology profiles |
+| Primary superiority criterion | FAILED | Paired CVaR delta −0.161177, 95% interval [−0.473645, +0.000395] |
+| Calibration-informed reference | COMPLETE for the Manila fixture | 23 gate profiles and independent density/readout comparisons |
+| Wider tail precision and lifetime compute | PARTIAL | Explicit wide precision gates and separate online/offline measurements |
+| Venue and main branch | BLOCKED / PARTIAL | Current VIT call remains unverified. Master acceptance is still open. |
+
+[Final validation evidence](phases/V3_FINAL_VALIDATION_REPORT.md) ·
+[Acceptance gaps](../docs/final_validation_matrix.md)
+
 ## Advanced V3 continuation
 
 | Work | Status | Evidence |

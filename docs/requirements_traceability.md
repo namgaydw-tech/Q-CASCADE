@@ -7,6 +7,8 @@ V2 and V3-validation results remain separate from the expanded hybrid study.
 The [advanced acceptance matrix](advanced_completion_matrix.md) maps every
 remaining original and hybrid gate to new evidence and open dependencies.
 The statuses below preserve the hybrid release baseline.
+The [final validation matrix](final_validation_matrix.md) records the sealed
+external compiler and the remaining acceptance gaps.
 
 ## Original master requirements
 

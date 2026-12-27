@@ -86,8 +86,11 @@ def audit_risk(data,cfg):
 
 def audit(studies):
     baseline="df83190f40fc77b31e3c43fbf419a76736cc394a"
-    files=subprocess.check_output(["git","diff","--name-only",baseline,"--","artifacts"],cwd=ROOT,text=True).splitlines()
-    assert all(p.startswith("artifacts/advanced_") for p in files)
+    advanced="7a54843247b6072c393d17b3ce769fee901d3a4e"
+    files=subprocess.check_output(["git","diff","--name-only",baseline,advanced,"--","artifacts"],cwd=ROOT,text=True).splitlines()
+    assert all(p.startswith(("artifacts/advanced_","artifacts/figures/advanced/")) for p in files)
+    historic=["artifacts/"+f"advanced_{name}" for name in STUDIES]+["artifacts/figures/advanced"]
+    assert not subprocess.check_output(["git","diff",advanced,"--",*historic],cwd=ROOT)
     for name in ("multilevel","risk_locked"):
         audit_risk(*studies[name])
     device,cfg=studies["device"]

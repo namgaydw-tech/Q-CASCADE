@@ -1,0 +1,115 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{measured}
+\title{Q-CASCADE V3 Final Advanced Validation\\
+External Circuit Families, Directed Native Devices, and Tail Precision}
+\author{Namgay D Wangchuk}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sealed external study evaluated the full Q-CASCADE advanced compiler on
+\ExternalRoots{} independently selected circuits in \FamilyCount{} families
+and two synthetic directed topology profiles. It combined native scheduling,
+instrument or unitary verification, a frozen graph surrogate, trajectory
+corrections, and a density-matrix reference. Full Q-CASCADE obtained a
+family-weighted worst-scenario lower-10\% CVaR of \Full{}, compared with
+\Qiskit{} for Qiskit level 3. The paired difference was \PrimaryDelta{} with a 95\%
+interval of \Interval{}. The practical superiority criterion was \Decision{}.
+Separate trajectory optimization through 16 qubits used predeclared work and
+tail-precision gates. The archive contains \ExactCalls{} exact fidelity
+evolutions for the compiler comparison and \Draws{} trajectory draws across
+compiler selection and the wide study.
+\end{abstract}
+
+\section{Scope and prior evidence}
+This work adds a test on external circuit families and directed synthetic
+devices to the earlier Q-CASCADE releases. The earlier hybrid compiler study
+and sealed three-level estimator study missed their practical performance
+criteria. Their archives and checkpoint hashes remain fixed. External circuits
+use MQT Bench and QASMBench \cite{mqt,qasmbench}. Qiskit and PyZX are compiler
+controls, with their logical output order materialized before scoring
+\cite{zx}. Independent external partitions here are finite benchmark cohorts.
+Claims concern those families, declared physical profiles and measured host
+budgets.
+
+\section{Data, equivalence and the device reference}
+The sealed partition pins source licenses, circuit bytes, parameter-erased
+structural duplicates, unitary fingerprints and model hashes. Exact relabeling
+tests enumerate consistent input and output wire permutations up to five
+qubits. The router decomposes a reverse CNOT by conjugating the supported
+orientation with Hadamards. It can retain movement across gates and chooses
+between reversing the movement and materializing the net permutation. A
+full external-wire unitary check guards accepted small-circuit outputs.
+For bounded dynamic circuits the equality contract compares the complete
+outcome-conditioned Choi matrices \cite{choi,davies}. Teleportation supplies
+a separate external instrument fixture.
+
+Scheduled channels include thermal relaxation during active and idle periods,
+coherent spatially and temporally correlated fields, native joint gate
+depolarization, and terminal readout confusion. The historical calibrated
+fixture fits a residual depolarization $p$ to a public reported gate average
+fidelity $F_g$. For thermal-only average fidelity $F_t$ and local dimension
+$d$, $p=(F_t-F_g)/(F_t-1/d)$ before physical clipping. Independent Aer
+composition agreed to maximum state-matrix error \DensityError{} across
+the calibration replay and synthetic drift controls. Virtual durations in
+that fixture are rounded to the minimum tick. The calibration example is
+simulated using pinned snapshot data.
+
+\section{Budgeted estimation and verification}
+The full compiler uses a frozen QSGT model, legacy line trajectories, and a
+native density reference. For fixed threshold $\eta$ define
+$Y_\eta(f)=\eta-\max(\eta-f,0)/\alpha$. Three independent blocks give
+\[
+ \widehat J=b_1\bar Y_{1,A}+(b_2\bar Y_{2,B}-b_1\bar Y_{1,B})
+                 +(\bar Y_{3,C}-b_2\bar Y_{2,C}).
+\]
+Within a paired block both levels use common field keys. Lower-level means
+cancel when the marginal laws agree across their appearances. The nonlinear
+tail of a finite conditional trajectory average can itself be biased. The
+high-level block fixes the expectation of the corrected fixed-threshold
+score. This is an instance of established multilevel and multifidelity
+methods \cite{giles,mfmc}. Threshold estimation, candidate selection and held-out
+fidelity scoring have separate field namespaces.
+
+\section{Results and limits}
+All online arms use the same scoring deadline. Actual admitted scores,
+overruns and compiled outputs are retained. CPU and historical GPU training
+wall times enter a separate amortization ledger. The sealed primary effect
+averages roots within family before paired family resampling. Two declared
+secondary comparisons use Holm adjustment. The confidence interval is shown
+in Figure~\ref{fig:effect}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.85\linewidth]{effect.pdf}
+\caption{Paired external compiler effect. The dashed line is the registered practical margin.}
+\label{fig:effect}
+\end{figure}
+
+The wide study verifies local rewrite certificates and evaluates conditional
+means on fresh coherent histories. A tail effect is released only when
+outer-history counts, interval width and independent inner-split diagnostics
+meet the declared limits. Training and evaluation use classical simulation.
+Full lifetime-compute matching, broader device calibration and untested
+circuit families remain open, as does current venue readiness.
+
+The full arm changed \FullChanges{} outputs and Qiskit level 3 changed
+\QiskitChanges{}. Their mean online wall times were \FullTime{} s and
+\QiskitTime{} s. The reference simulation often exceeded the time available
+for a completed correction. The experiment therefore evaluates the fallback
+behavior as part of the compiler and records realized wall cost as well as
+the nominal ceiling.
+
+\begin{thebibliography}{9}
+\bibitem{mqt} Quetschlich et al. MQT Bench. \href{https://github.com/munich-quantum-toolkit/bench}{Project and source}.
+\bibitem{qasmbench} Li et al. QASMBench. \href{https://doi.org/10.1145/3550488}{DOI}.
+\bibitem{zx} Duncan et al. Graph-theoretic simplification with the ZX-calculus. \href{https://doi.org/10.22331/q-2020-06-04-279}{DOI}.
+\bibitem{choi} Choi. Completely positive linear maps on complex matrices. \href{https://doi.org/10.1016/0024-3795(75)90075-0}{DOI}.
+\bibitem{davies} Davies and Lewis. An operational approach to quantum probability. \href{https://doi.org/10.1007/BF01647093}{DOI}.
+\bibitem{giles} Giles and Haji-Ali. Multilevel nested simulation for efficient risk estimation. \href{https://doi.org/10.1137/18M1173186}{DOI}.
+\bibitem{mfmc} Peherstorfer et al. Optimal model management for multifidelity Monte Carlo estimation. \href{https://doi.org/10.1137/15M1046472}{DOI}.
+\end{thebibliography}
+\end{document}

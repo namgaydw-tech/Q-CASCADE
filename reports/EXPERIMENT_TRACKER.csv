@@ -20,4 +20,9 @@ V3-ADV-EXT,I/G,COMPLETE,configs/advanced_external.json,617620291,39ffabf,440,art
 V3-ADV-CONDITIONING,G,COMPLETE,configs/advanced_conditioning.json,"113;181",36485aa,544,artifacts/advanced_conditioning/results.json,"Two compact models and two seeds; family and topology transfer"
 V3-ADV-RISK-LOCK,F/M,COMPLETE,configs/advanced_risk_locked.json,745893127,610b02d,18876,artifacts/advanced_risk_locked/results.json,"Six-root sealed estimator test; 252288 trajectory draws; efficiency criterion unmet"
 V3-ADV-ZX,E,COMPLETE,configs/advanced_zx.json,73407041,075a270,288,artifacts/advanced_zx/results.json,"Four accepted PyZX outputs checked before noisy evaluation"
+V3-FINAL-EXTERNAL,1/3/4/7,COMPLETE,configs/final_compiler.json,932671801,d7ca669,2024,artifacts/final_compiler/results.json,"Seven sealed external circuits in five families; 768 selection trajectory draws; superiority criterion unmet"
+V3-FINAL-WIDTH,5,COMPLETE,configs/final_width_precision.json,848650673,64a21fc,0,artifacts/final_width_precision/results.json,"77088 trajectory draws; tail precision gate unmet at every width"
+V3-FINAL-CALIBRATION,2,COMPLETE,,284843de,1075dd1,0,artifacts/final_calibration/results.json,"Three density fixtures and three Aer references tracked separately"
+V3-FINAL-DEVICE-TRANSFER,4,COMPLETE,configs/final_compiler.json,932671801,87c7079,0,artifacts/final_conditioning/results.json,"Frozen checkpoints and reused sealed labels only"
+V3-FINAL-NOISE-ABLATION,6,COMPLETE,,87168421,87c7079,96,artifacts/final_noise_controls/results.json,"Paired ablations; 16 process channel basis evolutions counted separately"
 

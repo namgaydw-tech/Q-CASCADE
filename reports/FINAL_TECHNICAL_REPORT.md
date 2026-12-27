@@ -1,5 +1,25 @@
 # Q-CASCADE final technical report
 
+## Final advanced validation
+
+Seven external roots from five unseen families were evaluated across two
+directed synthetic topology profiles. The focal compiler reached 0.121738
+family-weighted worst-scenario lower-10% CVaR against 0.282915 for Qiskit
+level 3. The paired difference was −0.161177, with a 95% interval of
+[−0.473645, +0.000395]. The practical criterion failed. The full arm
+kept the original routed output in seven of seven cases. Its mean online
+time was 1.213 s versus 0.035 s for Qiskit. The 0.90 s admission deadline
+was common, and late simulator operations were recorded as elapsed wall time.
+
+The compiler comparison used 2,024 exact field evolutions and ran for
+444.61 s with a 355.2 MiB peak working set. The held-out case tables retain
+three distribution/state metrics and all four CVaR levels. New wide studies
+report only conditional means at widths with unmet tail-precision gates.
+The previous sealed three-level correction failure remains unchanged.
+
+[Final evidence and all compiler arms](phases/V3_FINAL_VALIDATION_REPORT.md) ·
+[Final acceptance matrix](../docs/final_validation_matrix.md)
+
 ## Advanced continuation
 
 The sealed advanced estimator study measured a geometric cost-error ratio of

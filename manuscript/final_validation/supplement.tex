@@ -1,0 +1,47 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\title{Q-CASCADE V3 Final Advanced Validation\\Supplement and Replay Guide}
+\author{Namgay D Wangchuk}
+\date{}
+\begin{document}
+\maketitle
+\section{Executable archive}
+Use the CPU Python environment in the project README. Install the pinned
+development extensions MQT Bench 2.4.0 and PyZX 0.9.0 for source intake and the
+ZX arm. Frozen compiler circuit bytes, model hashes and licenses are retained
+with the protocol. Set OpenBLAS to one thread and use a separate worktree at
+each artifact's source commit. The wall ceiling means another host can admit
+different candidate scores. The analysis replays the retained raw observations.
+
+\section{Wide precision rule}
+The stopping rule spends a bounded number of seconds per width. Each
+accepted coherent history contains the full configured number of conditional
+trajectory draws for each method. The primary lower-tail diagnostics require
+120 independent histories per scenario, a simultaneous interval with
+half-width at most 0.04, and agreement of split-inner estimates within 0.02.
+These diagnostics do not constitute a bound on finite-inner bias. Mean
+intervals use the coherent history, rather than the inner measurement, as
+the independent sampling unit.
+
+The wall stop is checked between complete paired history bundles. At 16
+qubits the final bundle finished after the nominal 58-second evaluation
+allowance. The recorded cost was 97.00 seconds for three histories per
+scenario. All four widths missed the joint tail-precision gate.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.74\linewidth]{width.pdf}
+\caption{Wide paired conditional-mean estimates under the two declared scenarios.}
+\end{figure}
+
+\section{Device fitting and scope}
+The IBM Manila record is publicly pinned by repository revision and SHA-256.
+Generalized thermal evolution and classical assignment noise are evaluated
+separately. Reported gate durations and relaxation constants inform synthetic
+channels, with finite tick rounding and physically clipped residual
+depolarization documented. The release contains no hardware job results.
+The phase report preserves the earlier estimator and compiler outcomes and
+lists the remaining master acceptance gates.
+\end{document}
