@@ -1,0 +1,31 @@
+{
+  "parent": "479cd67a43d0bffe6616f6ce1d1d859539fcda95",
+  "families": ["ising_echo","controlled_phase_ladder","givens_ring","walsh_phase"],
+  "widths": [3,4],
+  "root_seed": 41268390,
+  "selection_seed": 752614179,
+  "feature_seed": 760491821,
+  "evaluation_seed": 781598741,
+  "online_seconds": 0.72,
+  "selection_fields": 2,
+  "evaluation_fields": 24,
+  "candidate_limit": 4,
+  "exact_atom_limit": 20,
+  "candidate_margin": 0.002,
+  "practical_margin": 0.01,
+  "alpha": 0.1,
+  "bootstrap_seed": 6214119,
+  "bootstrap_draws": 12000,
+  "fixed_cost_per_tick": 0.0028,
+  "admission_safety_factor": 1.2,
+  "lifetime_uses": [1,10,100,1000,10000],
+  "checkpoint": "artifacts/continuation_qsgt/conditioned.pt",
+  "light_checkpoint": "artifacts/v4/rankers/mlp_paired-211.pt",
+  "methods": ["structural","random","noise_proxy","v3_cold","v4_warm","v4_fixed","compact"],
+  "primary": ["v4_warm","structural"],
+  "secondary": [["v4_warm","v4_fixed"],["v4_warm","v3_cold"],["compact","structural"],["v4_warm","qiskit_3"]],
+  "scenarios": [
+    {"gate_error":0.023,"z":0.036,"zz":0.020,"correlation_ticks":7,"spatial":0.43},
+    {"gate_error":0.036,"z":0.052,"zz":0.028,"correlation_ticks":11,"spatial":0.71}
+  ]
+}
