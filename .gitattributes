@@ -53,5 +53,8 @@
 /artifacts/final_width_precision/** -text
 /artifacts/final_calibration/** -text
 /artifacts/final_conditioning/** -text
+/artifacts/final_noise_controls/** -text
+/manuscript/final_validation/evidence.json -text
+/manuscript/final_validation/release_SHA256SUMS.txt -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf
