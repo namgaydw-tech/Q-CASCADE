@@ -23,10 +23,10 @@ DT=10
 UNIT_NS={"ns":1,"us":1000,"ms":1000000,"s":1000000000}
 
 
-def run():
-    if OUT.exists(): raise RuntimeError("retain the existing calibration evidence")
-    base=f"https://raw.githubusercontent.com/Qiskit/qiskit-ibm-runtime/{REVISION}/qiskit_ibm_runtime/fake_provider/backends/manila/"
-    raw,conf=[fetch(base+x) for x in ("props_manila.json","conf_manila.json")]
+def replay_snapshot(backend="manila"):
+    base=f"https://raw.githubusercontent.com/Qiskit/qiskit-ibm-runtime/{REVISION}/qiskit_ibm_runtime/fake_provider/backends/{backend}/"
+    files=(f"props_{backend}.json",f"conf_{backend}.json")
+    raw,conf=[fetch(base+x) for x in files]
     props,device=json.loads(raw),json.loads(conf)
     width=device['n_qubits']
     arcs=tuple(map(tuple,device['coupling_map']))
@@ -60,7 +60,12 @@ def run():
                             thermal_fidelity=thermal_fidelity,reported_fidelity=target,joint_depolarization=rates[key],
                             clipped=not 0<=fraction<=1))
     qc=QuantumCircuit(width)
-    qc.sx(0); qc.x(3); qc.rz(.37,0); qc.cx(0,1); qc.cx(3,2); qc.sx(1); qc.cx(1,2)
+    if backend=="manila":
+        qc.sx(0); qc.x(3); qc.rz(.37,0); qc.cx(0,1); qc.cx(3,2); qc.sx(1); qc.cx(1,2)
+    else:
+        a,b,c=next((a,b,c) for a,b in sorted(arcs) for u,c in sorted(arcs)
+                   if u==b and c!=a and ("cx",(a,b)) in duration and ("cx",(b,c)) in duration)
+        qc.sx(a); qc.x(c); qc.rz(.37,a); qc.cx(a,b); qc.sx(b); qc.cx(b,c); qc.rz(-.23,c)
     fixture=DeviceCircuit(qc,edges,duration)
     ideal=Statevector.from_instruction(qc).data
     initial=DensityMatrix.from_int(0,2**width)
@@ -90,15 +95,20 @@ def run():
         rows.append(dict(condition=name,max_density_error=max_error,max_readout_error=readout_error,
                          fidelity=float(np.vdot(ideal,actual.data@ideal).real),readout=actual_dist.tolist(),
                          tvd=float(.5*abs(actual_dist-abs(ideal)**2).sum()),trace_error=float(abs(np.trace(actual.data)-1))))
-    result=dict(snapshot=props['last_update_date'],revision=REVISION,sources=[base+"props_manila.json",base+"conf_manila.json"],
+    return dict(snapshot=props['last_update_date'],revision=REVISION,sources=[base+f for f in files],
                 source_sha256=[sha(raw),sha(conf)],source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                 rows=rows,thermal=thermal,readout=flips,gate_profiles=records,tick_ns=DT,ticks=fixture.ticks,
                 scope="historical calibration-informed simulation with synthetic drift controls")
+
+
+def run():
+    if OUT.exists(): raise RuntimeError("retain the existing calibration evidence")
+    result=replay_snapshot()
     OUT.mkdir()
     payload=(json.dumps(result,indent=2)+"\n").encode()
     (OUT/"results.json").write_bytes(payload)
     (OUT/"SHA256SUMS").write_bytes(f"{sha(payload)}  results.json\n".encode())
-    print(len(records),fixture.ticks,[(x['condition'],x['max_density_error'],x['fidelity']) for x in rows],flush=True)
+    print(len(result['gate_profiles']),result['ticks'],[(x['condition'],x['max_density_error'],x['fidelity']) for x in result['rows']],flush=True)
 
 
 if __name__=="__main__": run()

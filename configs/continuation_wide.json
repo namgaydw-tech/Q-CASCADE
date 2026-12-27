@@ -1,0 +1,14 @@
+{
+  "widths": [8,10,12,16],
+  "seconds": [8,12,19,32],
+  "draws": [32,24,16,12],
+  "max_histories": 120,
+  "minimum_histories": 120,
+  "alpha": 0.1,
+  "maximum_half_width": 0.04,
+  "maximum_split_gap": 0.02,
+  "root_seed": 7201940,
+  "field_seed": 589310031,
+  "bootstrap_seed": 661791,
+  "scenario": {"gate_error":0.022,"z":0.036,"zz":0.019,"correlation_ticks":6,"spatial":0.47}
+}

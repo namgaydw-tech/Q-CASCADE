@@ -1,0 +1,11 @@
+{
+  "root_seed": 927960,
+  "field_base": 822345055,
+  "histories": 12,
+  "families": ["exchange", "phase_parity", "multiplex", "exchange"],
+  "training_seed": 397,
+  "factors": ["spatial", "temporal", "clock", "credit"],
+  "alpha_levels": [0.05,0.1,0.2,0.25],
+  "diagnostic_seed": 772004,
+  "diagnostic_repetitions": 6
+}

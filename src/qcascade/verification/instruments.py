@@ -27,7 +27,7 @@ def _compile(circuit, qubits, bits):
         op = item.operation
         qargs = tuple(qubits[circuit.find_bit(q).index] for q in item.qubits)
         cargs = tuple(bits[circuit.find_bit(c).index] for c in item.clbits)
-        if op.name == "barrier":
+        if op.name in {"barrier", "delay"}:
             continue
         if isinstance(op, IfElseOp):
             target, value = _equality_condition(op.condition)

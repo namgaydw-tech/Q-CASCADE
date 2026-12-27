@@ -6,6 +6,8 @@ from qcascade.circuits import Circuit,Operation
 from qcascade.deadline import DeadlineWorker
 from qcascade.device_qsgt import device_tensors
 from qcascade.noise.evolution import Scenario
+from qcascade.scheduling.dynamic import compile_dynamic
+from qiskit import QuantumCircuit
 
 
 def prepare():
@@ -39,3 +41,19 @@ def test_topology_ablation_changes_only_physical_relation():
     assert any((a[1]!=b[1]).flatten())
     assert all((x==y).all() for i,(x,y) in enumerate(zip(a,b)) if i!=1)
     assert a[0][0,0,-11]==.75
+
+
+def test_dynamic_feedback_delay_and_native_translation():
+    qc=QuantumCircuit(2,1)
+    qc.h(0); qc.measure(0,0)
+    with qc.if_test((qc.clbits[0],True)) as otherwise:
+        qc.x(1); qc.delay(3,1)
+    with otherwise:
+        qc.reset(1)
+    qc.x(1)
+    compiled,events,check=compile_dynamic(qc,('sx','rz','x','cx'),{'sx':2,'rz':0,'x':3,'cx':5,'measure':4,'reset':5},feedback_ticks=7)
+    assert check['equivalent']
+    assert events[-2].start==events[-3].end+7
+    assert events[-1].start==events[-2].end
+    assert events[-2].end-events[-2].start==6
+    assert 'h' not in compiled.count_ops()
