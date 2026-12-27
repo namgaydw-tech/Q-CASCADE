@@ -46,7 +46,12 @@
 /manuscript/advanced/evidence.json -text
 /manuscript/advanced/release_SHA256SUMS.txt -text
 /configs/final_compiler*.json text eol=lf
+/configs/final_compiler_notices/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 /artifacts/final_compiler/** -text
-/artifacts/final_compiler/LICENSE-*.txt whitespace=cr-at-eol
+/artifacts/final_compiler/LICENSE-*.txt whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/configs/final_width_precision.json text eol=lf
+/artifacts/final_width_precision/** -text
+/artifacts/final_calibration/** -text
+/artifacts/final_conditioning/** -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf

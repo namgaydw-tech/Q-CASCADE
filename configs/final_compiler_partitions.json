@@ -22,9 +22,11 @@
         ]
       ],
       "fingerprint": "3662cb42ee4295ee6f74280b72921c27b159fef3640d203826e2ca305b38da77",
-      "structure_sha256": "c7ee1c711e5291bbb385caf54d66a0794babacdb10f4ab9f3cb56d8a87c185b2",
-      "raw_sha256": "4d80e47e3ef7546fe0ab55162f3d09452f2887fa073880511d0eefdc81cbddc6",
-      "root_sha256": "213d442f0547e2c66804d4ac7e34f9c7d5ee45f612ea06c8a5c537ef572e0a11"
+      "structure_sha256": "3707618029e2efba1cb2f76ac558a67d988e8d594275e2f08a6b36338a543315",
+      "raw_sha256": "218ed0597ecf1b4ea774a086c29ec069935ac3d521104958a3d7e175d57f130d",
+      "root_sha256": "969dc2bda05fb8453b7d9f83f030ae3ef866fb385d2331c314f0db0fea30d443",
+      "raw_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[4];\nh q[0];\nh q[1];\ncz q[0],q[1];\nh q[2];\ncz q[0],q[2];\nh q[3];\ncz q[1],q[3];\ncz q[2],q[3];",
+      "root_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[4];\nh q[0];\nh q[1];\nh q[1];\ncx q[0],q[1];\nh q[1];\nh q[2];\nh q[2];\ncx q[0],q[2];\nh q[2];\nh q[3];\nh q[3];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\ncx q[0],q[3];\nh q[3];\nh q[3];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\ncx q[0],q[3];\nh q[3];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];"
     },
     {
       "index": 1,
@@ -58,7 +60,9 @@
       "fingerprint": "00978f9f529e19d8c00c36a6c906b8960c67a2413178fc2c7d405ba7560c6007",
       "structure_sha256": "8fabe8a6ca48fd327be8e54951db9ca349d4986d1fa980417b7fce1f68d479f0",
       "raw_sha256": "7a352ca3ebfeb1a51a08a8fd453970b2d37fd364a04942f1568bd7541f57c111",
-      "root_sha256": "487c48869077b20fc2678a2d1ce3821a40770f0e60282ca3bffc1199e941359f"
+      "root_sha256": "487c48869077b20fc2678a2d1ce3821a40770f0e60282ca3bffc1199e941359f",
+      "raw_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\nh q[0];\nh q[1];\nh q[2];\ncz q[0],q[2];\nh q[3];\ncz q[0],q[3];\ncz q[1],q[3];\nh q[4];\ncz q[1],q[4];\ncz q[2],q[4];",
+      "root_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\nh q[0];\nh q[1];\nh q[2];\nh q[2];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];\ncx q[0],q[1];\nh q[1];\nh q[3];\nh q[3];\ncx q[4],q[0];\nh q[0];\nh q[4];\ncx q[4],q[0];\nh q[0];\nh q[4];\ncx q[4],q[0];\ncx q[4],q[3];\nh q[3];\nh q[3];\ncx q[2],q[3];\nh q[3];\nh q[0];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\ncx q[2],q[1];\nh q[1];\nh q[1];\ncx q[0],q[1];\nh q[1];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\ncx q[4],q[0];\nh q[0];\nh q[4];\ncx q[4],q[0];\nh q[0];\nh q[4];\ncx q[4],q[0];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];"
     },
     {
       "index": 2,
@@ -88,7 +92,9 @@
       "fingerprint": "0199808d2e3ff29e8b3c67c97179d00a42f96f83467755c9ba116219841c9e32",
       "structure_sha256": "03eac4ed4ee526095c5cab7d5d0b99de678dbae5ee438c50aa65f2dfbf4c8249",
       "raw_sha256": "289c50c33a58de0ee786aa2f2fe4eefab63180a7d3d87ed6d46dbde9df229367",
-      "root_sha256": "a76f83333d2dd865cce3e8192933ce8c41e5ea4c613177580fdac0ee5da043f5"
+      "root_sha256": "a76f83333d2dd865cce3e8192933ce8c41e5ea4c613177580fdac0ee5da043f5",
+      "raw_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[4];\nry(-pi/4) q[0];\nry(-0.9553166181245093) q[1];\nry(-pi/3) q[2];\nx q[3];\ncz q[3],q[2];\nry(pi/3) q[2];\ncz q[2],q[1];\nry(0.9553166181245093) q[1];\ncz q[1],q[0];\nry(pi/4) q[0];\ncx q[2],q[3];\ncx q[1],q[2];\ncx q[0],q[1];",
+      "root_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[4];\nrz(-pi/2) q[0];\nrx(-pi/4) q[0];\nrz(pi/2) q[0];\nh q[0];\nrz(-pi/2) q[1];\nrx(-0.9553166181245093) q[1];\nrz(pi/2) q[1];\nh q[1];\nrz(-pi/2) q[2];\nrx(-pi/3) q[2];\nrz(pi/2) q[2];\nh q[2];\nx q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\nh q[3];\nh q[2];\nh q[2];\nrz(-pi/2) q[2];\nrx(pi/3) q[2];\nrz(pi/2) q[2];\ncx q[2],q[1];\nh q[1];\nrz(-pi/2) q[1];\nrx(0.9553166181245093) q[1];\nrz(pi/2) q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\nh q[0];\nrz(-pi/2) q[0];\nrx(pi/4) q[0];\nrz(pi/2) q[0];\ncx q[2],q[3];\nh q[1];\nh q[2];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[0],q[1];"
     },
     {
       "index": 3,
@@ -118,7 +124,9 @@
       "fingerprint": "05395d9e6509453854b6a9f33798698586b8cf34daf491835c9f4cfef7f1f22c",
       "structure_sha256": "5939278468176caa2228af3c464f98c88cf185777437d6977d956e78d1c2cac8",
       "raw_sha256": "cc3f8421fae9ed0fb1356709e96d5f5c415cce4893211af3ebd2236722cb9496",
-      "root_sha256": "e8fd98daa79d7b98f20062edb102bc0758296db5e826a88906893d2cc9b11ff2"
+      "root_sha256": "e8fd98daa79d7b98f20062edb102bc0758296db5e826a88906893d2cc9b11ff2",
+      "raw_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\nry(-pi/4) q[0];\nry(-0.9553166181245093) q[1];\nry(-pi/3) q[2];\nry(-1.1071487177940904) q[3];\nx q[4];\ncz q[4],q[3];\nry(1.1071487177940904) q[3];\ncz q[3],q[2];\nry(pi/3) q[2];\ncz q[2],q[1];\nry(0.9553166181245093) q[1];\ncz q[1],q[0];\nry(pi/4) q[0];\ncx q[3],q[4];\ncx q[2],q[3];\ncx q[1],q[2];\ncx q[0],q[1];",
+      "root_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\nrz(-pi/2) q[0];\nrx(-pi/4) q[0];\nrz(pi/2) q[0];\nh q[0];\nrz(-pi/2) q[1];\nrx(-0.9553166181245093) q[1];\nrz(pi/2) q[1];\nh q[1];\nrz(-pi/2) q[2];\nrx(-pi/3) q[2];\nrz(pi/2) q[2];\nh q[2];\nrz(-pi/2) q[3];\nrx(-1.1071487177940904) q[3];\nrz(pi/2) q[3];\nh q[3];\nx q[4];\ncx q[0],q[4];\nh q[4];\nh q[0];\ncx q[0],q[4];\nh q[4];\nh q[0];\ncx q[0],q[4];\ncx q[0],q[3];\nh q[3];\nrz(-pi/2) q[3];\nrx(1.1071487177940904) q[3];\nrz(pi/2) q[3];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[0],q[2];\nh q[2];\nrz(-pi/2) q[2];\nrx(pi/3) q[2];\nrz(pi/2) q[2];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\ncx q[0],q[1];\nh q[1];\nrz(-pi/2) q[1];\nrx(0.9553166181245093) q[1];\nrz(pi/2) q[1];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\ncx q[0],q[4];\nh q[4];\nrz(-pi/2) q[4];\nrx(pi/4) q[4];\nrz(pi/2) q[4];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\ncx q[0],q[3];\nh q[1];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\ncx q[0],q[1];\nh q[4];\nh q[0];\ncx q[0],q[4];\nh q[4];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\nh q[2];\nh q[0];\ncx q[0],q[2];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[0],q[3];\nh q[3];\nh q[0];\ncx q[0],q[3];\ncx q[0],q[4];\nh q[4];\nh q[0];\ncx q[0],q[4];\nh q[4];\nh q[0];\ncx q[0],q[4];"
     },
     {
       "index": 4,
@@ -140,7 +148,9 @@
       "fingerprint": "8248d1f4ba6c7bd0753eb6d1039ac1d1ca6f58630295a6827267ce851969b643",
       "structure_sha256": "122cc40e2904187caff6b1b2463a609ebb2890aebba6d5cfc4ac12be5823542a",
       "raw_sha256": "cb7ceb2b73a1e5bcb8a0d4dc60611fb3e8c535fc5db2252444d1a45787e4b4fd",
-      "root_sha256": "c2ecf884a2665032a020e864aa545ee8211f75942a4151391822c496aed27cd1"
+      "root_sha256": "c2ecf884a2665032a020e864aa545ee8211f75942a4151391822c496aed27cd1",
+      "raw_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[3];\nh q[0];\ncx q[0],q[1];\ncx q[0],q[2];\nz q[0];\nx q[0];\ncx q[0],q[2];\ncx q[0],q[1];\nh q[0];",
+      "root_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[3];\nh q[0];\ncx q[0],q[1];\ncx q[0],q[2];\nrz(pi) q[0];\nx q[0];\ncx q[0],q[2];\ncx q[0],q[1];\nh q[0];"
     },
     {
       "index": 5,
@@ -166,7 +176,9 @@
       "fingerprint": "03a283d3345135b9da99d06039b09181502949c7285d1dacd6f0d858c8f581ba",
       "structure_sha256": "d4121958a928b8b0968053c0030d550d05cbff152f65412e863de4d0e7905625",
       "raw_sha256": "d42e4084d9e2ed09efa78b69e47fb6cbfcbe295243fe6a9466ffd6629ec23cf6",
-      "root_sha256": "722d9e08d4ed6f64ba5b9e3a25b23e604f27570087a11f5b002382f4af617adf"
+      "root_sha256": "722d9e08d4ed6f64ba5b9e3a25b23e604f27570087a11f5b002382f4af617adf",
+      "raw_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[3];\nx q[0];\nx q[1];\ncx q[2],q[1];\ncx q[0],q[1];\nt q[0];\ntdg q[1];\nh q[2];\nt q[2];\ncx q[2],q[1];\ncx q[0],q[2];\nt q[1];\ncx q[0],q[1];\ntdg q[1];\ntdg q[2];\ncx q[0],q[2];\ncx q[2],q[1];\nt q[1];\nh q[2];\ncx q[2],q[1];",
+      "root_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[3];\nx q[0];\nx q[1];\ncx q[2],q[1];\ncx q[0],q[1];\nrz(pi/4) q[0];\nrz(-pi/4) q[1];\nh q[2];\nrz(pi/4) q[2];\ncx q[2],q[1];\nh q[0];\nh q[2];\ncx q[2],q[0];\nh q[0];\nh q[2];\nrz(pi/4) q[1];\ncx q[0],q[1];\nrz(-pi/4) q[1];\nrz(-pi/4) q[2];\nh q[0];\nh q[2];\ncx q[2],q[0];\nh q[0];\nh q[2];\ncx q[2],q[1];\nrz(pi/4) q[1];\nh q[2];\ncx q[2],q[1];"
     },
     {
       "index": 7,
@@ -200,7 +212,9 @@
       "fingerprint": "032dc472d40b851ad9e5901273e693deb0411375120e10c74699cbf44dfb7b3f",
       "structure_sha256": "6f685c6e05c611251411e31422c8bc90a4c68934418a53a1df111d98d33d6661",
       "raw_sha256": "95cbf3520ff3354cadd2b3439e38a2f6524ad4d36f8a29e12e42b4c05ad01fae",
-      "root_sha256": "36446bd32f61dd8169d7452c0c2b8f0326ad9feebeb26ca79691304719ed8581"
+      "root_sha256": "36446bd32f61dd8169d7452c0c2b8f0326ad9feebeb26ca79691304719ed8581",
+      "raw_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\nh q[0];\nh q[1];\nh q[2];\nt q[2];\nh q[2];\nh q[2];\ncx q[1],q[2];\ncx q[0],q[2];\nh q[0];\nh q[1];\nh q[3];\ncx q[3],q[2];\nh q[2];\nh q[3];\ncx q[3],q[2];\ncx q[0],q[2];\ncx q[1],q[2];\nh q[2];\nh q[4];\ncx q[4],q[2];\nh q[2];\nh q[4];\ncx q[4],q[2];\ncx q[1],q[2];\ncx q[3],q[2];",
+      "root_qasm": "OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[5];\nh q[0];\nh q[1];\nh q[2];\nrz(pi/4) q[2];\nh q[2];\nh q[2];\nh q[1];\nh q[2];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];\ncx q[0],q[1];\nh q[0];\nh q[2];\nh q[3];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];\ncx q[0],q[1];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\ncx q[2],q[1];\nh q[1];\nh q[4];\ncx q[4],q[0];\nh q[0];\nh q[4];\ncx q[4],q[0];\nh q[0];\nh q[4];\ncx q[4],q[0];\ncx q[0],q[1];\nh q[1];\nh q[0];\ncx q[0],q[1];\ncx q[2],q[1];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\ncx q[2],q[1];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\ncx q[4],q[0];\nh q[0];\nh q[4];\ncx q[4],q[0];\nh q[0];\nh q[4];\ncx q[4],q[0];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\nh q[3];\nh q[2];\ncx q[2],q[3];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];\nh q[1];\nh q[2];\ncx q[2],q[1];"
     }
   ],
   "exclusions": [
@@ -236,6 +250,12 @@
       "checkpoint": "artifacts/advanced_rl/robust_pg-397.pt",
       "sha256": "272f5151534ce6eb3d9b686b9b42037e46d08f80542c08858047b8c158b9bae7",
       "offline_seconds": 0.4609379000030458,
+      "offline_backend": "CPU fit"
+    },
+    "counterfactual_pg": {
+      "checkpoint": "artifacts/advanced_rl/counterfactual_pg-397.pt",
+      "sha256": "aa13ca9ab8f9ede5b6f9486bebfc15d98ba903d6b6fbecf98e59aca9d1c1d6de",
+      "offline_seconds": 0.3269338999998581,
       "offline_backend": "CPU fit"
     },
     "surrogate_qsgt": {

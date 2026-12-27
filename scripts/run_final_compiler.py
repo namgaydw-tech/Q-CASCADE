@@ -5,11 +5,13 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 import numpy as np
 import psutil
 from qiskit import qasm2, transpile
+from qiskit.exceptions import QiskitError
 from qiskit.quantum_info import DensityMatrix, Operator, Statevector
 from qiskit.transpiler.passes import RemoveBarriers
 import torch
@@ -38,7 +40,7 @@ from run_advanced_external import fetch
 CONFIG=ROOT/"configs/final_compiler.json"
 PARTITION=ROOT/"configs/final_compiler_partitions.json"
 OUT=ROOT/"artifacts/final_compiler"
-METHODS=("original","qiskit_l3","pyzx","dqn","ppo","robust_pg","exact_greedy","exact_beam",
+METHODS=("original","qiskit_l3","pyzx","dqn","ppo","robust_pg","counterfactual_pg","exact_greedy","exact_beam",
          "surrogate_qsgt","adversarial_qsgt","full_advanced")
 
 
@@ -133,6 +135,19 @@ def partition_record(cases, exclusions, licenses, offline):
                 exclusions=exclusions,licenses={k:sha(v) for k,v in licenses.items()},checkpoints=offline)
 
 
+def freeze_inputs():
+    cfg=json.loads(CONFIG.read_bytes())
+    cases,excluded,licenses=inventory(cfg)
+    record=partition_record(cases,excluded,licenses,models(cfg)[1])
+    for metadata,case in zip(record['cases'],cases,strict=True):
+        metadata.update(raw_qasm=qasm2.dumps(case['raw']),root_qasm=qasm2.dumps(case['root']))
+    folder=CONFIG.parent/'final_compiler_notices'
+    folder.mkdir(exist_ok=True)
+    for name,contents in licenses.items(): (folder/name).write_bytes(contents)
+    PARTITION.write_bytes((json.dumps(record,indent=2)+'\n').encode())
+    print(len(cases),len(excluded),flush=True)
+
+
 def models(cfg):
     art=ROOT/"artifacts"
     frozen=json.loads((art/"full_qsgt_freeze/results.json").read_bytes())
@@ -148,7 +163,7 @@ def models(cfg):
         info[name]=dict(checkpoint=path.relative_to(ROOT).as_posix(),sha256=digest,
                         offline_seconds=seconds,offline_backend=backend)
 
-    for name in ("dqn","ppo","robust_pg"):
+    for name in ("dqn","ppo","robust_pg","counterfactual_pg"):
         row=next(r for r in rl["training"] if r["method"]==name and r["seed"]==cfg["rl_seed"])
         install(name,art/"advanced_rl"/row["checkpoint"],row["sha256"],make_policy(row["seed"]),row["seconds"],"CPU fit")
     for name,training_name in (("surrogate_qsgt","qsgt"),("adversarial_qsgt","qsgt_adversarial")):
@@ -239,9 +254,9 @@ def choose(method,case,backend,weights,scenarios,key,cfg):
             diagram=pyzx.Circuit.from_qasm(qasm2.dumps(native)).to_graph()
             pyzx.simplify.full_reduce(diagram)
             chosen=from_qiskit(route_directed(qasm(pyzx.extract_circuit(diagram).to_qasm()),case["arcs"]))
-        except (ValueError,KeyError,TypeError,NotImplementedError) as error:
+        except (ValueError,KeyError,TypeError,NotImplementedError,QiskitError,RuntimeError) as error:
             rejection=type(error).__name__
-    elif method in ("dqn","ppo","robust_pg"):
+    elif method in ("dqn","ppo","robust_pg","counterfactual_pg"):
         env=RewriteEnvironment(frozenset(case["arcs"]),frozenset(g.upper() for g in NATIVE_BASIS),2)
         with torch.no_grad():
             chosen,_=rollout(env,weights[method],root,2,None,deterministic=True)
@@ -324,12 +339,23 @@ def run():
     cfg=json.loads(raw)
     torch.set_num_threads(1)
     models_,offline=models(cfg)
-    cases,exclusions,licenses=inventory(cfg)
     if PARTITION.read_bytes()!=subprocess.check_output(["git","show",f"{source}:configs/{PARTITION.name}"],cwd=ROOT):
         raise RuntimeError("partition freeze is uncommitted")
-    record=partition_record(cases,exclusions,licenses,offline)
-    if json.dumps(record,sort_keys=True)!=json.dumps(json.loads(PARTITION.read_bytes()),sort_keys=True):
-        raise RuntimeError("case, license or checkpoint evidence differs from the frozen inventory")
+    record=json.loads(PARTITION.read_bytes())
+    if offline!=record['checkpoints']:
+        raise RuntimeError("checkpoint evidence differs from the frozen inventory")
+    exclusions=record['exclusions']
+    licenses={k:(CONFIG.parent/'final_compiler_notices'/k).read_bytes() for k in record['licenses']}
+    assert {k:sha(v) for k,v in licenses.items()}==record['licenses']
+    cases=[]
+    for item in record['cases']:
+        raw_qasm,root_qasm=item.pop('raw_qasm'),item.pop('root_qasm')
+        assert sha(raw_qasm.encode())==item['raw_sha256'] and sha(root_qasm.encode())==item['root_sha256']
+        raw_circuit,root=qasm(raw_qasm),qasm(root_qasm)
+        assert Operator(raw_circuit).equiv(Operator(root),atol=1e-8,rtol=0)
+        assert permutation_fingerprint(raw_circuit)==item['fingerprint']
+        item.update(raw=raw_circuit,root=root,arcs=list(map(tuple,item['arcs'])))
+        cases.append(item)
     if len({c['family'] for c in cases})<4 or len({c['topology'] for c in cases})!=2:
         raise RuntimeError(f"insufficient independent cases: {exclusions}")
     teleport=get_benchmark("teleportation",BenchmarkLevel.ALG,3)
@@ -373,4 +399,4 @@ def run():
 
 
 if __name__=="__main__":
-    run()
+    freeze_inputs() if sys.argv[1:]==['--freeze'] else run()

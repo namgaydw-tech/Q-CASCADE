@@ -11,6 +11,14 @@ comes before scoring. Oversized circuits, an unsupported nonterminal
 measurement, or an equivalent historical root cause an exclusion with a
 recorded reason. There is no replacement sampling.
 
+Before any scoring, verification found that repeated generation of the
+five-wire MQT graph-state circuit changed the ordering of commuting gates
+while preserving its unitary fingerprint. The frozen inventory now carries
+the exact OpenQASM and routed root bytes, together with source and license
+hashes. Benchmark execution consumes those bytes directly. The paired-credit
+PG control uses the already archived checkpoint at the same selected seed as
+the robust PG control.
+
 The active methods have a common 0.90 s online deadline after generating
 and verifying the shared native root. Each evaluated candidate must arrive
 before the deadline. Late work counts toward wall time and its output is

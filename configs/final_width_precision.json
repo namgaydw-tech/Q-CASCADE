@@ -1,0 +1,16 @@
+{
+  "widths": [8,10,12,16],
+  "seed": 59667231,
+  "field_base": 848650673,
+  "draws": [64,64,48,24],
+  "sample_seconds": [28,35,45,58],
+  "batch_fields": 10,
+  "max_fields": 140,
+  "min_fields": 120,
+  "alpha": 0.10,
+  "max_half_width": 0.04,
+  "max_split_gap": 0.02,
+  "selection_fields": 3,
+  "selection_draws": 8,
+  "scenario": [{"gate_error":0.017,"z":0.034,"zz":0.019,"correlation_ticks":6,"spatial":0.39}, {"gate_error":0.025,"z":0.051,"zz":0.027,"correlation_ticks":9,"spatial":0.68}]
+}
