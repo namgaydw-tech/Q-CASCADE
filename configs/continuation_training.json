@@ -1,0 +1,9 @@
+{
+  "training_artifact": "artifacts/advanced_conditioning/results.json",
+  "parent_release": "cd84f9d7c709842da96b881c8fb0bfd496b979de",
+  "base_condition": "no_transformer",
+  "steps": 72,
+  "seed": 21891,
+  "learning_rate": 0.001,
+  "rank_weight": 0.2
+}
