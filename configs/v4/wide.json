@@ -1,0 +1,16 @@
+{
+  "widths": [4,6,8,10,12,16],
+  "seconds": [12,18,20,30,30,36],
+  "draws": [96,64,40,24,16,12],
+  "max_histories": 200,
+  "min_effective_tail": 10,
+  "levels": [0.05,0.10,0.20,0.25],
+  "maximum_half_width": 0.04,
+  "maximum_split_gap": 0.02,
+  "root_seed": 15576230,
+  "field_seed": 806140873,
+  "bootstrap_seed": 5160621,
+  "bootstrap_draws": 5000,
+  "scenario": {"gate_error":0.022,"z":0.036,"zz":0.019,"correlation_ticks":6,"spatial":0.47},
+  "reference_widths": [4,6]
+}
