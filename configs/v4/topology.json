@@ -1,0 +1,9 @@
+{
+  "dataset":"artifacts/advanced_conditioning/results.json",
+  "variants":["masked","explicit","learned","edge_conditioned","profile","combined"],
+  "seeds":[211,307,419],
+  "steps":64,
+  "hidden":12,
+  "learning_rate":0.004,
+  "alpha":0.10
+}
