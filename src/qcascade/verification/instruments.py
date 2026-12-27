@@ -1,9 +1,10 @@
 """Exact, outcome-conditioned verification for small dynamic circuits."""
 
 import numpy as np
-from qiskit.circuit import ClassicalRegister, Clbit, Gate, IfElseOp
+from qiskit.circuit import ClassicalRegister, Clbit, ForLoopOp, Gate, IfElseOp
 from qiskit.circuit.classical import expr
 from qiskit.quantum_info import Choi, Kraus, SuperOp
+from qcascade.scheduling.bounded import MAX_EXPANSION, iterations
 
 
 PROJECTORS = tuple(Kraus(np.diag(p)) for p in ([1, 0], [0, 1]))
@@ -22,7 +23,7 @@ def _equality_condition(condition):
     raise ValueError("only classical bit and register equality are supported")
 
 
-def _compile(circuit, qubits, bits):
+def _compile(circuit, qubits, bits, budget=MAX_EXPANSION):
     for item in circuit.data:
         op = item.operation
         qargs = tuple(qubits[circuit.find_bit(q).index] for q in item.qubits)
@@ -35,8 +36,12 @@ def _compile(circuit, qubits, bits):
                 raise ValueError("unsupported classical condition")
             targets = (target,) if isinstance(target, Clbit) else tuple(target)
             positions = tuple(bits[circuit.find_bit(c).index] for c in targets)
-            blocks = tuple(tuple(_compile(b, qargs, cargs)) for b in op.blocks)
+            blocks = tuple(tuple(_compile(b, qargs, cargs, budget)) for b in op.blocks)
             yield "if", positions, int(value), blocks
+        elif isinstance(op, ForLoopOp):
+            bodies, remaining = iterations(op,budget)
+            for body in bodies:
+                yield from _compile(body,qargs,cargs,remaining)
         elif op.name == "measure":
             yield "measure", qargs, cargs[0]
         elif op.name == "reset":

@@ -1,0 +1,9 @@
+{
+  "devices": ["athens","belem"],
+  "revision": "284843de7c0edd6b45b7d5a2b8ee4ccee85db246",
+  "factorial_planning_effect": 0.02,
+  "factorial_alpha": 0.05,
+  "factorial_contrasts": 10,
+  "factorial_power": 0.8,
+  "dynamic_bases": [["sx","rz","x","cx"],["rx","rz","cx"]]
+}
