@@ -2,6 +2,7 @@
 
 from collections import deque
 
+from qiskit import QuantumCircuit, transpile
 from qiskit.circuit import Gate
 from qiskit.quantum_info import Operator
 
@@ -93,3 +94,95 @@ def restore_virtual_output(circuit):
             restored.swap(source,logical_qubit)
             current[source],current[logical_qubit]=current[logical_qubit],current[source]
     return restored
+
+
+NATIVE_BASIS = ("h", "x", "sx", "rx", "rz", "cx")
+
+
+def route_directed(circuit, edges, *, persistent=True):
+    """Compile to the native basis on directed CNOT arcs, restoring wire order.
+
+    Movement can persist across gates. Returning the final mapping uses the
+    inverse of the recorded movement, independent of intervening logical
+    gates. A logical SWAP is decomposed as gates before routing.
+    """
+    width = circuit.num_qubits
+    if circuit.num_clbits or circuit.num_parameters:
+        raise ValueError("directed routing requires a bound unitary circuit")
+    arcs = frozenset(map(tuple, edges))
+    if any(not 0 <= a < width or not 0 <= b < width or a == b for a, b in arcs):
+        raise ValueError("invalid directed coupling")
+    neighbors = [sorted({b if a == q else a for a, b in arcs if q in (a, b)})
+                 for q in range(width)]
+    basis = restore_virtual_output(transpile(circuit, basis_gates=list(NATIVE_BASIS),
+                                             optimization_level=0, seed_transpiler=31))
+    output = QuantumCircuit(width, global_phase=basis.global_phase)
+    site = list(range(width))
+    occupant = list(range(width))
+    movement = []
+
+    def cx(a, b):
+        if (a, b) in arcs:
+            output.cx(a, b)
+        else:
+            if (b, a) not in arcs:
+                raise ValueError("CNOT lacks a physical edge")
+            output.h([a, b])
+            output.cx(b, a)
+            output.h([a, b])
+
+    def physical_swap(a, b):
+        # With an asymmetric link, use two native CNOTs in the admitted
+        # direction and synthesize the middle CNOT in reverse.
+        if (a, b) not in arcs:
+            a, b = b, a
+        cx(a, b)
+        cx(b, a)
+        cx(a, b)
+
+    def move(a, b):
+        physical_swap(a, b)
+        first, second = occupant[a], occupant[b]
+        occupant[a], occupant[b] = second, first
+        site[first], site[second] = b, a
+
+    for item in basis.data:
+        qubits = tuple(basis.find_bit(q).index for q in item.qubits)
+        if len(qubits) == 1 and isinstance(item.operation, Gate):
+            output.append(item.operation, [site[qubits[0]]])
+        elif item.operation.name == "cx":
+            control, target = qubits
+            path = _path(neighbors, site[control], site[target])
+            forward = list(zip(path[:-2], path[1:-1]))
+            backward = list(zip(path[:0:-1], path[-2:0:-1]))
+            # Prefer a path endpoint whose CNOT direction is directly admitted.
+            moves = min((forward, backward), key=lambda m: (len(m),
+                (path[-2], path[-1]) not in arcs if m is forward else (path[0], path[1]) not in arcs))
+            for a, b in moves:
+                move(a, b)
+            cx(site[control], site[target])
+            if persistent:
+                movement.extend(moves)
+            else:
+                for a, b in reversed(moves):
+                    move(a, b)
+        else:
+            raise ValueError(f"unsupported native instruction {item.operation.name}")
+    if site != list(range(width)):
+        # Choose the shorter of reversing movement or realizing the net
+        # permutation as endpoint exchanges through admitted links.
+        restoration = []
+        current = occupant.copy()
+        for logical in range(width):
+            origin = current.index(logical)
+            if origin == logical:
+                continue
+            path = _path(neighbors, origin, logical)
+            swaps = list(zip(path, path[1:]))
+            restoration.extend(swaps+list(reversed(swaps[:-1])))
+            current[origin], current[logical] = current[logical], current[origin]
+        for a, b in (restoration if len(restoration) < len(movement) else reversed(movement)):
+            physical_swap(a,b)
+    if width <= 8 and not Operator(circuit).equiv(Operator(output), atol=1e-8, rtol=0):
+        raise RuntimeError("directed routing failed the logical wire contract")
+    return output

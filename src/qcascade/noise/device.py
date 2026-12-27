@@ -5,7 +5,7 @@ from functools import lru_cache
 import math
 
 import numpy as np
-from qiskit.quantum_info import DensityMatrix, Kraus, Operator
+from qiskit.quantum_info import DensityMatrix, Kraus, Operator, SuperOp
 from qiskit.transpiler import CouplingMap
 
 from qcascade.noise.channels import depolarizing_kraus, thermal_kraus
@@ -113,8 +113,8 @@ class DeviceCircuit:
         names = [(i.operation.name, tuple(circuit.find_bit(q).index for q in i.qubits)) for i in circuit.data]
         if any(len(q) > 2 or len(q) == 2 and tuple(sorted(q)) not in self.edges for _, q in names):
             raise ValueError("gate violates device connectivity")
-        if any(name not in durations or not np.isfinite(durations[name]) or durations[name] <= 0
-               or int(durations[name]) != durations[name] for name, _ in names):
+        lengths = [durations.get((name, qubits), durations.get(name, np.nan)) for name, qubits in names]
+        if any(not np.isfinite(t) or t <= 0 or int(t) != t for t in lengths):
             raise ValueError("every gate needs a positive integer tick duration")
         plan = ([ScheduledOperation(name, qubits, i, 1) for i, (name, qubits) in enumerate(names)]
                 if gate_index_clock else schedule_asap(names, durations))
@@ -129,14 +129,16 @@ class DeviceCircuit:
         signs = 1 - 2*((basis[None, :] >> np.arange(width)[:, None]) & 1)
         self.signs = np.vstack([signs, *(signs[a]*signs[b] for a, b in self.edges)])
 
-    def evolve(self, input_state, path, *, thermal, gate_error, z=0., zz=0., drift=None, tick_ns=20.):
+    def evolve(self, input_state, path, *, thermal, gate_error, z=0., zz=0., drift=None, tick_ns=20.,
+               native_error=None):
         """Apply per-tick relaxation and Z/ZZ, then scheduled gates and local depolarization."""
         state = DensityMatrix(input_state)
+        native_error = {} if native_error is None else native_error
         path = np.asarray(path, dtype=float)
         if (state.num_qubits != self.width or len(thermal) != self.width
                 or path.shape != (self.ticks, len(self.signs)) or not np.isfinite(path).all()
                 or not np.isfinite([z, zz, tick_ns]).all() or min(z, zz) < 0 or tick_ns <= 0
-                or any(not 0 <= p <= 1 for p in gate_error.values())):
+                or any(not 0 <= p <= 1 for p in (*gate_error.values(), *native_error.values()))):
             raise ValueError("invalid state, history or device profile")
         for parameters in thermal:
             thermal_kraus(*parameters[:2], 0., *parameters[2:])
@@ -151,6 +153,13 @@ class DeviceCircuit:
             scaled = 1. if p == 1 else -np.expm1(rate*np.log1p(-p))
             return Kraus(list(depolarizing_kraus(scaled)))
 
+        @lru_cache(maxsize=128)
+        def joint_channel(p, rate, arity):
+            scaled = 1. if p == 1 else -np.expm1(rate*np.log1p(-p))
+            dimension = 2**arity
+            identity = np.eye(dimension).ravel()
+            return SuperOp((1-scaled)*np.eye(dimension**2) + scaled*np.outer(identity,identity)/dimension)
+
         for tick, gates in enumerate(self.events):
             rate = 1. if drift is None else drift.rate(tick)
             phase = np.exp(-.5j*rate*((path[tick]*amplitudes) @ self.signs))
@@ -163,4 +172,7 @@ class DeviceCircuit:
                 if p:
                     for q in qubits:
                         state = state.evolve(gate_channel(p, rate), qargs=[q])
+                joint = native_error.get((name, qubits), native_error.get(name, 0.))
+                if joint:
+                    state = state.evolve(joint_channel(joint, rate, len(qubits)), qargs=qubits)
         return state

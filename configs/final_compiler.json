@@ -1,0 +1,22 @@
+{
+  "advanced_commit": "7a54843247b6072c393d17b3ce769fee901d3a4e",
+  "mqt_version": "2.4.0",
+  "qasmbench_revision": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac",
+  "mqt": [["graphstate",4],["graphstate",5],["wstate",4],["wstate",5],["superdense_coding",3]],
+  "qasmbench": [["fredkin","small/fredkin_n3/fredkin_n3.qasm"],["trotter","small/basis_trotter_n4/basis_trotter_n4.qasm"],["error-correction","small/qec_en_n5/qec_en_n5.qasm"]],
+  "partition_seed": 491382,
+  "topologies": ["outward_star", "alternating_chord"],
+  "maximum_native_gates": 150,
+  "deadline_seconds": 0.90,
+  "selection_fields": 4,
+  "evaluation_fields": 32,
+  "field_seed": 932671801,
+  "alpha": 0.10,
+  "alphas": [0.05,0.10,0.20,0.25],
+  "meaningful_effect": 0.01,
+  "bootstrap_seed": 549331,
+  "bootstrap_draws": 12000,
+  "amortization_sizes": [1,100,10000],
+  "rl_seed": 397,
+  "scenario": [{"gate_error":0.022,"z":0.034,"zz":0.016,"correlation_ticks":6,"spatial":0.32}, {"gate_error":0.036,"z":0.048,"zz":0.025,"correlation_ticks":9,"spatial":0.62}]
+}

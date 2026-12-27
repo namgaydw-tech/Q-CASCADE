@@ -6,6 +6,27 @@ from itertools import permutations
 import numpy as np
 from qiskit.quantum_info import Operator
 
+from qcascade.verification.equivalence import equivalent_up_to_global_phase
+
+
+def exact_permutation_match(first, second, tolerance=1e-8):
+    """Return a simultaneous input/output relabeling or None for up to five wires."""
+    left, right = Operator(first), Operator(second)
+    width = left.num_qubits
+    if width != right.num_qubits:
+        return None
+    if not 1 <= width <= 5:
+        raise ValueError("exact permutation enumeration supports at most five wires")
+    if not np.allclose(np.sort(abs(left.data).ravel()),np.sort(abs(right.data).ravel()),atol=tolerance,rtol=0):
+        return None
+    basis = np.arange(2**width)
+    bits = (basis[:, None] >> np.arange(width)) & 1
+    for order in permutations(range(width)):
+        labels = bits @ (1 << np.asarray(order))
+        if equivalent_up_to_global_phase(left.data,right.data[np.ix_(labels,labels)],tolerance):
+            return order
+    return None
+
 
 def permutation_fingerprint(circuit):
     """Group unitaries up to global phase and the same input/output permutation.

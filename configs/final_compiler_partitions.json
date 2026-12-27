@@ -1,0 +1,260 @@
+{
+  "cases": [
+    {
+      "index": 0,
+      "family": "graphstate",
+      "source": "mqt.bench",
+      "source_sha256": null,
+      "topology": "outward_star",
+      "width": 4,
+      "arcs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "fingerprint": "3662cb42ee4295ee6f74280b72921c27b159fef3640d203826e2ca305b38da77",
+      "structure_sha256": "c7ee1c711e5291bbb385caf54d66a0794babacdb10f4ab9f3cb56d8a87c185b2",
+      "raw_sha256": "4d80e47e3ef7546fe0ab55162f3d09452f2887fa073880511d0eefdc81cbddc6",
+      "root_sha256": "213d442f0547e2c66804d4ac7e34f9c7d5ee45f612ea06c8a5c537ef572e0a11"
+    },
+    {
+      "index": 1,
+      "family": "graphstate",
+      "source": "mqt.bench",
+      "source_sha256": null,
+      "topology": "alternating_chord",
+      "width": 5,
+      "arcs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "fingerprint": "00978f9f529e19d8c00c36a6c906b8960c67a2413178fc2c7d405ba7560c6007",
+      "structure_sha256": "8fabe8a6ca48fd327be8e54951db9ca349d4986d1fa980417b7fce1f68d479f0",
+      "raw_sha256": "7a352ca3ebfeb1a51a08a8fd453970b2d37fd364a04942f1568bd7541f57c111",
+      "root_sha256": "487c48869077b20fc2678a2d1ce3821a40770f0e60282ca3bffc1199e941359f"
+    },
+    {
+      "index": 2,
+      "family": "wstate",
+      "source": "mqt.bench",
+      "source_sha256": null,
+      "topology": "alternating_chord",
+      "width": 4,
+      "arcs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "fingerprint": "0199808d2e3ff29e8b3c67c97179d00a42f96f83467755c9ba116219841c9e32",
+      "structure_sha256": "03eac4ed4ee526095c5cab7d5d0b99de678dbae5ee438c50aa65f2dfbf4c8249",
+      "raw_sha256": "289c50c33a58de0ee786aa2f2fe4eefab63180a7d3d87ed6d46dbde9df229367",
+      "root_sha256": "a76f83333d2dd865cce3e8192933ce8c41e5ea4c613177580fdac0ee5da043f5"
+    },
+    {
+      "index": 3,
+      "family": "wstate",
+      "source": "mqt.bench",
+      "source_sha256": null,
+      "topology": "outward_star",
+      "width": 5,
+      "arcs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "fingerprint": "05395d9e6509453854b6a9f33798698586b8cf34daf491835c9f4cfef7f1f22c",
+      "structure_sha256": "5939278468176caa2228af3c464f98c88cf185777437d6977d956e78d1c2cac8",
+      "raw_sha256": "cc3f8421fae9ed0fb1356709e96d5f5c415cce4893211af3ebd2236722cb9496",
+      "root_sha256": "e8fd98daa79d7b98f20062edb102bc0758296db5e826a88906893d2cc9b11ff2"
+    },
+    {
+      "index": 4,
+      "family": "superdense_coding",
+      "source": "mqt.bench",
+      "source_sha256": null,
+      "topology": "outward_star",
+      "width": 3,
+      "arcs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "fingerprint": "8248d1f4ba6c7bd0753eb6d1039ac1d1ca6f58630295a6827267ce851969b643",
+      "structure_sha256": "122cc40e2904187caff6b1b2463a609ebb2890aebba6d5cfc4ac12be5823542a",
+      "raw_sha256": "cb7ceb2b73a1e5bcb8a0d4dc60611fb3e8c535fc5db2252444d1a45787e4b4fd",
+      "root_sha256": "c2ecf884a2665032a020e864aa545ee8211f75942a4151391822c496aed27cd1"
+    },
+    {
+      "index": 5,
+      "family": "fredkin",
+      "source": "https://raw.githubusercontent.com/pnnl/QASMBench/357b942396d5c2b7cbc1c229c585a6ef5ccaebac/small/fredkin_n3/fredkin_n3.qasm",
+      "source_sha256": "5ede0e9d4cdc723afcdb515f16f984bf47cf53423e12fcafc10ee03bd9577996",
+      "topology": "alternating_chord",
+      "width": 3,
+      "arcs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "fingerprint": "03a283d3345135b9da99d06039b09181502949c7285d1dacd6f0d858c8f581ba",
+      "structure_sha256": "d4121958a928b8b0968053c0030d550d05cbff152f65412e863de4d0e7905625",
+      "raw_sha256": "d42e4084d9e2ed09efa78b69e47fb6cbfcbe295243fe6a9466ffd6629ec23cf6",
+      "root_sha256": "722d9e08d4ed6f64ba5b9e3a25b23e604f27570087a11f5b002382f4af617adf"
+    },
+    {
+      "index": 7,
+      "family": "error-correction",
+      "source": "https://raw.githubusercontent.com/pnnl/QASMBench/357b942396d5c2b7cbc1c229c585a6ef5ccaebac/small/qec_en_n5/qec_en_n5.qasm",
+      "source_sha256": "d7b95967326b65050c5e645c180f2361f8cb3513dae7936de0e0cf53a63fec58",
+      "topology": "alternating_chord",
+      "width": 5,
+      "arcs": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "fingerprint": "032dc472d40b851ad9e5901273e693deb0411375120e10c74699cbf44dfb7b3f",
+      "structure_sha256": "6f685c6e05c611251411e31422c8bc90a4c68934418a53a1df111d98d33d6661",
+      "raw_sha256": "95cbf3520ff3354cadd2b3439e38a2f6524ad4d36f8a29e12e42b4c05ad01fae",
+      "root_sha256": "36446bd32f61dd8169d7452c0c2b8f0326ad9feebeb26ca79691304719ed8581"
+    }
+  ],
+  "exclusions": [
+    {
+      "index": 6,
+      "family": "trotter",
+      "source": "https://raw.githubusercontent.com/pnnl/QASMBench/357b942396d5c2b7cbc1c229c585a6ef5ccaebac/small/basis_trotter_n4/basis_trotter_n4.qasm",
+      "source_sha256": "9ead0e7d5f41cb6675c19457d4e414b77cf90c78cea3e0412bcccdc3f9f73dd5",
+      "topology": "outward_star",
+      "width": 4,
+      "reason": "native size above registered cap",
+      "native_gates": 4272
+    }
+  ],
+  "licenses": {
+    "LICENSE-MQT.txt": "42c32f77c8dcde761998d41ff3c05384dc468dee388866c5876a94966a5f9236",
+    "LICENSE-QASMBench.txt": "3ba843379e9d16d4cc80e971f530c20053afbbb8da94de3c5e945d3212d91cd3"
+  },
+  "checkpoints": {
+    "dqn": {
+      "checkpoint": "artifacts/advanced_rl/dqn-397.pt",
+      "sha256": "ebc8b8f179898d43f04224277bb30d8e5182724518e96e2095cedc5866024281",
+      "offline_seconds": 0.25828120000005583,
+      "offline_backend": "CPU fit"
+    },
+    "ppo": {
+      "checkpoint": "artifacts/advanced_rl/ppo-397.pt",
+      "sha256": "e8abe9a9f7057fde919ee3754d154dac598aae1443922605d69a291b65f3e424",
+      "offline_seconds": 0.5065556000008655,
+      "offline_backend": "CPU fit"
+    },
+    "robust_pg": {
+      "checkpoint": "artifacts/advanced_rl/robust_pg-397.pt",
+      "sha256": "272f5151534ce6eb3d9b686b9b42037e46d08f80542c08858047b8c158b9bae7",
+      "offline_seconds": 0.4609379000030458,
+      "offline_backend": "CPU fit"
+    },
+    "surrogate_qsgt": {
+      "checkpoint": "artifacts/full_qsgt_training/qsgt-211-steps_exposure.weights.pt",
+      "sha256": "6915cc22526c0831100029708dfc934b37fe42b437db581ad09ec490e1878717",
+      "offline_seconds": 28.555072100000416,
+      "offline_backend": "RTX 4050 training loop"
+    },
+    "adversarial_qsgt": {
+      "checkpoint": "artifacts/full_qsgt_training/qsgt_adversarial-211-steps_exposure.weights.pt",
+      "sha256": "96e7969de6b733cc6cb6387994a9b7161c1a83a8842b21b1e11246c01d4b1d35",
+      "offline_seconds": 24.704755699999623,
+      "offline_backend": "RTX 4050 training loop"
+    },
+    "full_advanced": {
+      "checkpoint": "artifacts/full_qsgt_freeze/alternating.weights.pt",
+      "sha256": "70c06c90d34be82750fa4e689162d8990140897cd9e6b61bd04836f04c67660b",
+      "offline_seconds": 48.289126499999384,
+      "offline_backend": "RTX training loop and combined refinement/calibration host wall"
+    }
+  }
+}

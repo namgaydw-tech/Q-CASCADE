@@ -45,5 +45,8 @@
 /artifacts/advanced_zx/** -text
 /manuscript/advanced/evidence.json -text
 /manuscript/advanced/release_SHA256SUMS.txt -text
+/configs/final_compiler*.json text eol=lf
+/artifacts/final_compiler/** -text
+/artifacts/final_compiler/LICENSE-*.txt whitespace=cr-at-eol
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf

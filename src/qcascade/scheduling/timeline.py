@@ -18,7 +18,7 @@ class ScheduledOperation:
 
 def schedule_asap(
     operations: Iterable[tuple[str, tuple[int, ...]]],
-    durations: dict[str, float],
+    durations: dict[str | tuple[str, tuple[int, ...]], float],
 ) -> list[ScheduledOperation]:
     """Schedule operations as soon as all their qubits are available."""
     available: dict[int, float] = {}
@@ -26,7 +26,8 @@ def schedule_asap(
     for name, qubits in operations:
         if not qubits:
             raise ValueError("an operation must act on at least one qubit")
-        duration = float(durations[name])
+        key = (name, qubits)
+        duration = float(durations[key] if key in durations else durations[name])
         if duration <= 0:
             raise ValueError("gate durations must be positive")
         start = max((available.get(q, 0.0) for q in qubits), default=0.0)
