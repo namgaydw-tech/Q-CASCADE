@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from multiprocessing import get_context
 import time
 
+import psutil
+
 
 @dataclass(frozen=True)
 class SearchReceipt:
@@ -11,6 +13,7 @@ class SearchReceipt:
     killed: bool
     events: list
     selected: int
+    cpu_seconds: float
 
 
 def _serve(pipe, initialize, execute, options):
@@ -70,6 +73,11 @@ class DeadlineWorker:
         if seconds <= 0:
             raise ValueError('search allowance must be positive')
         self.start()
+        process = psutil.Process(self.process.pid)
+        def cpu_total():
+            usage = process.cpu_times()
+            return usage.user+usage.system
+        cpu_start = cpu_total()
         start = time.perf_counter()
         due = start+seconds
         self.pipe.send((payload, due))
@@ -94,9 +102,10 @@ class DeadlineWorker:
             self.close(force=True)
             raise
         elapsed = time.perf_counter()-start
+        cpu_seconds = cpu_total()-cpu_start
         if not finished:
             self.close(force=True)
-        return SearchReceipt(elapsed, not finished, records, selection)
+        return SearchReceipt(elapsed, not finished, records, selection, cpu_seconds)
 
     def close(self, force=False):
         if self.process is None:
