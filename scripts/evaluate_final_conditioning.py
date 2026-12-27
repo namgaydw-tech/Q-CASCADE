@@ -38,7 +38,8 @@ def run():
     for case in records['rows']:
         scorer=DeviceScorer(qasm(case['input_qasm']),[tuple(x) for x in case['arcs']])
         degree=np.bincount(np.ravel(scorer.edges),minlength=case['width'])
-        for j,scenario in enumerate(map(Scenario,cfg['scenario'])):
+        for j,parameters in enumerate(cfg['scenario']):
+            scenario=Scenario(**parameters)
             x,truth=[],[]
             covariance=spatial_covariance(case['width'],scorer.edges,scenario.spatial)
             properties=[degree.mean()/4,degree.max()/4,len(scorer.edges)/case['width'],
