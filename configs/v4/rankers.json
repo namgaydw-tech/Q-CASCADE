@@ -1,0 +1,14 @@
+{
+  "dataset": "artifacts/full_qsgt_data",
+  "train_families": ["ghz","bell","qft","grover","bv","qaoa"],
+  "heldout_families": ["random","vqe"],
+  "seeds": [211,307,419],
+  "width": 12,
+  "steps": 90,
+  "learning_rate": 0.004,
+  "alpha": 0.1,
+  "rank_weight": 0.3,
+  "variants": ["mlp_regression","mlp_paired","gnn_paired","sage_paired","gat_paired"],
+  "fixed_compiler_ranker": "mlp_paired",
+  "fixed_compiler_seed": 211
+}
