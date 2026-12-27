@@ -1,0 +1,12 @@
+{
+  "families":["ising_echo","controlled_phase_ladder"],
+  "widths":[3],
+  "root_seed":41866713,
+  "selection_seed":810426104,
+  "feature_seed":815902054,
+  "evaluation_seed":821957019,
+  "wall_grid":[0.25,0.50,1.0,2.0,5.0],
+  "fixed_call_cap":8,
+  "fixed_call_safety_seconds":5.0,
+  "methods":["structural","v4_warm"]
+}
