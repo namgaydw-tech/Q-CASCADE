@@ -1,0 +1,7 @@
+{
+  "config_sha256": "e0f7f9a7d6760d539dcf5a833d3df202a17d6c23369b29d287dc2178990799de",
+  "checkpoints": {
+    "checkpoint": "0ed1f8b3692928061670ad59d66c534c24169926f758257e3ce6795ba9e346c3",
+    "light_checkpoint": "065d6ce2e14009a181d7f8894cedceabcc44fcd7c40c8a625a2db5e5c049229f"
+  }
+}
