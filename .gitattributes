@@ -62,3 +62,7 @@
 /manuscript/continuation/release_SHA256SUMS.txt -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf
+/configs/v4/*.json text eol=lf
+/artifacts/v4/** -text
+/manuscript/v4/evidence.json -text
+/manuscript/v4/release_SHA256SUMS.txt -text

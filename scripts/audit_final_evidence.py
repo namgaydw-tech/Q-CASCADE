@@ -97,7 +97,8 @@ def audit():
         for method, values in per_method.items():
             groups[method].append(float(np.mean(values)))
     with (ROOT / "reports/EXPERIMENT_TRACKER.csv").open(encoding="utf-8") as stream:
-        separate = {row["experiment_id"]: int(row["simulator_evaluations"]) for row in csv.DictReader(stream)}
+        separate = {row["experiment_id"]: int(row["simulator_evaluations"])
+                    for row in csv.DictReader(stream) if row["simulator_evaluations"]}
     historical = sum(separate[key] for key in ("PILOT-QUANTUM-001", "PILOT-OOD-001",
                                               "V2-DEVELOPMENT-001", "V2-CONFIRMATORY-001"))
     ancillary = diagnostic["actual"] + diagnostic["profiling"]["compared_evolutions"] + mqt["actual"] + partial_calls
