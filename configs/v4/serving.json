@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "checkpoint": "artifacts/continuation_qsgt/conditioned.pt",
+  "scenario": {"gate_error":0.033,"z":0.047,"zz":0.025,"correlation_ticks":9,"spatial":0.68},
+  "case_ids": [0,1,2,3,4,5],
+  "history_base": 951870431,
+  "requests_per_persistent_mode": 24,
+  "request_timeout_seconds": 3,
+  "startup_timeout_seconds": 120,
+  "cache_entries": 48
+}

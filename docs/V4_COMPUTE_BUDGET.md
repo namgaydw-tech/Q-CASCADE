@@ -7,7 +7,7 @@ child CPU separately from parent CPU and keep GPU execution separate.
 
 | Work package | Initial ceiling |
 |---|---|
-| Inference development pilot | Six cold CPU processes, 24 requests per persistent mode, four proposals per request, and 60 s startup supervision per process |
+| Inference development pilot | Six cold CPU processes, 24 requests per persistent mode, four proposals per request, and 120 s startup supervision per process |
 | Light ranker development | Bounded archived-label runs with three seeds and no tuning on the compiler holdout |
 | Compiler comparison | Fixed 0.72 s primary allowance per root and arm, with separately declared exploratory margins and test count |
 | Trajectory evaluation | Width-specific wall caps, a fixed outer quota, and bounded inner draws |
