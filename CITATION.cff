@@ -5,6 +5,6 @@ type: software
 authors:
   - family-names: Wangchuk
     given-names: Namgay D
-version: research-v3-final-validation
+version: research-v3-bounded-continuation
 license: Apache-2.0
 repository-code: https://github.com/namgaydw-tech/Q-CASCADE

@@ -27,9 +27,12 @@ def audited(name):
 
 def audit(compiler,wide,calibration,conditioning,noise,cfg):
     old='7a54843247b6072c393d17b3ce769fee901d3a4e'
-    names=subprocess.check_output(['git','diff','--name-only',old,'--','artifacts'],cwd=ROOT,text=True).splitlines()
-    assert all(p.startswith(('artifacts/final_compiler/','artifacts/final_width_precision/','artifacts/final_calibration/',
-                             'artifacts/final_conditioning/','artifacts/final_noise_controls/','artifacts/figures/final_validation/')) for p in names)
+    release='cd84f9d7c709842da96b881c8fb0bfd496b979de'
+    paths=('artifacts/final_compiler','artifacts/final_width_precision','artifacts/final_calibration',
+           'artifacts/final_conditioning','artifacts/final_noise_controls','artifacts/figures/final_validation')
+    names=subprocess.check_output(['git','diff','--name-only',old,release,'--','artifacts'],cwd=ROOT,text=True).splitlines()
+    assert all(p.startswith(tuple(path+'/' for path in paths)) for p in names)
+    assert not subprocess.check_output(['git','diff','--name-only',release,'--',*paths],cwd=ROOT)
     for name,record in (('final_compiler',compiler),('final_width_precision',wide)):
         source=record['source_commit']
         assert sha(subprocess.check_output(['git','show',f'{source}:configs/{name}.json'],cwd=ROOT))==record['config_sha256']

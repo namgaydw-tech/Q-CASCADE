@@ -82,6 +82,22 @@
     "report": "reports/phases/V3_FINAL_VALIDATION_REPORT.md",
     "requirements": "docs/final_validation_matrix.md"
   },
+  "v3_bounded_continuation": {
+    "status": "COMPLETE_WITHIN_DECLARED_SCOPE",
+    "sealed_study": "COMPLETE",
+    "superiority_criterion": "FAILED",
+    "lifetime_compute": "PARTIAL",
+    "wide_tail_precision": "PARTIAL_ALL_WIDTHS",
+    "venue_readiness": "BLOCKED_CURRENT_VIT_CALL_UNVERIFIED",
+    "roots": 6,
+    "primary_delta": -0.011098008542784235,
+    "primary_95_percent_interval": [-0.03977884605960543, 0.0],
+    "tests_passed": 76,
+    "tests_failed": 0,
+    "evidence": "manuscript/continuation/evidence.json",
+    "report": "reports/phases/V3_BOUNDED_CONTINUATION_REPORT.md",
+    "requirements": "docs/continuation_matrix.md"
+  },
   "latest_pilot": {
     "artifact": "artifacts/ood_pilot/results.json",
     "manifest": "artifacts/ood_pilot/SHA256SUMS",

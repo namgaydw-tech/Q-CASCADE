@@ -1,5 +1,39 @@
 # Q-CASCADE final technical report
 
+## Bounded continuation
+
+The sealed comparison starts both search arms from the same Qiskit Level 3
+native initializer and provides identical equivalent rewrite proposals.
+Structural search reached 0.211112 worst-scenario CVaR at 10%, compared
+with 0.200014 for topology-QSGT. The paired difference was −0.011098
+(95% family-bootstrap interval [−0.039779, 0]). Practical superiority
+failed. Guided search returned the initializer six times. Structural search
+changed two outputs. Individual historical candidate timestamps cannot be
+recovered, and new observations retain the candidate events needed to
+diagnose admission and expiry.
+
+The sealed search archived 448 held-out exact evolutions and 110 completed
+online atoms from 116 posted starts. The factorial study added 768 exact
+evolutions. The wide precision study admitted 24,540 trajectory draws
+across complete triplets. It withheld CVaR at 8, 10, 12 and 16 qubits under
+the registered gates. These categories count distinct stages and keep
+partially executed work separate.
+
+Two topology fine-tunes reused archived labels and ran on CPU. The
+conditioned model's independent transfer MAE was 0.15664, versus 0.12407
+for the masked control. Quito and Lima replays matched independent Aer
+density calculations to better than 3.2e-14 in the exercised scenarios.
+Four dynamic translations passed outcome-map equivalence. All 76 software
+tests passed. The lifetime comparison matches incremental allocation at
+100 uses and separates realized CPU, GPU and historical combined costs.
+
+The manuscript, supplement, figure atlas and Overleaf source document the
+bounded findings. Current VIT venue readiness remains BLOCKED pending an
+independently verified applicable call and format. Full lifetime compute
+matching, wider tail precision and general dynamic coverage remain PARTIAL.
+The [phase report](phases/V3_BOUNDED_CONTINUATION_REPORT.md) and
+[matrix](../docs/continuation_matrix.md) retain the measured limits.
+
 ## Final advanced validation
 
 Seven external roots from five unseen families were evaluated across two

@@ -1,0 +1,114 @@
+{
+  "comparison": {
+    "effect": -0.011098008542784235,
+    "interval": [
+      -0.03977884605960543,
+      0.0
+    ],
+    "criterion": false,
+    "secondary": {
+      "initializer": 1.0,
+      "structural_lifetime": 1.0
+    },
+    "mean_cvar": {
+      "initializer": 0.20001401296654384,
+      "structural": 0.21111202150932806,
+      "guided": 0.20001401296654384,
+      "structural_lifetime": 0.21111202150932806
+    }
+  },
+  "roots": 6,
+  "heldout_exact": 448,
+  "complete_online_exact": 110,
+  "started_online_exact": 116,
+  "factorial_exact": 768,
+  "admitted_trajectory_draws": 24540,
+  "device_transfer_mae": {
+    "conditioned": 0.15663801176240963,
+    "masked": 0.12407361973532281
+  },
+  "calibration_error": {
+    "quito": 3.178013426927539e-14,
+    "lima": 1.709743457922741e-14
+  },
+  "widths": [
+    {
+      "width": 8,
+      "histories": 120,
+      "elapsed": 2.2408884999999827,
+      "tail": null,
+      "conditional": {
+        "paired": {
+          "mean": 0.1825040546978152,
+          "variance": 0.014809853897311653,
+          "half_width": 0.021997425762928163
+        },
+        "independent": {
+          "mean": 0.16566475173524103,
+          "variance": 0.01504577250507725,
+          "half_width": 0.022171941247902338
+        }
+      },
+      "killed": false
+    },
+    {
+      "width": 10,
+      "histories": 120,
+      "elapsed": 6.631280700000389,
+      "tail": null,
+      "conditional": {
+        "paired": {
+          "mean": 0.15825265304568167,
+          "variance": 0.015809500780587637,
+          "half_width": 0.02272770333127599
+        },
+        "independent": {
+          "mean": 0.14199629229746927,
+          "variance": 0.028918685524243825,
+          "half_width": 0.030738717804163845
+        }
+      },
+      "killed": false
+    },
+    {
+      "width": 12,
+      "histories": 89,
+      "elapsed": 19.009209800000008,
+      "tail": null,
+      "conditional": {
+        "paired": {
+          "mean": 0.13478186099161232,
+          "variance": 0.011606554121090669,
+          "half_width": 0.022694356078972598
+        },
+        "independent": {
+          "mean": 0.12781353439792315,
+          "variance": 0.02505605500879602,
+          "half_width": 0.0333443734443545
+        }
+      },
+      "killed": true
+    },
+    {
+      "width": 16,
+      "histories": 3,
+      "elapsed": 32.01235099999985,
+      "tail": null,
+      "conditional": {
+        "paired": {
+          "mean": 0.1418755149189657,
+          "variance": 0.0002667975258840067,
+          "half_width": 0.040575751009501546
+        },
+        "independent": {
+          "mean": 0.1978115717589303,
+          "variance": 0.00461603115210367,
+          "half_width": 0.16877574490082323
+        }
+      },
+      "killed": true
+    }
+  ],
+  "cold_forward": 0.5590719000001627,
+  "warm_median": 0.0031475000000682485
+}

@@ -19,3 +19,8 @@ acceptance on the full master specification.
 Physical execution and a research interface remain OPTIONAL. The public IBM
 snapshot supplies historical parameters only. The independently checked VIT
 material was the [historical QUICK’26 brochure](https://chennai.vit.ac.in/files/quick26/Conference-Brochure.pdf).
+
+## Follow-up acceptance scope
+
+See the [bounded continuation matrix](continuation_matrix.md) for experiments
+and open requirements after the final-validation release.

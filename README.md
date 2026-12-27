@@ -1,5 +1,24 @@
 # Q-CASCADE
 
+## Bounded deadline-aware continuation
+
+On six fresh synthetic circuits, both searches started from the same
+Qiskit Level 3 initializer and shared verified rewrite proposals. Structural
+search changed two outputs and attained **0.211112** worst-scenario CVaR at
+10%. The topology-conditioned QSGT arm retained all six initializers and
+attained **0.200014**. Its paired difference was **−0.011098** with a
+95% family-bootstrap interval of **[−0.039779, 0]**. The registered
+superiority criterion was unmet. The 8–16-qubit trajectory study withheld
+all CVaR estimates after the precision gates failed.
+
+[Phase report](reports/phases/V3_BOUNDED_CONTINUATION_REPORT.md) ·
+[Requirements](docs/continuation_matrix.md) ·
+[Reproduction](docs/continuation_reproduction.md) ·
+[Manuscript](manuscript/continuation/main.pdf) ·
+[Supplement](manuscript/continuation/supplement.pdf) ·
+[Overleaf source](manuscript/continuation/overleaf_continuation.zip) ·
+[Figure atlas](artifacts/figures/continuation/continuation_atlas.pdf)
+
 ## Final advanced validation on `research-v3`
 
 The sealed external study compared twelve compiler arms on seven circuits

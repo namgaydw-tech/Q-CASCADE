@@ -1,0 +1,86 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{measured}
+\title{Supplement: Deadline-aware Q-CASCADE continuation}
+\date{}
+\begin{document}
+\maketitle
+\section{Paired validation and resource accounting}
+For a candidate $c$ and reference $r$, the worker scores paired differences
+$F(c,s,h_j)-F(r,s,h_j)$ on matched selection histories. Only fully evaluated
+bundles can update the incumbent. The parent uses a monotonic clock and can
+terminate a synchronous reference evaluation. Operating-system scheduling
+and process cleanup produce measured cutoff overhead.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Arm & Search wall/root (s) & Worker CPU/root (s) & Setup and cleanup (s)\\
+\midrule
+Structural & 0.4798 & 0.4609 & 0.797\\
+Topology QSGT & 0.7281 & 0.7083 & 5.072\\
+Structural, lifetime & 0.4843 & 0.4635 & 0.852\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Shared initialization and candidate verification averaged 0.0295 and
+0.0274 host seconds per root. Conditioned fine-tuning used 3.037 seconds
+host wall and 2.938 seconds CPU. The historical lineage records 455.77
+seconds host wall for QSGT data generation, 25.53 seconds GPU training-loop
+wall for the inherited checkpoint, and 69.64 seconds combined host wall
+for an earlier calibration-conditioned dataset and fit. The last entry
+cannot be disaggregated from archived timings.
+
+\section{Trajectory precision}
+Write a conditional trajectory mean as $\bar F_h = m^{-1}\sum_j F_{h,j}$.
+For two candidates evaluated with a common inner random stream,
+$\operatorname{Var}(F_c-F_r) =
+\operatorname{Var}(F_c)+\operatorname{Var}(F_r)-2\operatorname{Cov}(F_c,F_r)$.
+The variance effect depends on the covariance and changes neither the
+marginal simulator law nor the finite-inner-sample tail gate. The
+registered gate required 120 outer histories, an inner split-half gap
+at most 0.02, and simultaneous half-width at most 0.04.
+\begin{center}
+\includegraphics[width=.83\linewidth]{width.pdf}
+\end{center}
+All widths failed at least one gate. Completed history counts and costs are
+preserved in the raw evidence. The 16-qubit sample is particularly small.
+
+\section{Dynamic semantics and factorial checks}
+Dynamic equivalence uses complete outcome-indexed maps on the tested
+circuits, checking each branch instrument over an operator basis. The
+scheduler waits for measurement feedback, propagates per-wire availability
+through the two arms, conservatively joins their exit times, and preserves
+explicit delays. The tested domains exclude general loops, dynamic routing,
+and noisy conditional idles.
+
+For the $2^4$ factorial experiment, main and two-way contrasts use matched
+history keys and root-level exact sign flips, with Holm adjustment across
+ten prespecified tests. With four roots a two-sided sign-flip test has
+limited resolution. The accompanying evidence records descriptive
+conditional-tail summaries at $\alpha\in\{0.05,0.10,0.20,0.25\}$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.87\linewidth]{latency.pdf}
+\caption{Search latency in the sealed run. The structural lifetime arm was
+allocated an additional 0.03037 seconds per root.}
+\end{figure}
+
+\section{Independent model and calibration checks}
+The two no-Transformer fine-tunes used 288 archived training labels and
+256 archived development labels, with 72 optimizer steps per model.
+Their archived-label development MAEs were 0.18888 for the conditioned
+variant and 0.20935 for the masked variant. The independent transfer
+evaluation reversed their ranking. The checkpoint freeze preceded that
+evaluation.
+
+Quito and Lima each contributed 23 pinned native gate profiles. The replay
+conditions were stationary, gradual drift, and abrupt drift. Both
+simulator implementations consumed the same calibration-derived schedules
+and readout parameters. Agreement verifies the tested implementations
+under these assumptions.
+\end{document}

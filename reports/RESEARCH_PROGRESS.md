@@ -1,5 +1,15 @@
 # Research progress
 
+## Bounded continuation
+
+| Gate | Status | Evidence |
+|---|---|---|
+| Sealed same-initializer search | COMPLETE | Six fresh roots, paired difference −0.011098, 95% interval [−0.039779, 0] |
+| Practical superiority | FAILED | Guided search retained all six reference outputs |
+| Calibrated replay and native dynamic fixtures | COMPLETE within registered scope | Quito and Lima simulator agreement, four exact native translation checks |
+| Realized lifetime compute and wide tail precision | PARTIAL | Incremental budget matched at 100 uses, all four tail gates unmet |
+| Original broad publication and integration gates | PARTIAL | [Continuation matrix](../docs/continuation_matrix.md) |
+
 ## Final advanced validation
 
 | Gate | Status | Evidence |

@@ -26,3 +26,8 @@ V3-FINAL-CALIBRATION,2,COMPLETE,,284843de,1075dd1,0,artifacts/final_calibration/
 V3-FINAL-DEVICE-TRANSFER,4,COMPLETE,configs/final_compiler.json,932671801,87c7079,0,artifacts/final_conditioning/results.json,"Frozen checkpoints and reused sealed labels only"
 V3-FINAL-NOISE-ABLATION,6,COMPLETE,,87168421,87c7079,96,artifacts/final_noise_controls/results.json,"Paired ablations; 16 process channel basis evolutions counted separately"
 
+V3-CONTINUATION-QSGT,V3 bounded continuation,COMPLETE,configs/continuation_training.json,397,ce27cb223ef5d159fe3598124d2b6fc9b6d92b9f,0,artifacts/continuation_qsgt/results.json,"Two CPU fine-tunes with existing labels"
+V3-CONTINUATION-SEALED,V3 bounded continuation,COMPLETE,configs/continuation_compiler.json,717001,bdc04e4f205d59afe2427bf17cb2f3c5372d97e2,558,artifacts/continuation_compiler/results.json,"448 held-out plus 110 completed online atoms, out of 116 posted online starts; superiority unmet"
+V3-CONTINUATION-WIDE,V3 bounded continuation,PARTIAL,configs/continuation_wide.json,7201940,8201f9f6cb4d743fe36b1201cedb3581a9326709,24540,artifacts/continuation_wide/results.json,"Admitted trajectory draws; all CVaR estimates withheld"
+V3-CONTINUATION-FACTORIAL,V3 bounded continuation,COMPLETE,configs/continuation_controls.json,927960,8201f9f6cb4d743fe36b1201cedb3581a9326709,768,artifacts/continuation_controls/results.json,"Completed exact evolutions; ten Holm-controlled contrasts"
+V3-CONTINUATION-CALIBRATION,V3 bounded continuation,COMPLETE,scripts/run_continuation_calibration.py,,8201f9f6cb4d743fe36b1201cedb3581a9326709,,artifacts/continuation_calibration/results.json,"Quito and Lima, three conditions per fixture, evaluated with two simulator implementations"

@@ -1,0 +1,108 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{measured}
+\title{Deadline-aware quantum circuit rewriting with a validated reference fallback}
+\author{Q-CASCADE Research Project}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether a topology-conditioned graph neural surrogate improves
+deadline-constrained quantum circuit rewriting. Two search arms share a
+Qiskit Level 3 initializer, semantically equivalent proposals, and a
+0.72-second online allowance. Across \NumberRoots{} independent synthetic
+circuit roots, neural ordering changed no output. Structural ordering changed
+two. The paired difference in worst-scenario lower-10\% conditional value at
+risk (CVaR) was \DeltaEffect{} with a 95\% family-bootstrap interval of
+\EffectInterval. The registered superiority criterion was unmet. We also
+measure first-inference cost, transfer to unseen topology configurations,
+calibrated simulator agreement, and wide-circuit tail precision under fixed
+resource limits.
+\end{abstract}
+
+\section{Motivation and method}
+The archived compiler evaluated the original routed circuit first and ran
+synchronous scoring blocks. Five of seven cases exceeded their allowance,
+and all seven returned the initial routed circuit. The archive holds
+aggregate elapsed times and counts; candidate timestamps are unavailable.
+
+Here, the incumbent starts at a directed native route of the Level 3
+initializer. Both arms verify the same finite proposal set, including
+alternative routes and local rewrites. Structural costs or learned scores
+determine proposal order. The worker estimates the cost of a paired bundle
+from reference timings per physical tick. Admission requires a complete
+validation score received before the parent deadline and an improvement
+over the incumbent above the frozen margin. A watchdog terminates remaining
+work and returns the last admitted output.
+
+Let $F(c,s,h)$ denote fidelity given circuit $c$, scenario $s$, and noise
+history $h$. The held-out endpoint is
+$\min_s\operatorname{CVaR}^{\mathrm{lower}}_{0.10}[F(c,s,H)]$.
+Selection uses separate paired histories. The protocol screened new roots
+against archived unitary identities and froze the checkpoint, primary
+contrast, evaluation fields and meaningful gain of $0.01$ before scoring.
+We jointly resample families and paired roots within family.
+
+\section{Sealed comparison}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Arm & Worst-scenario CVaR & Changed & Interruptions\\
+\midrule
+Reference initializer & \GuidedValue & 0 & 0\\
+Structural search & \StructuralValue & 2 & 0\\
+Topology QSGT & \GuidedValue & 0 & 6\\
+Structural, lifetime allocation & \StructuralValue & 2 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rank readiness took 0.585--0.659 seconds. A separate development fixture
+measured 0.559 seconds for the first forward pass and a median of 0.0031
+seconds thereafter. The isolated timing probe did not alter the sealed
+study. The lifetime arm adds the measured incremental training cost divided
+by 100 uses to the common online structural allowance. It matches allocated
+host wall time under that reuse assumption. Realized CPU work, setup costs,
+and historical GPU expenditure are reported separately.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.83\linewidth]{effect.pdf}
+\caption{Sealed candidate ordering comparison. The endpoint is computed from
+independent held-out fields.}
+\end{figure}
+
+\section{Supporting studies and scope}
+Conditioned and topology-masked variants fine-tuned the same archived
+architecture. Their descriptive held-out MAEs were 0.15664 and 0.12407,
+respectively. Two independent Quito and Lima calibration replays agreed
+with Aer density matrices within $3.2\times10^{-14}$ on the tested channels.
+These checks use historical device snapshots and simulator execution.
+Four native translations passed exact outcome-map verification for the
+tested measurement, feedback, reset, and delay circuits.
+
+A four-factor study crossed spatial correlations, temporal correlations,
+the scheduling clock, and paired credit. Four roots supported 768 exact
+evolutions. None of ten prespecified contrasts met the Holm-adjusted
+criterion. At widths 8, 10, 12, and 16, the trajectory study admitted 120,
+120, 89, and 3 complete history triplets. All tail precision gates failed,
+so we report conditional means and dispersion and withhold wide-circuit
+CVaR estimates.
+
+This study establishes an observed latency bottleneck and quantifies
+fallback behavior on six synthetic roots. It leaves broader external
+generalization, fully matched realized lifetime cost, and wide-circuit
+tail precision open. Prior locked evidence is retained.
+
+\section*{Data and references}
+\noindent
+Frozen protocols, candidate traces, checkpoint hashes, raw outcomes and analysis
+scripts are available in the
+\href{https://github.com/namgaydw-tech/Q-CASCADE}{Q-CASCADE repository}.
+For CVaR formulation, see Rockafellar and Uryasev,
+\href{https://doi.org/10.21314/JOR.2000.038}{Optimization of Conditional
+Value-at-Risk}. For calibration provenance, see IBM's
+\href{https://qiskit.github.io/qiskit-ibm-runtime/apidocs/fake_provider.html}
+{Qiskit Runtime fake provider documentation}.
+\end{document}

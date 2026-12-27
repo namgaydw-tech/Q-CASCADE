@@ -58,5 +58,7 @@
 /manuscript/final_validation/release_SHA256SUMS.txt -text
 /configs/continuation*.json text eol=lf
 /artifacts/continuation_*/** -text
+/manuscript/continuation/evidence.json -text
+/manuscript/continuation/release_SHA256SUMS.txt -text
 /configs/pilot_noise.json text eol=lf
 /configs/quantum_pilot.json text eol=lf

@@ -1,0 +1,474 @@
+{
+  "snapshot": "2021-03-15T00:36:03-04:00",
+  "revision": "284843de7c0edd6b45b7d5a2b8ee4ccee85db246",
+  "sources": [
+    "https://raw.githubusercontent.com/Qiskit/qiskit-ibm-runtime/284843de7c0edd6b45b7d5a2b8ee4ccee85db246/qiskit_ibm_runtime/fake_provider/backends/lima/props_lima.json",
+    "https://raw.githubusercontent.com/Qiskit/qiskit-ibm-runtime/284843de7c0edd6b45b7d5a2b8ee4ccee85db246/qiskit_ibm_runtime/fake_provider/backends/lima/conf_lima.json"
+  ],
+  "source_sha256": [
+    "e1ee11907e8d1f907c0f8e2c8de001094cb258f7e3fa7d909127eff5f791bd2b",
+    "3318b0befae2779ec367f7cd07f02e7ebca20b54b15dc64c7c255349a31291d7"
+  ],
+  "source_commit": "8201f9f6cb4d743fe36b1201cedb3581a9326709",
+  "rows": [
+    {
+      "condition": "constant",
+      "max_density_error": 1.709743457922741e-14,
+      "max_readout_error": 1.6153745008296028e-14,
+      "fidelity": 0.9786635386735953,
+      "readout": [
+        0.015388813904979584,
+        0.014215863545954544,
+        0.23696320283146244,
+        0.2189016371024137,
+        0.23855181649647061,
+        0.2203691650891994,
+        0.006282250121130986,
+        0.005803410908403793,
+        0.0003913480156311461,
+        0.0003615190893556939,
+        0.006026135592924803,
+        0.005566817678568356,
+        0.006066535120090722,
+        0.005604137914491535,
+        0.00015976189807634172,
+        0.00014758469086178637,
+        0.00030124921184299347,
+        0.00027828770399911015,
+        0.0046387576410726735,
+        0.004285187023212013,
+        0.004669856114123405,
+        0.004313915140408471,
+        0.00012298042651479906,
+        0.00011360673882682792,
+        7.660972573529776e-06,
+        7.077045794891234e-06,
+        0.0001179667652774839,
+        0.00010897522372401348,
+        0.00011875762062167806,
+        0.00010970579930489138,
+        3.127475981918598e-06,
+        2.889096721601038e-06
+      ],
+      "tvd": 0.08521417848046162,
+      "trace_error": 1.5543122344846726e-14
+    },
+    {
+      "condition": "gradual",
+      "max_density_error": 9.406952285570971e-15,
+      "max_readout_error": 8.743006318923108e-15,
+      "fidelity": 0.9708590253346434,
+      "readout": [
+        0.01611213198463541,
+        0.01477304551973216,
+        0.2367882442479964,
+        0.2171086678131047,
+        0.23912897825419668,
+        0.21925486237358582,
+        0.006943660251323738,
+        0.006366569555424458,
+        0.0004097424868939275,
+        0.00037568860632624854,
+        0.006021686277020418,
+        0.00552122124873359,
+        0.006081212736571039,
+        0.005575800437720394,
+        0.00017658200803202285,
+        0.0001619061987023447,
+        0.00031540878273348267,
+        0.000289195018330809,
+        0.0046353326769591465,
+        0.0042500881137965026,
+        0.004681154549837455,
+        0.0042921017104127724,
+        0.00013592809627387413,
+        0.0001246310516559437,
+        8.021060102328106e-06,
+        7.354426224983657e-06,
+        0.0001178796661080669,
+        0.00010808263455922198,
+        0.00011904494753483272,
+        0.00010915106892764229,
+        3.4567440397785872e-06,
+        3.16945250314541e-06
+      ],
+      "tvd": 0.08771924731111594,
+      "trace_error": 5.55122695681809e-16
+    },
+    {
+      "condition": "abrupt",
+      "max_density_error": 1.3766765505351941e-14,
+      "max_readout_error": 1.2934098236883074e-14,
+      "fidelity": 0.970859025334645,
+      "readout": [
+        0.016112131984635434,
+        0.01477304551973218,
+        0.23678824424799677,
+        0.217108667813105,
+        0.23912897825419702,
+        0.21925486237358616,
+        0.006943660251323747,
+        0.006366569555424467,
+        0.0004097424868939281,
+        0.000375688606326249,
+        0.006021686277020427,
+        0.005521221248733598,
+        0.006081212736571048,
+        0.005575800437720403,
+        0.00017658200803202312,
+        0.0001619061987023449,
+        0.00031540878273348316,
+        0.0002891950183308094,
+        0.0046353326769591535,
+        0.004250088113796509,
+        0.004681154549837462,
+        0.004292101710412779,
+        0.00013592809627387432,
+        0.00012463105165594387,
+        8.021060102328118e-06,
+        7.3544262249836675e-06,
+        0.00011787966610806706,
+        0.00010808263455922213,
+        0.00011904494753483291,
+        0.00010915106892764246,
+        3.4567440397785927e-06,
+        3.1694525031454136e-06
+      ],
+      "tvd": 0.08771924731111534,
+      "trace_error": 8.881849858355566e-16
+    }
+  ],
+  "thermal": [
+    [
+      59698.64328663569,
+      93555.84184359311
+    ],
+    [
+      83059.972303174,
+      115530.74510239036
+    ],
+    [
+      103776.94598809796,
+      94771.69960638748
+    ],
+    [
+      43584.47375590962,
+      46459.33441447346
+    ],
+    [
+      17543.975812787365,
+      16441.110002077734
+    ]
+  ],
+  "readout": [
+    [
+      0.011800000000000033,
+      0.0404
+    ],
+    [
+      0.0112,
+      0.028800000000000048
+    ],
+    [
+      0.007199999999999984,
+      0.026
+    ],
+    [
+      0.0248,
+      0.07820000000000005
+    ],
+    [
+      0.0192,
+      0.0958
+    ]
+  ],
+  "gate_profiles": [
+    {
+      "gate": "rz",
+      "sites": [
+        0
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.9999364568985163,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "rz",
+      "sites": [
+        1
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.9999510842853331,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "rz",
+      "sites": [
+        2
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.9999487702995228,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "rz",
+      "sites": [
+        3
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.9998900248574092,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "rz",
+      "sites": [
+        4
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.9997023455305071,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        0
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9997458784911948,
+      "reported_fidelity": 0.9998080448960965,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        1
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9998043666154475,
+      "reported_fidelity": 0.9996693531833611,
+      "joint_depolarization": 0.0002701325580658812,
+      "clipped": false
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        2
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9997951127455947,
+      "reported_fidelity": 0.999819227363884,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        3
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9995602446770006,
+      "reported_fidelity": 0.9996074636585396,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        4
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9988104458506664,
+      "reported_fidelity": 0.9993210468120582,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "x",
+      "sites": [
+        0
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9997458784911948,
+      "reported_fidelity": 0.9998080448960965,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "x",
+      "sites": [
+        1
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9998043666154475,
+      "reported_fidelity": 0.9996693531833611,
+      "joint_depolarization": 0.0002701325580658812,
+      "clipped": false
+    },
+    {
+      "gate": "x",
+      "sites": [
+        2
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9997951127455947,
+      "reported_fidelity": 0.999819227363884,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "x",
+      "sites": [
+        3
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9995602446770006,
+      "reported_fidelity": 0.9996074636585396,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "x",
+      "sites": [
+        4
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9988104458506664,
+      "reported_fidelity": 0.9993210468120582,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        4,
+        3
+      ],
+      "reported_duration_ns": 483.55555555555554,
+      "used_ticks": 48,
+      "thermal_fidelity": 0.9769242713698819,
+      "reported_fidelity": 0.979565069879865,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        3,
+        4
+      ],
+      "reported_duration_ns": 519.1111111111111,
+      "used_ticks": 52,
+      "thermal_fidelity": 0.9750377757374459,
+      "reported_fidelity": 0.979565069879865,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        0,
+        1
+      ],
+      "reported_duration_ns": 305.77777777777777,
+      "used_ticks": 31,
+      "thermal_fidelity": 0.9958293558838112,
+      "reported_fidelity": 0.9916603251307634,
+      "joint_depolarization": 0.00558979171329001,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        1,
+        0
+      ],
+      "reported_duration_ns": 341.3333333333333,
+      "used_ticks": 34,
+      "thermal_fidelity": 0.9954271292933032,
+      "reported_fidelity": 0.9916603251307634,
+      "joint_depolarization": 0.005053215820184756,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        3,
+        1
+      ],
+      "reported_duration_ns": 462.2222222222222,
+      "used_ticks": 46,
+      "thermal_fidelity": 0.9912856330006588,
+      "reported_fidelity": 0.990200224060266,
+      "joint_depolarization": 0.0014642249789721866,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        1,
+        3
+      ],
+      "reported_duration_ns": 497.77777777777777,
+      "used_ticks": 50,
+      "thermal_fidelity": 0.9905332425302411,
+      "reported_fidelity": 0.990200224060266,
+      "joint_depolarization": 0.00044970090584628034,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        2,
+        1
+      ],
+      "reported_duration_ns": 298.66666666666663,
+      "used_ticks": 30,
+      "thermal_fidelity": 0.9964041168850842,
+      "reported_fidelity": 0.9940381716918364,
+      "joint_depolarization": 0.003169791189150289,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        1,
+        2
+      ],
+      "reported_duration_ns": 334.22222222222223,
+      "used_ticks": 33,
+      "thermal_fidelity": 0.9960455752404578,
+      "reported_fidelity": 0.9940381716918364,
+      "joint_depolarization": 0.002690725091391881,
+      "clipped": false
+    }
+  ],
+  "tick_ns": 10,
+  "ticks": 74,
+  "scope": "historical calibration-informed simulation with synthetic drift controls"
+}
