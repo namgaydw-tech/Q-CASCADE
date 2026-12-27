@@ -20,7 +20,7 @@ from run_v4_wide import precision
 
 
 PARENT = '479cd67a43d0bffe6616f6ce1d1d859539fcda95'
-STUDIES = ('serving','rankers','topology','compiler','calibration','wide')
+STUDIES = ('serving','rankers','topology','compiler','calibration','wide','budget_development')
 
 
 def manifested(name):
@@ -163,6 +163,20 @@ def audit():
         verify_rankers(name,data[name],configs[name])
     verify_compiler(data['compiler'],configs['compiler'])
     verify_wide(data['wide'],configs['wide'])
+    development = data['budget_development']
+    cfg_dev = configs['budget_development']
+    assert development['seal_sha256']==data['compiler']['seal_sha256']
+    assert all(development['resources'][f'fixed-calls/{arm}']['call_cap']==cfg_dev['fixed_call_cap']
+               for arm in cfg_dev['methods'])
+    for row in development['rows']:
+        for arm,trace in row['traces'].items():
+            contract = development['resources'][arm]
+            assert sum(e['event']=='started_atom' for e in trace['events'])<=contract['call_cap']
+            assert all(e['elapsed']<=contract['max_wall'] for e in trace['events'])
+            admitted = [e['value'] for e in trace['events'] if e['event']=='selected']
+            assert (admitted[-1] if admitted else 0)==trace['selected']
+            assert np.isclose(row['outcomes'][arm]['cvar'],
+                              min(lower_cvar(x,configs['compiler']['alpha']) for x in row['outcomes'][arm]['samples']))
     cal = data['calibration']
     assert all(row['max_density_error']<1e-10 and row['max_readout_error']<1e-10
                for profile in cal['devices'].values() for row in profile['rows'])

@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
+from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
 from audit_v4 import ROOT, audit
@@ -101,13 +102,27 @@ def collect(data,configs):
                  observed_request_cpu_projection=n*s['request_cpu']) for n in uses]
     ranks = {name:ranking_summary(data[name]) for name in ('rankers','topology')}
     cases = data['compiler']['rows']
+    dev = data['budget_development']
+    contracts = {}
+    for label,resources in dev['resources'].items():
+        traces = [r['traces'][label] for r in dev['rows']]
+        contracts[label] = resources | dict(roots=len(traces),
+             proposals=sum(len(r['candidates'])-1 for r in dev['rows']),
+             exact=sum(e['event']=='atom' for r in traces for e in r['events']),
+             candidates=sum(e['event']=='complete_candidate' for r in traces for e in r['events']),
+             selected=sum(r['selected']!=0 for r in traces),
+             wall=float(np.mean([r['elapsed'] for r in traces])))
     return dict(serving=serving,compiler=compiled,compiler_statistics=data['compiler']['statistics'],
                 roots=len(cases),families=len({r['family'] for r in cases}),
                 compiler_heldout_exact=sum(r['eval_exact'] for r in cases),
                 compiler_online_exact=sum(r['events'].get('atom',0) for r in compiled.values()),
                 compiler_started_exact=sum(r['events'].get('started_atom',0) for r in compiled.values()),
                 compiler_setup=data['compiler']['setup_times'],projections=projections,inherited=inherited,
+                development_contracts=contracts,
                 wide=widths,admitted_draws=sum(r['histories']*r['draws']*3 for r in widths),
+                convergence={r['width']:[float(np.mean(np.asarray(e['value'][2])-e['value'][1]))
+                             for e in r['receipt']['events'] if e['event']=='history']
+                             for r in data['wide']['rows']},
                 checks=data['wide']['simulator_checks'],ranks=ranks,
                 samples={name:{split:dict(roots=len({r['root'] for r in data[name][split]}),
                                                labels=sum(r['labels'] for r in data[name][split]))
@@ -126,9 +141,30 @@ def art(summary):
         def save(fig,name):
             fig.tight_layout()
             fig.savefig(FIG/f'{name}.pdf',bbox_inches='tight')
-            fig.savefig(FIG/f'{name}.svg',bbox_inches='tight',metadata={'Date':None})
+            svg = FIG/f'{name}.svg'
+            fig.savefig(svg,bbox_inches='tight',metadata={'Date':None})
+            svg.write_text(''.join(line.rstrip()+'\n' for line in svg.read_text(encoding='utf-8').splitlines()),
+                           encoding='utf-8',newline='\n')
             atlas.savefig(fig,bbox_inches='tight')
             plt.close(fig)
+
+        fig,ax = plt.subplots(figsize=(7.5,2.2))
+        ax.set(xlim=(0,10),ylim=(0,3))
+        ax.axis('off')
+        blocks = [(0.1,1.1,1.7,'Qiskit Level 3\nverified reference'),
+                  (2.1,1.1,1.7,'Verified native\nproposal pool'),
+                  (4.1,1.1,1.7,'Structural or\nresident QSGT rank'),
+                  (6.1,1.1,1.7,'Paired exact\nscoring bundle'),
+                  (8.1,1.1,1.7,'Parent admission\nand fallback')]
+        for x,y,w,label in blocks:
+            ax.add_patch(FancyBboxPatch((x,y),w,.78,boxstyle='round,pad=.05',
+                                        facecolor='#e8f1f5',edgecolor='#246582'))
+            ax.text(x+w/2,y+.39,label,ha='center',va='center')
+        for x in (1.85,3.85,5.85,7.85):
+            ax.annotate('',(x+.23,1.5),(x,1.5),arrowprops={'arrowstyle':'->','color':'#246582'})
+        ax.text(8.95,.59,'Independent held-out fields',ha='center',va='center',color='#635e58')
+        ax.annotate('',(8.95,.78),(8.95,1.06),arrowprops={'arrowstyle':'->','color':'#635e58'})
+        save(fig,'architecture')
 
         s = summary['serving']
         labels = [key.replace('_',' ') for key in s]
@@ -193,6 +229,26 @@ def art(summary):
         axs[1].legend(fontsize=7)
         save(fig,'wide')
 
+        fig,ax = plt.subplots(figsize=(6.4,3.4))
+        for width,observations in summary['convergence'].items():
+            if observations:
+                count = np.arange(1,len(observations)+1)
+                ax.plot(count,np.cumsum(observations)/count,label=f'{width} qubits')
+        ax.axhline(0,color='#777777',lw=.7)
+        ax.set(xscale='log',xlabel='Completed outer fields',ylabel='Cumulative conditional mean difference')
+        ax.legend(fontsize=7,ncol=2)
+        save(fig,'convergence')
+
+        fig,ax = plt.subplots(figsize=(6.4,3.4))
+        for row in summary['wide']:
+            widths = dict((float(a),m['half_width']) for a,m in row['tail'].items() if m['half_width'] is not None)
+            if widths:
+                ax.plot(list(widths),list(widths.values()),marker='o',ms=3,label=f"{row['width']} qubits")
+        ax.axhline(.04,c='#bc5934',ls='--',lw=1,label='Half-width gate')
+        ax.set(xlabel='Tail mass',ylabel='Simultaneous bootstrap half-width')
+        ax.legend(fontsize=7,ncol=2)
+        save(fig,'tail_precision')
+
         fig,ax = plt.subplots(figsize=(6.4,3))
         topology = summary['ranks']['topology']
         ax.barh([n.replace('_',' ') for n in topology],[r['mae'] for r in topology.values()],color='#246582')
@@ -235,7 +291,8 @@ def papers(summary):
                           for name,r in summary['ranks']['topology'].items()],
     }
     for name,entries in tables.items():
-        (PAPER/f'{name}.tex').write_text('\n'.join(row+row_end for row in entries)+'\n',encoding='ascii',newline='\n')
+        (PAPER/f'{name}.tex').write_text('\n'.join(row+row_end for row in entries)+'\n\\bottomrule\n',
+                                        encoding='ascii',newline='\n')
 
 
 def report(summary):
@@ -266,6 +323,12 @@ def report(summary):
     lines += ['',f"Held-out exact evolutions: {summary['compiler_heldout_exact']}. Completed online atoms: "
               f"{summary['compiler_online_exact']} out of {summary['compiler_started_exact']} received start events.",
               '', 'Prespecified secondary Holm p-values: '+', '.join(f"{k} = {p:.4f}" for k,p in stats['secondary_holm'].items())+'.',
+              '', '## Separate development budget sensitivity', '',
+              '| Contract / arm | Mean actual wall s | Exact atoms | Completed candidates | Admitted |',
+              '|---|---:|---:|---:|---:|']
+    for name,r in summary['development_contracts'].items():
+        lines.append(f"| {name} | {r['wall']:.3f} | {r['exact']} | {r['candidates']} | {r['selected']} |")
+    lines += ['', 'The fixed-call contract is a common cap. A method may use fewer calls. The development roots are separate from the sealed cohort.',
               '', '## Lightweight rankers and topology', '',
               '| Study | Model | CVaR MAE | CVaR RMSE | Spearman | Kendall | Top-1 recall | Regret |',
               '|---|---|---:|---:|---:|---:|---:|---:|']
@@ -292,6 +355,42 @@ def report(summary):
               f"from {min(summary['power']['normal_approximation_roots'])} to {max(summary['power']['normal_approximation_roots'])} roots.",
               '', '[Acceptance matrix](../../../docs/V4_ACCEPTANCE_MATRIX.md) · [Audit and reproduction](../../../docs/v4/reproduce.md)']
     (REPORT/'V4_COMPUTATIONAL_VALIDATION.md').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
+    phases = {
+        '01':('Repository audit','COMPLETE WITHIN TESTED SCOPE',
+              'Read-only SHA-256 checks covered historical manifests. The charter, master protocol, risk register and resource budget are versioned.'),
+        '02':('Persistent inference and admission','COMPLETE WITHIN TESTED SCOPE',
+              f"Median online CPU request: {q['cold_cpu']['online_quantiles'][0]:.4f} s cold, "
+              f"{q['prewarm_cpu']['online_quantiles'][0]:.4f} s prewarmed and {q['batch_cache_cpu']['online_quantiles'][0]:.4f} s repeated batched/cache. Fixed and adaptive admission were exercised under the sealed cap."),
+        '03':('Compact ranking','COMPLETE WITHIN TESTED SCOPE',
+              'Matched archived-label runs cover MLP regression and paired ranking, GNN, SAGE and GAT. Boosted, structural and hybrid controls share the held-family evaluation. Uncertainty-aware optimization remains open.'),
+        '04':('Data and device-topology transfer','PARTIAL',
+              f"The compact rank study used {summary['samples']['rankers']['train']['roots']} training and "
+              f"{summary['samples']['rankers']['heldout']['roots']} held-family roots. Synthetic topology transfer used a separate archive. Broader candidate labels and calibration-conditioned model transfer remain open."),
+        '05':('Lifetime resource accounting','PARTIAL',
+              'Wall cap and common-call-cap controls were exercised. Serving costs are projected for five deployment scales. Actual all-in CPU/GPU matching and energy estimates remain open.'),
+        '06':('Simulation and wide-tail precision','PARTIAL',
+              f"The fixed-quota run admitted {summary['admitted_draws']:,} inner draws. Tail estimates are released only when all predeclared gates pass. Exact and ideal MPS comparison scopes differ."),
+        '07':('Calibrated and dynamic circuits','PARTIAL',
+              f"Historical device replay reached a largest Aer density discrepancy of {max(summary['calibration'].values()):.3g}. Static-loop instrument checks passed. Conditional idle modelling and a powered factorial remain open."),
+        '08':('Sealed comparison','COMPLETE WITHIN TESTED SCOPE',
+              f"The registered study used {summary['roots']} roots. Paired CVaR effect {stats['effect']:+.6f}. "
+              f"The practical criterion was {'met' if stats['passes'] else 'unmet'}. Matched robust RL remains open."),
+        '09':('Ablations and inference','PARTIAL',
+              'Serving modes, topology features, fixed/adaptive admission and learned/structural controls ran. Counterfactual, uncertainty, correlated-noise and clock ablations are not all newly sealed.'),
+        '10':('Reproducibility audit','COMPLETE WITHIN TESTED SCOPE',
+              'All measured phase reports are generated from checked V4 records. A separate test record reports the software suite.'),
+        '11':('Scientific figures','COMPLETE WITHIN TESTED SCOPE',
+              'The vector atlas includes serving, throughput, amortization, fidelity, effect, compute frontier, topology, trajectory diagnostics and the workflow.'),
+        '12':('VIT submission','BLOCKED',
+              'The research draft and supplement use a standard conference format. Official applicability and submission policies remain unresolved.'),
+        '13':('Research archive','COMPLETE WITHIN TESTED SCOPE',
+              'The bounded archive includes raw artifacts, manifests, methods, phase reports, the research draft and checksums. The acceptance matrix records broader unfinished work.'),
+    }
+    for number,(title,status,description) in phases.items():
+        (REPORT/f'PHASE_{number}_REPORT.md').write_text(
+            f'# V4 phase {number} · {title}\n\n**{status}**\n\n{description}\n\n'
+            '[Measured results](V4_COMPUTATIONAL_VALIDATION.md) · [Acceptance criteria](../../../docs/V4_ACCEPTANCE_MATRIX.md)\n',
+            encoding='utf-8',newline='\n')
 
 
 if __name__=='__main__':

@@ -1,0 +1,81 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{measured}
+\title{Supplement to Q-CASCADE V4 computational validation}
+\date{}
+\begin{document}
+\maketitle
+\section{Serving and deployment costs}
+The serving benchmark distinguishes startup, warm-up, graph preparation,
+tensor assembly, transfer, forward, sort, IPC and shutdown. Cold startup
+includes process creation and checkpoint loading. The online percentiles
+exclude startup and shutdown. The small cold sample makes high
+percentiles descriptive.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Mode & Setup s & p50 s & p90 s & p95 s & p99 s\\
+\midrule
+\input{serving_rows}
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=.78\linewidth]{amortization.pdf}
+\end{center}
+For $N$ requests we separate $C_{\rm data}+C_{\rm training}
++C_{\rm startup}+N C_{\rm online}$. CPU and GPU budgets are separate.
+The curves project serving wall time using the measured request and
+startup costs. Historical data and training costs appear separately in
+the evidence ledger.
+
+\section{Candidate ranking and topology}
+The dense attention implementation requires quadratic storage in the
+number of gate nodes. The GNN and GraphSAGE pilot also represents
+adjacency densely, although their neighborhood operations permit sparse
+implementation. The synthetic topology split trains on line and ring
+fixtures and evaluates on disjoint grid families. All variants share the
+same registered seeds and update count.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Conditioning & MAE & Ranking regret\\
+\midrule
+\input{topology_rows}
+\end{tabular}
+\end{center}
+
+\section{Trajectory precision}
+For a reference and candidate matched by field, the conditional variance
+of the paired difference is $V_1+V_2-2\operatorname{Cov}(F_1,F_2)$.
+Common random numbers affect covariance while leaving the marginal
+estimands unchanged. The inner draws are nested within independent
+outer histories. The protocol requires effective tail size, simultaneous
+interval precision and agreement between two halves of the inner draws.
+The fixed-sample rule applies once per width.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Width & Histories & Wall (s) & Accepted tail levels\\
+\midrule
+\input{width_rows}
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=.80\linewidth]{wide.pdf}
+\end{center}
+The archive includes \DrawCount{} draws from completed trajectory
+triplets. Separate checks record Monte Carlo error against exact small
+reference evolutions. The matrix-product-state comparison is an ideal
+circuit check, with no extension to the noisy correlated model.
+
+\section{Calibration and dynamic semantics}
+The largest Athens and Belem snapshot-informed density discrepancy
+against independent Aer evaluation was \DensityDiscrepancy. The
+largest Choi entry difference in the dynamic tests was
+\DynamicDiscrepancy. A statically indexed loop is independently compared
+to its explicit expansion. The timing contract serializes successive
+iterations and verifies native decomposition with quantum instruments.
+General dynamic routing and noisy conditional idles remain unresolved.
+\end{document}

@@ -1,0 +1,95 @@
+{
+  "receipts": [
+    {
+      "elapsed": 0.005470299998705741,
+      "killed": false,
+      "events": [
+        {
+          "event": "order",
+          "value": [],
+          "elapsed": 0.005244899999524932
+        },
+        {
+          "event": "worker_rss",
+          "value": 301305856,
+          "elapsed": 0.005308099996909732
+        }
+      ],
+      "selected": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "elapsed": 0.7233573000012257,
+      "killed": true,
+      "events": [],
+      "selected": 0,
+      "cpu_seconds": 0.59375
+    },
+    {
+      "elapsed": 0.011984599997958867,
+      "killed": false,
+      "events": [
+        {
+          "event": "order",
+          "value": [],
+          "elapsed": 0.011781199998949887
+        },
+        {
+          "event": "worker_rss",
+          "value": 301289472,
+          "elapsed": 0.011869300000398653
+        }
+      ],
+      "selected": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "elapsed": 0.7319513000002189,
+      "killed": true,
+      "events": [],
+      "selected": 0,
+      "cpu_seconds": 0.625
+    },
+    {
+      "elapsed": 0.7331238000006124,
+      "killed": true,
+      "events": [],
+      "selected": 0,
+      "cpu_seconds": 0.671875
+    },
+    {
+      "elapsed": 0.7230802000012773,
+      "killed": true,
+      "events": [],
+      "selected": 0,
+      "cpu_seconds": 0.640625
+    },
+    {
+      "elapsed": 0.003948300000047311,
+      "killed": false,
+      "events": [
+        {
+          "event": "order",
+          "value": [],
+          "elapsed": 0.003762500000448199
+        },
+        {
+          "event": "worker_rss",
+          "value": 300642304,
+          "elapsed": 0.0039313999986916315
+        }
+      ],
+      "selected": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "elapsed": 0.7206872999995539,
+      "killed": true,
+      "events": [],
+      "selected": 0,
+      "cpu_seconds": 0.671875
+    }
+  ],
+  "setup": 57.7363016999916,
+  "cleanup": 1.105522400004702
+}

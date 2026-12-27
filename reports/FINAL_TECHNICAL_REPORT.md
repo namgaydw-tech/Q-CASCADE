@@ -1,5 +1,46 @@
 # Q-CASCADE final technical report
 
+## V4 computational validation
+
+Persistent prewarming reduced median CPU request wall time from 0.8431 s
+cold to 0.0309 s. Batched caching reached 0.0108 s on repeated archived
+inputs. Cold worker initialization alone averaged 7.370 s across six
+processes. The sealed comparison charged online execution and recorded
+process setup separately.
+
+The practical-superiority criterion **FAILED**. Structural and warm
+QSGT returned the same Qiskit Level 3 output on all eight roots across
+four families. Both averaged 0.213898 worst-scenario CVaR at 10%.
+The paired effect and 95% family-bootstrap interval were 0 and [0, 0].
+This interval reflects identical returned circuits on paired fields.
+The sealed study completed 672 held-out exact evolutions and 106 online
+atoms out of 129 recorded starts. On separate development roots the
+0.25–5 s grid and eight-call cap completed 77 online atoms and 96
+held-out evolutions. Neither search changed a development output.
+
+Fifteen compact-ranker and eighteen conditioning checkpoints are
+manifested. The latter used six synthetic training roots and four
+family- and topology-disjoint development roots. Combined conditioning
+lowered mean CVaR MAE from 0.78937 to 0.65056 over three seeds, while
+ranking regret rose from approximately 0.0008 to 0.0013. The V3 checkpoint
+selection remains intact. Athens and Belem replays were simulation
+checks. Bounded dynamic loop translation agreed with exact instruments
+in both tested bases.
+
+The six trajectory widths completed 200, 200, 200, 200, 101 and 4
+outer histories, collectively admitting 139,392 inner draws. All 24
+preregistered width-by-tail precision gates failed, so wide CVaR
+effects are withheld. The software suite passed 82 tests with zero
+failures. Full realized lifetime matching, matched robust RL, broad
+hardware-model transfer and the full module ablations remain PARTIAL.
+VIT submission remains BLOCKED pending the venue and policies listed in
+the [official-source check](../docs/v4/venue.md).
+
+[Measured results](phases/v4/V4_COMPUTATIONAL_VALIDATION.md) ·
+[Acceptance matrix](../docs/V4_ACCEPTANCE_MATRIX.md) ·
+[Research draft](../manuscript/v4/main.pdf) ·
+[Reproduction instructions](../docs/v4/reproduce.md)
+
 ## Bounded continuation
 
 The sealed comparison starts both search arms from the same Qiskit Level 3

@@ -16,3 +16,13 @@ child CPU separately from parent CPU and keep GPU execution separate.
 Registered study configs contain exact counts and seed namespaces. Stop at a
 study's registered cap. Energy and larger workloads require measured
 instrumentation or an explicit unresolved status.
+
+The measured host was Windows 11 build 26320 on an AMD Ryzen 7 7840HS
+with 8 physical and 16 logical cores. The profiling process reported
+16.44 GB of visible RAM and 1.58 GB available at baseline. The installed
+RTX 4050 Laptop GPU reports 6,141 MiB under NVIDIA driver 617.48. V4 used
+Python 3.13.11 and PyTorch 2.16.0+cpu, which reported CUDA unavailable.
+The development reference scorer completed 12 exact fields each at 3
+and 4 qubits, at 17.14 and 8.81 exact evolutions per second respectively.
+These are fixture throughput measurements. The manuscript evidence ledger
+keeps historical GPU and dataset wall costs separate from new CPU work.

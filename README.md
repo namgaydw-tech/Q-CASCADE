@@ -1,5 +1,22 @@
 # Q-CASCADE
 
+## V4 computational validation on `research-v4`
+
+Prewarming the preserved QSGT checkpoint reduced median online CPU request
+latency from **0.8431 s** cold to **0.0309 s**. Batching with feature
+caching reached **0.0108 s** on repeated inputs. In the sealed eight-root
+comparison both guided and structural search returned every shared
+Qiskit Level 3 initializer. Worst-scenario lower-10% CVaR was **0.213898**
+in both arms, and the registered practical-superiority criterion failed.
+A separate development budget grid exercised 0.25–5 s and a common
+call cap. All wide-circuit tail precision gates remained unmet.
+
+[V4 results](reports/phases/v4/V4_COMPUTATIONAL_VALIDATION.md) ·
+[Acceptance matrix](docs/V4_ACCEPTANCE_MATRIX.md) ·
+[Reproduce](docs/v4/reproduce.md) ·
+[Research draft](manuscript/v4/main.pdf) ·
+[Figure atlas](artifacts/v4/figures/v4_atlas.pdf)
+
 ## Bounded deadline-aware continuation
 
 On six fresh synthetic circuits, both searches started from the same

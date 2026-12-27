@@ -98,6 +98,27 @@
     "report": "reports/phases/V3_BOUNDED_CONTINUATION_REPORT.md",
     "requirements": "docs/continuation_matrix.md"
   },
+  "v4_computational_validation": {
+    "status": "COMPLETE_WITHIN_TESTED_SCOPE",
+    "source_branch": "research-v4",
+    "primary_comparison": "COMPLETE",
+    "superiority_criterion": "FAILED",
+    "primary_delta": 0.0,
+    "primary_95_percent_interval": [0.0, 0.0],
+    "roots": 8,
+    "heldout_exact": 672,
+    "online_complete": 106,
+    "online_started": 129,
+    "admitted_wide_draws": 139392,
+    "wide_tail_gates_passed": 0,
+    "wide_tail_gates_total": 24,
+    "software_tests_passed": 82,
+    "software_tests_failed": 0,
+    "lifetime_compute": "PARTIAL",
+    "venue_readiness": "BLOCKED",
+    "evidence": "manuscript/v4/evidence.json",
+    "requirements": "docs/V4_ACCEPTANCE_MATRIX.md"
+  },
   "latest_pilot": {
     "artifact": "artifacts/ood_pilot/results.json",
     "manifest": "artifacts/ood_pilot/SHA256SUMS",

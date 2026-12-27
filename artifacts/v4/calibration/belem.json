@@ -1,0 +1,518 @@
+{
+  "snapshot": "2021-03-15T00:49:04-04:00",
+  "revision": "284843de7c0edd6b45b7d5a2b8ee4ccee85db246",
+  "sources": [
+    "https://raw.githubusercontent.com/Qiskit/qiskit-ibm-runtime/284843de7c0edd6b45b7d5a2b8ee4ccee85db246/qiskit_ibm_runtime/fake_provider/backends/belem/props_belem.json",
+    "https://raw.githubusercontent.com/Qiskit/qiskit-ibm-runtime/284843de7c0edd6b45b7d5a2b8ee4ccee85db246/qiskit_ibm_runtime/fake_provider/backends/belem/conf_belem.json"
+  ],
+  "source_sha256": [
+    "9d57659789cff7aadab4dd870b07efaa9b01dd6602b6e44b663c8e2409e78169",
+    "171ee3f6674b62c25c3f1c9dcc956246df4b1c9df5335d554d142da4a13f1cd6"
+  ],
+  "source_commit": "8f4554764f32d34d47ec6c79834c1d0cf6db21b1",
+  "rows": [
+    {
+      "condition": "constant",
+      "max_density_error": 3.266831268382669e-14,
+      "max_readout_error": 2.919886554764162e-14,
+      "fidelity": 0.9626919369465707,
+      "readout": [
+        0.028237580863236487,
+        0.02549128760593189,
+        0.23627326729146572,
+        0.21329411465135154,
+        0.24388663492461957,
+        0.22016703145418892,
+        0.009197816116265738,
+        0.008303267092949259,
+        0.0002909914374671774,
+        0.0002626905774707065,
+        0.002434822516036523,
+        0.0021980197711090983,
+        0.0025132791232886638,
+        0.002268845949517809,
+        9.478452655678978e-05,
+        8.556609855332638e-05,
+        0.00014189739127254517,
+        0.00012809692264287382,
+        0.0011873028507108831,
+        0.0010718297218660882,
+        0.0012255609795207014,
+        0.0011063669922321052,
+        4.622018148877255e-05,
+        4.172496026607668e-05,
+        1.4622685299858162e-06,
+        1.3200531531191283e-06,
+        1.2235289025309161e-05,
+        1.1045325482960293e-05,
+        1.2629543333108865e-05,
+        1.1401235927225169e-05,
+        4.7630415355170747e-07,
+        4.299803947403335e-07
+      ],
+      "tvd": 0.08637895167837878,
+      "trace_error": 9.325873407481549e-15
+    },
+    {
+      "condition": "gradual",
+      "max_density_error": 1.8096635301390052e-14,
+      "max_readout_error": 1.6958656701149266e-14,
+      "fidelity": 0.9489368845359971,
+      "readout": [
+        0.030039547073943535,
+        0.02685181495628294,
+        0.23520628133973018,
+        0.21024669671428384,
+        0.24392607246137205,
+        0.21804116235916926,
+        0.010845144236338823,
+        0.009694280858880428,
+        0.0003095609013479734,
+        0.00027671096439087293,
+        0.002423827106147957,
+        0.0021666157875183827,
+        0.0025136855315275766,
+        0.0022469386300904494,
+        0.00011176042757188926,
+        9.990065140491046e-05,
+        0.00015095249785901274,
+        0.00013493374349890925,
+        0.0011819411122599506,
+        0.0010565160638908737,
+        0.0012257591580973472,
+        0.0010956842329606497,
+        5.449821224290866e-05,
+        4.871497919035391e-05,
+        1.5555824188340373e-06,
+        1.390507358748105e-06,
+        1.2180035709286218e-05,
+        1.0887516520192878e-05,
+        1.2631585585565711e-05,
+        1.1291148894926881e-05,
+        5.616101888034636e-07,
+        5.020133236427662e-07
+      ],
+      "tvd": 0.0925797871254451,
+      "trace_error": 1.1102287897281855e-15
+    },
+    {
+      "condition": "abrupt",
+      "max_density_error": 1.7930101847696278e-14,
+      "max_readout_error": 1.6653345369377348e-14,
+      "fidelity": 0.9489368845359973,
+      "readout": [
+        0.030039547073943507,
+        0.02685181495628299,
+        0.2352062813397299,
+        0.21024669671428425,
+        0.24392607246137193,
+        0.2180411623591697,
+        0.010845144236338812,
+        0.009694280858880447,
+        0.0003095609013479731,
+        0.0002767109643908734,
+        0.002423827106147954,
+        0.002166615787518387,
+        0.002513685531527575,
+        0.0022469386300904537,
+        0.00011176042757188916,
+        9.990065140491065e-05,
+        0.0001509524978590126,
+        0.0001349337434989095,
+        0.0011819411122599493,
+        0.0010565160638908756,
+        0.0012257591580973463,
+        0.0010956842329606518,
+        5.449821224290861e-05,
+        4.8714979190354005e-05,
+        1.5555824188340358e-06,
+        1.3905073587481076e-06,
+        1.2180035709286202e-05,
+        1.08875165201929e-05,
+        1.2631585585565703e-05,
+        1.1291148894926903e-05,
+        5.616101888034631e-07,
+        5.020133236427671e-07
+      ],
+      "tvd": 0.09257978712544489,
+      "trace_error": 1.5543158683935707e-15
+    }
+  ],
+  "thermal": [
+    [
+      88578.48970762537,
+      106797.94866226273
+    ],
+    [
+      78050.43996837796,
+      63765.78004446572
+    ],
+    [
+      69325.78590725381,
+      38623.766504632775
+    ],
+    [
+      53614.00062698815,
+      56469.814445204654
+    ],
+    [
+      110557.56502325885,
+      131682.0368187947
+    ]
+  ],
+  "readout": [
+    [
+      0.0226,
+      0.06020000000000003
+    ],
+    [
+      0.009000000000000008,
+      0.055
+    ],
+    [
+      0.0104,
+      0.03759999999999997
+    ],
+    [
+      0.0102,
+      0.05779999999999996
+    ],
+    [
+      0.005,
+      0.03620000000000001
+    ]
+  ],
+  "gate_profiles": [
+    {
+      "gate": "rz",
+      "sites": [
+        0
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.9999499752332284,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "rz",
+      "sites": [
+        1
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.9999263771118342,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "rz",
+      "sites": [
+        2
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.9998896691782991,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "rz",
+      "sites": [
+        3
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.999909893131132,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "rz",
+      "sites": [
+        4
+      ],
+      "reported_duration_ns": 0,
+      "used_ticks": 1,
+      "thermal_fidelity": 0.999959613039297,
+      "reported_fidelity": 1,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        0
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9997999312078211,
+      "reported_fidelity": 0.9997692161233417,
+      "joint_depolarization": 6.145475931770554e-05,
+      "clipped": false
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        1
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9997055740337836,
+      "reported_fidelity": 0.999588911581475,
+      "joint_depolarization": 0.0002334623793903926,
+      "clipped": false
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        2
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9995588315240517,
+      "reported_fidelity": 0.9997030324961033,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        3
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.999639670003071,
+      "reported_fidelity": 0.9993269631567067,
+      "joint_depolarization": 0.0006258647283999405,
+      "clipped": false
+    },
+    {
+      "gate": "sx",
+      "sites": [
+        4
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.999838471869729,
+      "reported_fidelity": 0.9996688694441948,
+      "joint_depolarization": 0.0003393144687318361,
+      "clipped": false
+    },
+    {
+      "gate": "x",
+      "sites": [
+        0
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9997999312078211,
+      "reported_fidelity": 0.9997692161233417,
+      "joint_depolarization": 6.145475931770554e-05,
+      "clipped": false
+    },
+    {
+      "gate": "x",
+      "sites": [
+        1
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9997055740337836,
+      "reported_fidelity": 0.999588911581475,
+      "joint_depolarization": 0.0002334623793903926,
+      "clipped": false
+    },
+    {
+      "gate": "x",
+      "sites": [
+        2
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.9995588315240517,
+      "reported_fidelity": 0.9997030324961033,
+      "joint_depolarization": 0.0,
+      "clipped": true
+    },
+    {
+      "gate": "x",
+      "sites": [
+        3
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.999639670003071,
+      "reported_fidelity": 0.9993269631567067,
+      "joint_depolarization": 0.0006258647283999405,
+      "clipped": false
+    },
+    {
+      "gate": "x",
+      "sites": [
+        4
+      ],
+      "reported_duration_ns": 35.55555555555556,
+      "used_ticks": 4,
+      "thermal_fidelity": 0.999838471869729,
+      "reported_fidelity": 0.9996688694441948,
+      "joint_depolarization": 0.0003393144687318361,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        4,
+        3
+      ],
+      "reported_duration_ns": 554.6666666666666,
+      "used_ticks": 55,
+      "thermal_fidelity": 0.9914417919653671,
+      "reported_fidelity": 0.9852512424721052,
+      "joint_depolarization": 0.00834933984076134,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        3,
+        4
+      ],
+      "reported_duration_ns": 590.2222222222222,
+      "used_ticks": 59,
+      "thermal_fidelity": 0.9908236493356526,
+      "reported_fidelity": 0.9852512424721052,
+      "joint_depolarization": 0.007521907364248684,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        3,
+        1
+      ],
+      "reported_duration_ns": 398.2222222222222,
+      "used_ticks": 40,
+      "thermal_fidelity": 0.9921853422441451,
+      "reported_fidelity": 0.9860565374302709,
+      "joint_depolarization": 0.008257782072794071,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        1,
+        3
+      ],
+      "reported_duration_ns": 433.77777777777777,
+      "used_ticks": 43,
+      "thermal_fidelity": 0.9916028570342723,
+      "reported_fidelity": 0.9860565374302709,
+      "joint_depolarization": 0.0074788271800645305,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        2,
+        1
+      ],
+      "reported_duration_ns": 412.4444444444444,
+      "used_ticks": 41,
+      "thermal_fidelity": 0.9910099178184334,
+      "reported_fidelity": 0.9893065441055913,
+      "joint_depolarization": 0.0022987191829455344,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        1,
+        2
+      ],
+      "reported_duration_ns": 448,
+      "used_ticks": 45,
+      "thermal_fidelity": 0.9901393701183011,
+      "reported_fidelity": 0.9893065441055913,
+      "joint_depolarization": 0.0011252286344080387,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        1,
+        0
+      ],
+      "reported_duration_ns": 775.1111111111111,
+      "used_ticks": 78,
+      "thermal_fidelity": 0.9885239111692681,
+      "reported_fidelity": 0.9834415144049682,
+      "joint_depolarization": 0.006881831024608513,
+      "clipped": false
+    },
+    {
+      "gate": "cx",
+      "sites": [
+        0,
+        1
+      ],
+      "reported_duration_ns": 810.6666666666666,
+      "used_ticks": 81,
+      "thermal_fidelity": 0.9880864160159545,
+      "reported_fidelity": 0.9834415144049682,
+      "joint_depolarization": 0.0062931677242599356,
+      "clipped": false
+    }
+  ],
+  "tick_ns": 10,
+  "ticks": 136,
+  "scope": "historical calibration-informed simulation with synthetic drift controls",
+  "device": "belem",
+  "arcs": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "native_basis": [
+    "id",
+    "rz",
+    "sx",
+    "x",
+    "cx",
+    "reset"
+  ],
+  "elapsed": 5.802981500000897
+}

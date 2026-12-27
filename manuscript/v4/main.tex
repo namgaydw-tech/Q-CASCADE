@@ -1,0 +1,136 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\input{measured}
+\title{Q-CASCADE: Deadline-Aware Quantum Circuit Rewriting with Persistent Learned Guidance}
+\author{\IEEEauthorblockN{Q-CASCADE Research Project}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test whether eliminating the cold-start bottleneck of a learned
+quantum circuit ranker improves verified rewriting under a fixed online
+deadline. The same frozen QSGT checkpoint took \ColdLatency~s for the
+median cold request, \WarmLatency~s after CPU prewarming, and
+\CacheLatency~s with batching and caching on repeated inputs.
+The independent compiler study shared a Qiskit Level~3 initializer,
+native equivalent proposals, exact scoring and separate test noise.
+Across \RootCount{} synthetic roots, warm guidance minus structural search
+had a worst-scenario lower-tail fidelity difference of \PrimaryDelta{}
+(95\% paired family-bootstrap interval \PrimaryInterval). The registered
+superiority criterion was \Criterion.
+\end{abstract}
+
+\section{Problem formulation}
+Changes to gate order, decomposition and routing affect exposure to
+correlated noise. Quantum compiler comparisons therefore require
+semantic equivalence and an uncertainty model. The earlier Q-CASCADE
+study found that first inference could dominate its 0.72-second search
+window. V4 isolates that overhead and tests whether removing it permits
+better verified circuits.
+
+Let $F(c,s,h)$ denote exact fidelity of candidate $c$ under scenario $s$
+and history $h$. Device-timed scoring includes native gate channels,
+thermal effects and coherent $Z$ and $ZZ$ fields with temporal and
+spatial correlations. Following the CVaR formulation in \cite{cvar},
+we estimate the lower-tail mean by
+\begin{equation}
+\widehat C_\alpha=\frac{\sum_{i=1}^k F_{(i)}+
+(\alpha n-k)F_{(k+1)}}{\alpha n},\quad k=\lfloor\alpha n\rfloor .
+\end{equation}
+The endpoint is the minimum over the declared scenarios at
+$\alpha=0.10$. The two primary arms start from the same verified native
+initializer and proposal space. Selection fields are paired across
+candidates and the final evaluation has independent fields.
+
+\section{QSGT and deadline-aware search}
+QSGT combines gate dependency messages and attention, physical-qubit
+relations, a recurrent noise stream and cross-stream attention. The
+inherited model includes a paired counterfactual head. The compiler uses
+its rank head, preserving the selected checkpoint. Development controls
+use engineered features, light graph attention \cite{gat}, and
+neighbor aggregation inspired by GraphSAGE \cite{sage}.
+
+The worker verifies the checkpoint digest, warms on a development
+fixture, and pads eligible candidates for batched inference.
+The bounded feature cache uses circuit, topology, schedule, noise,
+history, feature-version and checkpoint identities.
+The fixed policy uses a registered per-tick coefficient. The adaptive
+policy updates costs with completed scoring work. The parent only admits
+a complete paired score above the configured margin while the search
+window is open. When work is interrupted it retains the last verified
+incumbent. Process scheduling and cleanup are measured separately.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{architecture.pdf}
+\caption{The parent retains a verified reference while the worker orders
+and scores candidates. Held-out simulation starts after selection.}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Sealed compiler outcomes. Baseline rows have direct compilation
+cost. Search rows share a separately measured initializer.}
+\centering\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Arm & CVaR & Wall s & Changed & Interrupted\\
+\midrule
+\input{compiler_rows}
+\end{tabular}
+\end{table}
+
+\section{Experimental evidence}
+Across \RootCount{} roots and \FamilyCount{} families, the sealed
+evaluation used \HeldExact{} held-out exact evolutions and \OnlineExact{}
+completed online atoms. We jointly resampled families and paired roots
+within families. The practical gain threshold was $+0.01$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{effect.pdf}
+\caption{Primary paired effect and prespecified practical margin.}
+\end{figure}
+
+The supplement describes deployment cost, compact models and topology
+transfer. The wide simulations met \TailPass{} of \TailTotal{}
+width-by-tail precision gates. Exact small-circuit checks and ideal
+matrix-product-state checks answer distinct validation questions.
+Calibration-informed simulator replays used pinned historical IBM
+snapshots \cite{ibm}. Native dynamic translations retained the
+instrument maps including bounded loops.
+
+\section{Limitations and reproducibility}
+This study covers a finite synthetic cohort and selected device
+profiles. It distinguishes recurring cache hits from fresh inputs.
+The zero-width bootstrap interval follows directly from the identical
+selected circuits and shared test histories. It describes the observed
+paired outcomes and provides no evidence for equivalence on a different
+population or under a different deadline.
+We retain conditional means for wide studies and report tail estimates
+only when fixed-sample precision gates pass. Device replays are
+simulation evidence. The archived configuration, fidelity arrays,
+candidate events, checkpoint digests and audit code reproduce the
+reported numerical results.
+
+\section{Discussion}
+Reduced ranking latency opens time for scoring. It does not lower the
+cost of a paired exact reference bundle. In the separate development
+budget grid, longer windows allowed complete candidate scores on a
+root with a proposal. Neither method admitted a rewrite on that small
+development cohort. This indicates that future improvements need to
+address both the reference cost and the quality and coverage of the
+verified proposal pool.
+
+\begin{thebibliography}{4}
+\bibitem{cvar} R. T. Rockafellar and S. Uryasev. Optimization of
+conditional value-at-risk. \emph{Journal of Risk}, 2000.
+\href{https://doi.org/10.21314/JOR.2000.038}{doi:10.21314/JOR.2000.038}.
+\bibitem{sage} W. L. Hamilton, R. Ying, and J. Leskovec. Inductive
+Representation Learning on Large Graphs. NeurIPS, 2017.
+\href{https://arxiv.org/abs/1706.02216}{arXiv:1706.02216}.
+\bibitem{gat} P. Veli\v{c}kovi\'{c} et al. Graph Attention Networks.
+ICLR, 2018. \href{https://arxiv.org/abs/1710.10903}{arXiv:1710.10903}.
+\bibitem{ibm} IBM Quantum. Qiskit Runtime fake provider.
+\href{https://qiskit.github.io/qiskit-ibm-runtime/apidocs/fake_provider.html}{Documentation}.
+\end{thebibliography}
+\end{document}

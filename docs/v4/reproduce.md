@@ -29,6 +29,7 @@ reproduction of the same comparison. The registered sources are in
 | Lightweight ranker and held-family development | `scripts/run_v4_rankers.py` |
 | Topology transfer | `scripts/run_v4_topology.py` |
 | Sealed compiler | `scripts/run_v4_compiler.py` |
+| Separate development budget sensitivity | `scripts/run_v4_budget_development.py` |
 | Historical devices, dynamics and factorial planning | `scripts/run_v4_calibration.py` |
 | Wide trajectories and simulator references | `scripts/run_v4_wide.py` |
 

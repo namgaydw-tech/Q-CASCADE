@@ -1,5 +1,16 @@
 # Research progress
 
+## V4 computational validation
+
+| Gate | Status | Evidence |
+|---|---|---|
+| Persistent inference | COMPLETE WITHIN TESTED SCOPE | Cold/prewarmed/cached medians 0.8431 / 0.0309 / 0.0108 s |
+| Sealed compiler and superiority | COMPLETE WITHIN TESTED SCOPE / FAILED | 8 roots, 0 paired CVaR difference, practical margin +0.01 |
+| Wide precision | FAILED | No effect passed all 24 width-by-tail gates |
+| Dynamic loops and calibrated fixture replays | COMPLETE WITHIN TESTED SCOPE | Exact bounded loop checks and two added historical profiles |
+| Lifetime fairness and broad ablations | PARTIAL | [V4 acceptance matrix](../docs/V4_ACCEPTANCE_MATRIX.md) |
+| Applicable VIT submission | BLOCKED | [VIT verification](../docs/v4/venue.md) |
+
 ## Bounded continuation
 
 | Gate | Status | Evidence |
