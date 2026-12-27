@@ -24,11 +24,11 @@ def run():
     cfg = base | {k:study[k] for k in ('families','widths','root_seed','selection_seed','feature_seed','evaluation_seed')}
     if OUT.exists():
         raise FileExistsError(OUT)
-    archive = json.loads((ROOT/'artifacts/v4/compiler/results.json').read_bytes())
+    archive = json.loads((ROOT/'artifacts/v4/compiler/cohort.json').read_bytes())
     cases = build_cases(cfg)
     for case in cases:
         unitary = Operator(qasm(case['baseline']['original']))
-        for row in archive['rows']:
+        for row in archive['cases']:
             earlier = Operator(qasm(row['baseline']['original']))
             assert exact_permutation_match(unitary,earlier) is None
     warm = next(requests(json.loads((ROOT/'configs/v4/serving.json').read_bytes())))
